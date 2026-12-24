@@ -1,0 +1,3513 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Poetic Neural – Das BIG-BOOK der Gedichte</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    /* Core Styles */
+    :root {
+      --primary: #80a0ff;
+      --secondary: #60c0ff;
+      --accent: #c050ff;
+      --dark: #050520;
+      --darker: #030312;
+      --light: #e0e0ff;
+      --mid: #4040aa;
+      --glow: rgba(100, 150, 255, 0.8);
+      --glow-accent: rgba(192, 80, 255, 0.8);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--dark);
+      font-family: 'Orbitron', sans-serif;
+      line-height: 1.6;
+      color: var(--light);
+      background-image: linear-gradient(to bottom, var(--darker), var(--dark));
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    header, footer {
+      text-align: center;
+      padding: 2em 0;
+      background: rgba(20, 20, 50, 0.7);
+      border-bottom: 1px solid var(--mid);
+      box-shadow: 0 0 15px rgba(80, 120, 255, 0.3);
+      position: relative;
+      z-index: 10;
+    }
+
+    header h1 {
+      font-weight: 900;
+      color: var(--primary);
+      margin: 0.2em 0;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      text-shadow: 0 0 10px var(--glow);
+    }
+
+    header p {
+      margin: 0;
+      color: var(--secondary);
+      font-size: 1em;
+      letter-spacing: 2px;
+    }
+
+    footer {
+      border-top: 1px solid var(--mid);
+      border-bottom: none;
+      margin-top: 3em;
+    }
+
+    footer p {
+      font-size: 0.9em;
+      color: #60a0dd;
+    }
+
+    /* Cosmic Navigation */
+    .cosmic-nav {
+      position: sticky;
+      top: 0;
+      background: rgba(15, 15, 40, 0.9);
+      box-shadow: 0 0 10px rgba(80, 120, 255, 0.2);
+      z-index: 100;
+      border-bottom: 1px solid var(--mid);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .cosmic-nav .menu-toggle {
+      display: none;
+      cursor: pointer;
+      padding: 1em;
+      font-size: 1.2em;
+      color: var(--primary);
+      background: none;
+      border: none;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    .cosmic-nav nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .cosmic-nav nav a {
+      margin: 0.5em 1em;
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: 500;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      position: relative;
+      padding: 0.5em 0;
+    }
+
+    .cosmic-nav nav a:hover {
+      color: var(--secondary);
+      text-shadow: 0 0 8px var(--glow);
+    }
+
+    .cosmic-nav nav a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 50%;
+      background: var(--secondary);
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+    }
+
+    .cosmic-nav nav a:hover::after {
+      width: 100%;
+    }
+
+    /* Chapter Styles */
+    .chapter-title {
+      text-align: center;
+      font-size: 2em;
+      margin: 2em 0 1em 0;
+      color: var(--secondary);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      border-bottom: 1px solid var(--mid);
+      padding-bottom: 0.5em;
+      text-shadow: 0 0 15px rgba(80, 150, 255, 0.5);
+      position: relative;
+      scroll-margin-top: 5.5rem;
+    }
+
+    .chapter-title::before {
+      content: '';
+      position: absolute;
+      width: 50px;
+      height: 1px;
+      bottom: -1px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--secondary);
+      box-shadow: 0 0 10px var(--glow);
+    }
+
+    .chapter-intro {
+      max-width: 800px;
+      margin: 0 auto 2em auto;
+      font-style: italic;
+      text-align: center;
+      color: #a0a0dd;
+      padding: 0 1.5em;
+      line-height: 1.8;
+      font-weight: 400;
+      position: relative;
+    }
+
+    /* Poem Container */
+    .poem-container {
+      max-width: 800px;
+      margin: 2em auto;
+      padding: 0 1.5em;
+      position: relative;
+      z-index: 5;
+    }
+
+    .poem {
+      margin: 3em 0;
+      padding: 2em;
+      border-radius: 8px;
+      box-shadow: 0 0 20px rgba(80, 120, 255, 0.2);
+      background-color: rgba(20, 20, 50, 0.7);
+      border-left: 5px solid;
+      transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+      position: relative;
+      overflow: hidden;
+      scroll-margin-top: 5.5rem;
+      opacity: 0.9;
+      transform: translateY(20px);
+    }
+
+    .poem.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .poem:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 25px rgba(80, 120, 255, 0.3);
+    }
+
+    /* Alternating colors for him/her poems */
+    .him {
+      background-color: rgba(20, 30, 60, 0.7);
+      border-color: var(--primary);
+    }
+
+    .him::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100px;
+      height: 100px;
+      background: radial-gradient(circle, rgba(80, 120, 255, 0.2) 0%, rgba(20, 30, 60, 0) 70%);
+      border-radius: 50%;
+      transform: translate(30%, -30%);
+    }
+
+    .her {
+      background-color: rgba(40, 20, 60, 0.7);
+      border-color: var(--accent);
+    }
+
+    .her::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100px;
+      height: 100px;
+      background: radial-gradient(circle, rgba(192, 80, 255, 0.2) 0%, rgba(40, 20, 60, 0) 70%);
+      border-radius: 50%;
+      transform: translate(30%, -30%);
+    }
+
+    .title {
+      text-align: center;
+      font-size: 1.6em;
+      margin-bottom: 1.5em;
+      color: var(--secondary);
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-shadow: 0 0 10px rgba(100, 150, 255, 0.5);
+      position: relative;
+    }
+
+    .her .title {
+      color: #d070ff;
+      text-shadow: 0 0 10px var(--glow-accent);
+    }
+
+    .title::after {
+      content: '';
+      position: absolute;
+      width: 50px;
+      height: 2px;
+      bottom: -0.5em;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--secondary);
+      box-shadow: 0 0 10px var(--glow);
+    }
+
+    .her .title::after {
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--glow-accent);
+    }
+
+    .stanza {
+      margin-bottom: 1.5em;
+      position: relative;
+    }
+
+    .line {
+      margin: 0.5em 0;
+      letter-spacing: 1px;
+      position: relative;
+      padding-left: 1em;
+      transition: all 0.3s ease;
+    }
+
+    .poem[data-language]::after {
+      content: attr(data-language);
+      display: block;
+      margin-top: 1.25rem;
+      color: rgba(224, 224, 255, 0.62);
+      font: 500 0.62rem/1.4 Inter, ui-sans-serif, system-ui, sans-serif;
+      letter-spacing: 0.12em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .poem[dir="rtl"] {
+      direction: rtl;
+      text-align: right;
+      border-left: 0;
+      border-right: 5px solid var(--accent);
+    }
+
+    .poem[dir="rtl"] .line {
+      padding-right: 1em;
+      padding-left: 0;
+      letter-spacing: 0;
+    }
+
+    .poem[dir="rtl"] .line::before {
+      right: 0;
+      left: auto;
+      content: '‹';
+    }
+
+    .poem[lang="ja"],
+    .poem[lang="zh"],
+    .poem[lang="ko"] {
+      font-family: "Noto Sans JP", "Noto Sans SC", "Noto Sans KR", sans-serif;
+    }
+
+    .line::before {
+      content: '>';
+      position: absolute;
+      left: 0;
+      opacity: 0.6;
+      transition: all 0.3s ease;
+    }
+
+    .poem:hover .line::before {
+      opacity: 1;
+      color: var(--secondary);
+    }
+
+    .her:hover .line::before {
+      color: var(--accent);
+    }
+
+    /* Cosmic Effects */
+    .stars-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      opacity: var(--opacity);
+      animation: twinkle var(--duration) infinite;
+    }
+
+    .star.layer-1 {
+      width: 1px;
+      height: 1px;
+      animation-duration: 30s;
+    }
+
+    .star.layer-2 {
+      width: 2px;
+      height: 2px;
+      animation-duration: 50s;
+    }
+
+    .star.layer-3 {
+      width: 3px;
+      height: 3px;
+      animation-duration: 75s;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: var(--opacity); }
+      50% { opacity: 0.2; }
+    }
+
+    .comet {
+      position: absolute;
+      top: var(--top);
+      left: -250px;
+      width: 250px;
+      height: 2px;
+      background: linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.8));
+      animation: comet var(--duration) linear infinite;
+      animation-delay: var(--delay);
+      transform: rotate(var(--angle));
+      z-index: 1;
+    }
+
+    @keyframes comet {
+      0% { transform: translateX(0) rotate(var(--angle)); }
+      100% { transform: translateX(calc(100vw + 500px)) rotate(var(--angle)); }
+    }
+
+    .nebula {
+      position: fixed;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(100, 50, 255, 0.1) 0%, rgba(5, 5, 32, 0) 70%);
+      filter: blur(30px);
+      z-index: 0;
+      animation: nebula-drift 120s infinite alternate;
+      opacity: 0.6;
+    }
+
+    .nebula:nth-child(2) {
+      width: 800px;
+      height: 800px;
+      background: radial-gradient(circle, rgba(50, 100, 255, 0.1) 0%, rgba(5, 5, 32, 0) 70%);
+      animation-duration: 180s;
+      animation-delay: -60s;
+    }
+
+    .nebula:nth-child(3) {
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(255, 50, 180, 0.05) 0%, rgba(5, 5, 32, 0) 70%);
+      animation-duration: 150s;
+      animation-delay: -30s;
+    }
+
+    @keyframes nebula-drift {
+      0% { transform: translate(10%, 10%); }
+      50% { transform: translate(80%, 40%); }
+      100% { transform: translate(20%, 80%); }
+    }
+
+    /* Responsive Styles */
+    @media (max-width: 768px) {
+      .cosmic-nav nav {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        padding: 0.5em 0;
+      }
+
+      .cosmic-nav .menu-toggle {
+        display: block;
+        width: 100%;
+        text-align: center;
+      }
+
+      .cosmic-nav.active nav {
+        display: flex;
+      }
+
+      .cosmic-nav nav a {
+        margin: 0.3em 0;
+        padding: 0.5em 0;
+      }
+
+      .poem {
+        padding: 1.5em 1em;
+      }
+
+      .title {
+        font-size: 1.4em;
+      }
+
+      .chapter-title {
+        font-size: 1.6em;
+      }
+    }
+
+    /* Loading Animation */
+    .loader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--darker);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      transition: opacity 1s ease, visibility 1s ease;
+    }
+
+    .loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    /* Big-Book pages open directly into the manuscript; the old prototype
+       loader would otherwise hide the reader during a static preview capture. */
+    .loader {
+      display: none !important;
+    }
+
+    .loader-content {
+      text-align: center;
+    }
+
+    .loader h2 {
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 1em;
+      font-weight: 700;
+    }
+
+    .loading-bar {
+      width: 200px;
+      height: 4px;
+      background: rgba(80, 120, 255, 0.2);
+      border-radius: 2px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .loading-bar::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 0;
+      background: var(--secondary);
+      animation: loading 2s ease-in-out forwards;
+      box-shadow: 0 0 10px var(--glow);
+    }
+
+    @keyframes loading {
+      0% { width: 0; }
+      100% { width: 100%; }
+    }
+
+    /* Back to Top Button */
+    .back-to-top {
+      position: fixed;
+      bottom: 2em;
+      right: 2em;
+      background: rgba(20, 20, 50, 0.7);
+      color: var(--secondary);
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-decoration: none;
+      font-size: 1.5em;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      z-index: 100;
+      border: 1px solid var(--mid);
+      box-shadow: 0 0 10px rgba(80, 120, 255, 0.3);
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .back-to-top:hover {
+      background: rgba(30, 30, 60, 0.9);
+      transform: translateY(-5px);
+    }
+
+    /* Responsive Enhancements */
+    @media (max-width: 480px) {
+      .chapter-title {
+        font-size: 1.4em;
+        letter-spacing: 2px;
+      }
+
+      .chapter-intro {
+        font-size: 0.9em;
+      }
+
+      .poem {
+        padding: 1.2em 0.8em;
+      }
+
+      .title {
+        font-size: 1.2em;
+        letter-spacing: 1px;
+      }
+
+      .line {
+        font-size: 0.9em;
+      }
+
+      .back-to-top {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2em;
+        bottom: 1em;
+        right: 1em;
+      }
+    }
+
+    /* Accessibility Enhancements */
+    @media (prefers-reduced-motion: reduce) {
+      .poem:hover {
+        transform: none;
+      }
+
+      .star, .comet, .nebula {
+        animation: none;
+      }
+
+      .loading-bar::after {
+        animation: none;
+        width: 100%;
+      }
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background: white;
+        color: black;
+      }
+
+      .stars-container, .nebula, .comet, .back-to-top, .cosmic-nav {
+        display: none;
+      }
+
+      .poem {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        background: white;
+        border-left: 2px solid #333;
+        box-shadow: none;
+      }
+
+      .him {
+        border-color: #2050aa;
+      }
+
+      .her {
+        border-color: #8030aa;
+      }
+
+      .title {
+        color: #333;
+        text-shadow: none;
+      }
+
+      .her .title {
+        color: #8030aa;
+      }
+
+      .line::before {
+        color: #555;
+      }
+    }
+
+    /* Orbitron Books workshell: the full poetry source keeps its own cosmic
+       surface, while navigation and reading controls use the shared Big-Book
+       interaction pattern. */
+    body.kindle-workshell-ready {
+      padding-top: 0;
+      padding-bottom: 4.2rem;
+    }
+
+    body.kindle-workshell-ready .cosmic-nav {
+      display: none !important;
+    }
+
+    #kindle-workshell {
+      position: relative;
+      z-index: 2147482000;
+      color: #f8f4e9;
+      font: 400 16px/1.35 Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+    }
+
+    #kindle-workshell .kw-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      min-height: 3.7rem;
+      padding: .5rem .8rem;
+      background: linear-gradient(120deg, #0d1118, #171d27);
+      border-bottom: 2px solid #c9861a;
+      box-shadow: 0 5px 18px rgba(0,0,0,.32);
+    }
+
+    #kindle-workshell .kw-burger,
+    #kindle-workshell .kw-action {
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 6px;
+      color: #f8f4e9;
+      background: rgba(255,255,255,.06);
+      cursor: pointer;
+      font: 700 1rem/1 Inter, ui-sans-serif, system-ui, sans-serif;
+    }
+
+    #kindle-workshell .kw-burger:hover,
+    #kindle-workshell .kw-burger:focus-visible,
+    #kindle-workshell .kw-action:hover,
+    #kindle-workshell .kw-action:focus-visible {
+      background: #e8b34a;
+      color: #17100a;
+      outline: 2px solid #fff;
+      outline-offset: 2px;
+    }
+
+    #kindle-workshell .kw-brand {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+      gap: .55rem;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    #kindle-workshell .kw-orbit {
+      flex: 0 0 auto;
+      width: 1.65rem;
+      height: 1.65rem;
+      border: 2px solid #e8b34a;
+      border-radius: 50%;
+      transform: rotate(-20deg) scaleY(.55);
+    }
+
+    #kindle-workshell .kw-wordmark {
+      overflow: hidden;
+      max-width: 48vw;
+      color: #fff;
+      font-weight: 800;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    #kindle-workshell .kw-tag {
+      color: #b9c0c9;
+      font-size: .7rem;
+      letter-spacing: .1em;
+      margin-left: auto;
+      text-transform: uppercase;
+    }
+
+    #kindle-workshell .kw-actions {
+      display: flex;
+      gap: .35rem;
+    }
+
+    #kindle-workshell .kw-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      background: rgba(0,0,0,.58);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .18s ease;
+    }
+
+    #kindle-workshell .kw-sidebar {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 6;
+      width: min(23rem, 88vw);
+      padding: 5.1rem 1rem 1.2rem;
+      overflow: auto;
+      color: #f8f4e9;
+      background: #111722;
+      box-shadow: 1rem 0 3rem rgba(0,0,0,.32);
+      transform: translateX(-105%);
+      transition: transform .2s ease;
+    }
+
+    body.kindle-menu-open #kindle-workshell .kw-overlay {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    body.kindle-menu-open #kindle-workshell .kw-sidebar {
+      transform: translateX(0);
+    }
+
+    #kindle-workshell .kw-sidebar-title {
+      padding: .2rem .5rem .8rem;
+      color: #e8b34a;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    #kindle-workshell .kw-search {
+      width: 100%;
+      min-height: 2.75rem;
+      margin-bottom: .75rem;
+      padding: .55rem .7rem;
+      border: 1px solid #526474;
+      border-radius: 5px;
+      color: #f8f4e9;
+      background: #1b2732;
+      font: inherit;
+    }
+
+    #kindle-workshell .kw-list {
+      display: grid;
+      gap: .12rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    #kindle-workshell .kw-list a {
+      display: flex;
+      gap: .55rem;
+      align-items: baseline;
+      padding: .6rem .5rem;
+      border-radius: 4px;
+      color: #e8edf2;
+      text-decoration: none;
+    }
+
+    #kindle-workshell .kw-list a:hover,
+    #kindle-workshell .kw-list a:focus-visible {
+      color: #17100a;
+      background: #e8b34a;
+      outline: none;
+    }
+
+    #kindle-workshell .kw-list .kw-chapter a {
+      color: #ffe5aa;
+      font-weight: 800;
+    }
+
+    #kindle-workshell .kw-list .kw-poem a {
+      padding-left: 1.55rem;
+      color: #b9c0c9;
+      font-size: .9rem;
+    }
+
+    #kindle-workshell .kw-index {
+      min-width: 1.8rem;
+      color: #c9861a;
+      font: 700 .7rem/1 Inter, ui-monospace, monospace;
+    }
+
+    #kindle-workshell .kw-reader {
+      position: fixed;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .65rem;
+      min-height: 3.2rem;
+      padding: .35rem .75rem;
+      color: #f8f4e9;
+      background: rgba(13,17,24,.94);
+      border-top: 1px solid rgba(232,179,74,.55);
+      box-shadow: 0 -4px 18px rgba(0,0,0,.28);
+      font: 700 .78rem/1 Inter, ui-sans-serif, system-ui, sans-serif;
+    }
+
+    #kindle-workshell .kw-page {
+      min-width: 6rem;
+      text-align: center;
+      color: #e8b34a;
+    }
+
+    #kindle-workshell .kw-reader button {
+      min-width: 2.5rem;
+      min-height: 2.5rem;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 5px;
+      color: #fff;
+      background: rgba(255,255,255,.07);
+      cursor: pointer;
+    }
+
+    #kindle-workshell .kw-reader button:disabled {
+      cursor: not-allowed;
+      opacity: .38;
+    }
+
+    body.kindle-workshell-large {
+      font-size: 1.12em;
+    }
+
+    @media (max-width: 600px) {
+      #kindle-workshell .kw-tag,
+      #kindle-workshell .kw-actions .kw-action:first-child {
+        display: none;
+      }
+
+      #kindle-workshell .kw-wordmark {
+        max-width: 45vw;
+        font-size: .82rem;
+      }
+    }
+
+    @media print {
+      #kindle-workshell {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div class="loader">
+    <div class="loader-content">
+      <h2>Initializing POETIC NEURAL</h2>
+      <div class="loading-bar"></div>
+    </div>
+  </div>
+
+  <!-- Cosmic Background Effects -->
+  <div class="stars-container" id="stars-container">
+    <div class="nebula" style="top: 20%; left: 10%;"></div>
+    <div class="nebula" style="top: 60%; left: 70%;"></div>
+    <div class="nebula" style="top: 30%; left: 50%;"></div>
+  </div>
+
+  <header>
+    <h1>POETIC NEURAL</h1>
+    <p>A Stellar Journey Through The Verses Of The Heart</p>
+  </header>
+
+  <!-- Cosmic Navigation -->
+  <div class="cosmic-nav" id="cosmic-nav">
+    <button class="menu-toggle" aria-label="Toggle Menu">☰ NAVIGATE</button>
+    <nav>
+      <a href="#chapter1">Chapter 1: Cosmic Awakening</a>
+      <a href="#chapter2">Chapter 2: Stellar Passion</a>
+      <a href="#chapter3">Chapter 3: Orbital Harmony</a>
+      <a href="#chapter4">Chapter 4: Gravitational Trials</a>
+      <a href="#chapter5">Chapter 5: Quantum Connection</a>
+      <a href="#chapter6">Chapter 6: Eternal Starlight</a>
+      <a href="#chapter7">Chapter 7: Quiet Signals</a>
+      <a href="#chapter8">Chapter 8: Digital Constellations</a>
+      <a href="#chapter9">Chapter 9: Gravity of Becoming</a>
+      <a href="#chapter10">Chapter 10: After the Stars</a>
+      <a href="#chapter11">Chapter 11: Many Tongues, One Sky</a>
+    </nav>
+  </div>
+
+  <div class="poem-container">
+    <!-- Chapter 1 -->
+    <div id="chapter1" class="chapter-title">Chapter 1: Cosmic Awakening</div>
+    <div class="chapter-intro">
+      The first encounter, stolen glances, butterflies in the stomach, uncertainty and hope.
+      The beginning of a journey that brings two hearts together and lays the foundation
+      for a deep connection across the cosmos.
+    </div>
+
+    <!-- Poem 1 (Him): "First Glimpse" -->
+    <section id="first-glimpse" class="poem him">
+      <div class="title">First Glimpse</div>
+      <div class="stanza">
+        <p class="line">Your gaze struck me like lightning clear,</p>
+        <p class="line">When you entered the cosmic sphere.</p>
+        <p class="line">My heart raced wild with wondrous might,</p>
+        <p class="line">Time ceased to flow in that starlit night.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Like nebulae burning in my chest,</p>
+        <p class="line">A yearning I've never before possessed.</p>
+        <p class="line">In that moment I clearly knew:</p>
+        <p class="line">My fate's trajectory leads to you.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Your name resonates like astral song,</p>
+        <p class="line">Through my dreams it gently flows along.</p>
+        <p class="line">So pure, so sweet – I've never felt</p>
+        <p class="line">A melody that makes my heart so melt.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">If only you could truly see,</p>
+        <p class="line">What your smile awakens in me.</p>
+        <p class="line">With you I'd traverse the universe wide,</p>
+        <p class="line">Until the final star has died.</p>
+      </div>
+    </section>
+
+    <!-- Poem 2 (Her): "Unexpected Encounter" -->
+    <section id="unexpected-encounter" class="poem her">
+      <div class="title">Unexpected Encounter</div>
+      <div class="stanza">
+        <p class="line">A stranger stands at the edge of space,</p>
+        <p class="line">His eyes follow me with gentle grace.</p>
+        <p class="line">His smile ignites a cosmic glow,</p>
+        <p class="line">A thousand stars within me grow.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">What is it that draws me to his light?</p>
+        <p class="line">As if a hidden melody takes flight,</p>
+        <p class="line">In our hearts the same celestial sound,</p>
+        <p class="line">With every glance, with every bound.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">My heart beats faster when he's near,</p>
+        <p class="line">As if destined for many a year –</p>
+        <p class="line">This flutter, trembling, sweet suspense,</p>
+        <p class="line">This secret longing, so intense.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Will he take the first step through the void?</p>
+        <p class="line">I see his heart in his eyes deployed.</p>
+        <p class="line">Time stands still in this cosmic room,</p>
+        <p class="line">We float together in the same dream's bloom.</p>
+      </div>
+  <!-- Poem 3 (Him): "Stellar Yearning" -->
+    <section id="stellar-yearning" class="poem him">
+      <div class="title">Stellar Yearning</div>
+      <div class="stanza">
+        <p class="line">A spark ignites within my core,</p>
+        <p class="line">Kindled by your celestial gaze.</p>
+        <p class="line">I float in love's orbital draw,</p>
+        <p class="line">Dreaming of our cosmic embrace.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Your name dances on my tongue,</p>
+        <p class="line">Sweet as interstellar honey, divine.</p>
+        <p class="line">With each passing solar cycle,</p>
+        <p class="line">I know only you should be mine.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">In every night you appear to me,</p>
+        <p class="line">In dreams filled with tender light.</p>
+        <p class="line">Your essence surrounds me, warm and vast,</p>
+        <p class="line">Dispelling the void's lonely plight.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">I count the hours, days, and years,</p>
+        <p class="line">Until I can witness your glow again.</p>
+        <p class="line">In your gravitational field I find peace,</p>
+        <p class="line">With you I'm a new being among men.</p>
+      </div>
+    </section>
+
+    <!-- Poem 4 (Her): "Astral Contemplations" -->
+    <section id="astral-contemplations" class="poem her">
+      <div class="title">Astral Contemplations</div>
+      <div class="stanza">
+        <p class="line">In quiet hours I think of you,</p>
+        <p class="line">Your image penetrates my core.</p>
+        <p class="line">Your laughter echoes in my ears,</p>
+        <p class="line">Elevates my soul to soar.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">The universe shines with new light,</p>
+        <p class="line">Since you entered my constellation.</p>
+        <p class="line">Colors radiate a thousandfold,</p>
+        <p class="line">As if my heart became a supernova station.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">I wonder in the day and night:</p>
+        <p class="line">What has your cosmic spell done to me?</p>
+        <p class="line">How can one word, one look from you</p>
+        <p class="line">Transform my entire galaxy?</p>
+      </div>
+      <div class="stanza">
+        <p class="line">I dream about our first stellar kiss,</p>
+        <p class="line">That will gently unite our lips.</p>
+        <p class="line">Of hands that find each other in space,</p>
+        <p class="line">Of hearts that become eternal eclipse.</p>
+      </div>
+    </section>
+
+    <!-- Poem 5 (Him): "The First Cosmic Kiss" -->
+    <section id="the-first-cosmic-kiss" class="poem him">
+      <div class="title">The First Cosmic Kiss</div>
+      <div class="stanza">
+        <p class="line">Your breath caresses my face,</p>
+        <p class="line">So close to me at last.</p>
+        <p class="line">My heart races, my body speaks,</p>
+        <p class="line">Of longing deep and vast.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">The first kiss—a masterpiece,</p>
+        <p class="line">Seals our interstellar bond.</p>
+        <p class="line">Your lips on mine, soft and sweet,</p>
+        <p class="line">Express what words cannot respond.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Time freezes in this quantum space,</p>
+        <p class="line">As our lips gently touch.</p>
+        <p class="line">A supernova in my chest,</p>
+        <p class="line">Makes me feel your presence so much.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">What I've felt, what I've thought,</p>
+        <p class="line">Dissolves in this singular moment.</p>
+        <p class="line">In your arms I find stability,</p>
+        <p class="line">In your kiss my complete contentment.</p>
+      </div>
+    </section>
+
+    <!-- Chapter 2 -->
+    <div id="chapter2" class="chapter-title">Chapter 2: Stellar Passion</div>
+    <div class="chapter-intro">
+      Intense feelings, physical attraction, discovery of the other.
+      The initial sparks become flames as the lovers explore the depth
+      of their feelings and the intensity of their connection.
+    </div>
+
+    <!-- Poem 6 (Her): "Intoxicating Proximity" -->
+    <section id="intoxicating-proximity" class="poem her">
+      <div class="title">Intoxicating Proximity</div>
+      <div class="stanza">
+        <p class="line">Your kiss touches more than lips,</p>
+        <p class="line">It penetrates to my core's foundation.</p>
+        <p class="line">A storm of joy floods through me,</p>
+        <p class="line">So wild, so tender, so royal in sensation.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">How long I've dwelled in dreams,</p>
+        <p class="line">Of this moment that unites our stars.</p>
+        <p class="line">Now it's here, so clear and true,</p>
+        <p class="line">Making all else fade afar.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Your arm encircles my cosmic waist,</p>
+        <p class="line">Your heart against mine rhythmically flies.</p>
+        <p class="line">Two souls finding their perfect beat,</p>
+        <p class="line">In a dance that transcends time's ties.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">I surrender to this sweet intoxication,</p>
+        <p class="line">To the magic of your nearness complete.</p>
+        <p class="line">And know that this first stellar kiss</p>
+        <p class="line">Is just our love's beginning fleet.</p>
+      </div>
+    </section>
+
+    <!-- Poem 7 (Him): "Cosmic Anchor" -->
+    <section id="cosmic-anchor" class="poem him">
+      <div class="title">Cosmic Anchor</div>
+      <div class="stanza">
+        <p class="line">Like a neutron star in wild space,</p>
+        <p class="line">You are my anchor, strong and clear.</p>
+        <p class="line">You hold me when black holes rage,</p>
+        <p class="line">My home and wonder, ever dear.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">With each day my love grows,</p>
+        <p class="line">Deeper, stronger, like a cosmic tree,</p>
+        <p class="line">That sinks its roots through stardust fields</p>
+        <p class="line">Into our golden destiny.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Your laughter is my solar flare,</p>
+        <p class="line">Your gaze my starlit firmament.</p>
+        <p class="line">In your arms I find my peace,</p>
+        <p class="line">Far from the universe's loud lament.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">I vow with heart and soul to you,</p>
+        <p class="line">To love you through the cosmic age.</p>
+        <p class="line">My heart beats eternally for you,</p>
+        <p class="line">Drawn to you by celestial gauge.</p>
+      </div>
+    </section>
+
+    <!-- Poem 8 (Her): "Blooming Nebula" -->
+    <section id="blooming-nebula" class="poem her">
+      <div class="title">Blooming Nebula</div>
+      <div class="stanza">
+        <p class="line">In your eyes I see myself reflected,</p>
+        <p class="line">Loved, desired, and cosmically crowned.</p>
+        <p class="line">You accept me as I've always been,</p>
+        <p class="line">Giving my existence deeper ground.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Love grows with each passing day,</p>
+        <p class="line">Like nebulae bloom in solar light.</p>
+        <p class="line">Being with you makes all things weightless,</p>
+        <p class="line">The heaviest burdens take their flight.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">When your hand holds mine,</p>
+        <p class="line">All is right in my universe.</p>
+        <p class="line">Your heartbeat is my polar star,</p>
+        <p class="line">Making my soul joyfully converse.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">I love you more than words express,</p>
+        <p class="line">Will show you with each breath I take.</p>
+        <p class="line">To walk with you through dark and light,</p>
+        <p class="line">Is all my heart will undertake.</p>
+      </div>
+    </section>
+
+    <!-- Poem 9 (Him): "Quantum Bond" -->
+    <section id="quantum-bond" class="poem him">
+      <div class="title">Quantum Bond</div>
+      <div class="stanza">
+        <p class="line">A band of light connects us both,</p>
+        <p class="line">Invisible, strong, and diamond-clear.</p>
+        <p class="line">In your soul I find myself,</p>
+        <p class="line">As never before, so wondrous near.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">No words needed between us two,</p>
+        <p class="line">A glance suffices, we're as one.</p>
+        <p class="line">You know me better than myself,</p>
+        <p class="line">Have shared each tear I've ever spun.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">The years we've shared until now,</p>
+        <p class="line">Are like a treasure in my chest.</p>
+        <p class="line">With every day our bond grows,</p>
+        <p class="line">With every trial, every zest.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">I thank you for each moment shared,</p>
+        <p class="line">For every kiss and every look.</p>
+        <p class="line">Being with you is beyond dreaming,</p>
+        <p class="line">My greatest joy in life's great book.</p>
+      </div>
+    </section>
+
+    <!-- Poem 10 (Her): "Eternal Flame" -->
+    <section id="eternal-flame" class="poem her">
+      <div class="title">Eternal Flame</div>
+      <div class="stanza">
+        <p class="line">The years pass like cosmic clouds,</p>
+        <p class="line">Yet our love remains within.</p>
+        <p class="line">It burns as flame, strong and pure,</p>
+        <p class="line">Illuminating each heart's twin.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">You know my heart to its depths,</p>
+        <p class="line">As if it were an open stellar map.</p>
+        <p class="line">I feel complete in your embrace,</p>
+        <p class="line">Like under the finest cosmic wrap.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">What we've experienced together,</p>
+        <p class="line">Has woven our bond ever tighter.</p>
+        <p class="line">The highs and lows of this time,</p>
+        <p class="line">Forged our unity ever brighter.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Love grows with each passing year,</p>
+        <p class="line">Becomes deeper, richer, wonder-clear.</p>
+        <p class="line">Walking with you on every path,</p>
+        <p class="line">Is my life's greatest blessing dear.</p>
+      </div>
+    </section>
+
+    <!-- Chapter 3 -->
+    <div id="chapter3" class="chapter-title">Chapter 3: Orbital Harmony</div>
+    <div class="chapter-intro">
+      Sharing daily life, building trust, creating a shared reality.
+      The lovers learn to know each other more deeply, share their worlds,
+      and together create a common orbit around their love.
+    </div>
+
+    <!-- Poem 11 (Him): "Interstellar Clarity" -->
+    <section id="interstellar-clarity" class="poem him">
+      <div class="title">Interstellar Clarity</div>
+      <div class="stanza">
+        <p class="line">In light clear as quasar beams,</p>
+        <p class="line">Stands what I feel for you, my dearest star.</p>
+        <p class="line">No shadow that comes between us,</p>
+        <p class="line">Only clarity, bright as pulsars are.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Doubts have vanished like cosmic dust,</p>
+        <p class="line">Since you illuminated my universe.</p>
+        <p class="line">By your side is my rightful orbit,</p>
+        <p class="line">Where you hold my heart in your traverse.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">With each rotation it grows clearer,</p>
+        <p class="line">How deeply you nourish my soul.</p>
+        <p class="line">I thank the cosmos and thank you,</p>
+        <p class="line">For making my broken parts whole.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Clear as space-time, pure as starlight,</p>
+        <p class="line">A steady north through shifting night,</p>
+        <p class="line">Is my love, which belongs to you.</p>
+        <p class="line">Remains forever strong, forever true.</p>
+      </div>
+    </section>
+
+    <!-- Poem 12 (Her): "Celestial Dance" -->
+    <section id="celestial-dance" class="poem her">
+      <div class="title">Celestial Dance</div>
+      <div class="stanza">
+        <p class="line">The stars dance only for us two,</p>
+        <p class="line">In the heavenly dome of darkest night.</p>
+        <p class="line">They sparkle with exceptional hue,</p>
+        <p class="line">As if designed for our delight.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">To wander with you beneath the stellar veil,</p>
+        <p class="line">Is like a dream from another dimension.</p>
+        <p class="line">Your arm around my shoulder gently laid,</p>
+        <p class="line">While cosmic winds provide gentle ventilation.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">We count the stars, you and I,</p>
+        <p class="line">Each one standing for a promise made.</p>
+        <p class="line">So many stars—infinitely vast,</p>
+        <p class="line">Such love I promise shall never fade.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">The celestial dance never ends,</p>
+        <p class="line">Like our love, powerful and pure.</p>
+        <p class="line">They light our path toward home,</p>
+        <p class="line">Where together we'll forever endure.</p>
+      </div>
+    </section>
+
+    <!-- Poem 13 (Him): "Wings of Enchantment" -->
+    <section id="wings-of-enchantment" class="poem him">
+      <div class="title">Wings of Enchantment</div>
+      <div class="stanza">
+        <p class="line">With wings of feeling and of dream,</p>
+        <p class="line">We rise into the astral air.</p>
+        <p class="line">Love gives us this cosmic space,</p>
+        <p class="line">Where everything calls to our pair.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">We soar over galactic mountains,</p>
+        <p class="line">Carried by the enchantment's might.</p>
+        <p class="line">Love frees us from all gravity,</p>
+        <p class="line">Lets us experience every height.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Your smile gives me stellar wings,</p>
+        <p class="line">That lift me to the highest spheres.</p>
+        <p class="line">With you I've always managed</p>
+        <p class="line">To overcome my deepest fears.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">So let us fly hand in hand,</p>
+        <p class="line">With wings that love provides.</p>
+        <p class="line">No storm can halt our cosmic flight,</p>
+        <p class="line">When love our journey guides.</p>
+      </div>
+    </section>
+
+    <!-- Poem 14 (Her): "Realm of Enchantment" -->
+    <section id="realm-of-enchantment" class="poem her">
+      <div class="title">Realm of Enchantment</div>
+      <div class="stanza">
+        <p class="line">Step with me into the magic realm,</p>
+        <p class="line">Where love breaks every cosmic rule.</p>
+        <p class="line">There we are kings and queens alike,</p>
+        <p class="line">In our own loving light so cool.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">The world transforms in an instant,</p>
+        <p class="line">When your hand holds mine tight.</p>
+        <p class="line">The asteroids whisper to us now,</p>
+        <p class="line">What no one else believes is right.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Enchanted is the entire cosmos,</p>
+        <p class="line">Since we journey through it as one.</p>
+        <p class="line">What once seemed gray and hopeless,</p>
+        <p class="line">You make shine like a newborn sun.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">So we wander in this magic land,</p>
+        <p class="line">That our love has newly created.</p>
+        <p class="line">The enchantment lies in your touch,</p>
+        <p class="line">Giving me strength never abated.</p>
+      </div>
+    </section>
+
+    <!-- Poem 15 (Him): "Hearts Without Borders" -->
+    <section id="hearts-without-borders" class="poem him">
+      <div class="title">Hearts Without Borders</div>
+      <div class="stanza">
+        <p class="line">No planet too distant, no void too wide,</p>
+        <p class="line">For love as strong as ours to cross.</p>
+        <p class="line">It overcomes space and time alike,</p>
+        <p class="line">Stronger than you could ever gloss.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">The boundaries fall, one by one,</p>
+        <p class="line">When our hearts connect in space.</p>
+        <p class="line">What yesterday seemed impossible,</p>
+        <p class="line">Today leads us to heaven's grace.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">With you beside me, strong I stand,</p>
+        <p class="line">Conquering every steep cosmic ridge.</p>
+        <p class="line">Love makes the difficult seem light,</p>
+        <p class="line">Guides us safely on every bridge.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">So let us break all cosmic borders,</p>
+        <p class="line">That stand between our hearts' desire.</p>
+        <p class="line">Love knows no "impossible" decree,</p>
+        <p class="line">With you I'll traverse the universe entire.</p>
+      </div>
+    </section>
+
+    <!-- Chapter 4 -->
+    <div id="chapter4" class="chapter-title">Chapter 4: Gravitational Trials</div>
+    <div class="chapter-intro">
+      Challenges, conflicts, reconciliation, deeper understanding.
+      Every relationship faces periods of testing that ultimately lead
+      to deeper understanding and stronger connection.
+    </div>
+
+    <!-- Poem 16 (Her): "Songs of Longing" -->
+    <section id="songs-of-longing" class="poem her">
+      <div class="title">Songs of Longing</div>
+      <div class="stanza">
+        <p class="line">A melody resounds in my chest,</p>
+        <p class="line">When I think of you far in space.</p>
+        <p class="line">A sweet song full of yearning joy,</p>
+        <p class="line">That gives me the most beautiful dreams.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Longing sings with gentle tone,</p>
+        <p class="line">Of kisses I'd gladly give to you.</p>
+        <p class="line">Of glances meant only for your eyes,</p>
+        <p class="line">Of love that trembles within me.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">I hum quietly to myself,</p>
+        <p class="line">The melody of you and me.</p>
+        <p class="line">It comforts me when you're not here,</p>
+        <p class="line">Brings your presence close to me.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">So I sing to you my longing song,</p>
+        <p class="line">That echoes across all galaxies.</p>
+        <p class="line">Until it reaches your heart, my love,</p>
+        <p class="line">And brings you back to me.</p>
+      </div>
+    </section>
+
+    <!-- Poem 17 (Him): "Voices in the Void" -->
+    <section id="voices-in-the-void" class="poem him">
+      <div class="title">Voices in the Void</div>
+      <div class="stanza">
+        <p class="line">In silence I hear your voice clear,</p>
+        <p class="line">When all else is quiet around me.</p>
+        <p class="line">It reveals truths I need to hear,</p>
+        <p class="line">Silencing my doubts profoundly.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">The void speaks with subtle power,</p>
+        <p class="line">Of what truly matters in this expanse.</p>
+        <p class="line">It has brought us even closer,</p>
+        <p class="line">When cosmic noise threatened our chance.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">In quiet moments love grows deep,</p>
+        <p class="line">Becomes stronger with each passing day.</p>
+        <p class="line">The soft tones make it complete,</p>
+        <p class="line">Into something nothing can sway.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">So I listen to the gentle voice,</p>
+        <p class="line">That speaks to me from the void.</p>
+        <p class="line">It has made us stronger still,</p>
+        <p class="line">Our love more tightly employed.</p>
+      </div>
+    </section>
+
+    <!-- Poem 18 (Her): "Quantum Resilience" -->
+    <section id="quantum-resilience" class="poem her">
+      <div class="title">Quantum Resilience</div>
+      <div class="stanza">
+        <p class="line">My heart writes verses just for you,</p>
+        <p class="line">In a language only you understand.</p>
+        <p class="line">It composes quietly, with feeling true,</p>
+        <p class="line">Of all you mean to me across this land.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">The poetry of the heart sounds,</p>
+        <p class="line">More beautiful than the finest word.</p>
+        <p class="line">It's what tightly wraps around us,</p>
+        <p class="line">Carrying us over chasms undeterred.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Through highs and lows we've traveled,</p>
+        <p class="line">Yet always this poetry remained true.</p>
+        <p class="line">My heart wrote verses still for you,</p>
+        <p class="line">When everything else seemed torn in two.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">So listen to the poetry,</p>
+        <p class="line">That my heart gladly gives to you.</p>
+        <p class="line">It is my deepest self for you,</p>
+        <p class="line">Guiding you through all storms we go through.</p>
+      </div>
+    </section>
+
+    <!-- Poem 19 (Him): "Lost Stars" -->
+    <section id="lost-stars" class="poem him">
+      <div class="title">Lost Stars</div>
+      <div class="stanza">
+        <p class="line">We searched for stars in the night,</p>
+        <p class="line">That would show us the proper way.</p>
+        <p class="line">But sometimes we thought,</p>
+        <p class="line">They were forever taken from us.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">In dark times, heavy and anxious,</p>
+        <p class="line">Each star seemed so far away.</p>
+        <p class="line">The night was often so cold and long,</p>
+        <p class="line">Until we learned to hope anew.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Now they shine with renewed brilliance,</p>
+        <p class="line">The stars that seemed lost before.</p>
+        <p class="line">They guide our love dance,</p>
+        <p class="line">And let us appreciate the night.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">So I thank you for the dark time,</p>
+        <p class="line">That taught us to stand firm.</p>
+        <p class="line">The stars now shine for us both,</p>
+        <p class="line">Never letting us lose our way again.</p>
+      </div>
+    </section>
+
+    <!-- Poem 20 (Her): "Gentle Wind of Love" -->
+    <section id="gentle-wind-of-love" class="poem her">
+      <div class="title">Gentle Wind of Love</div>
+      <div class="stanza">
+        <p class="line">A gentle breeze strokes through my hair,</p>
+        <p class="line">Reminds me of your tender hand.</p>
+        <p class="line">It makes clear to me once more,</p>
+        <p class="line">What connects us—this cosmic band.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Even when the storm sometimes hit us,</p>
+        <p class="line">It never blew us completely away.</p>
+        <p class="line">It made our roots stronger,</p>
+        <p class="line">That are deeply planted in our hearts.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">The wind carries messages back and forth,</p>
+        <p class="line">From your heart to mine.</p>
+        <p class="line">It whispers softly: "Love him dearly,</p>
+        <p class="line">For he is your home and your jewel."</p>
+      </div>
+      <div class="stanza">
+        <p class="line">So I feel in the gentle wind,</p>
+        <p class="line">The love that eternally holds us.</p>
+        <p class="line">It is what binds our hearts,</p>
+        <p class="line">And carries us through all storms.</p>
+      </div>
+    </section>
+
+    <!-- Chapter 5 -->
+    <div id="chapter5" class="chapter-title">Chapter 5: Quantum Connection</div>
+    <div class="chapter-intro">
+      Mature love, spiritual connection, soul partnership.
+      After the storms comes the calm of a deep, established relationship
+      in which partners meet on a soul level.
+    </div>
+
+    <!-- Poem 21 (Him): "Entangled Realities" -->
+    <section id="entangled-realities" class="poem him">
+      <div class="title">Entangled Realities</div>
+      <div class="stanza">
+        <p class="line">A sound so deep, so manifold,</p>
+        <p class="line">Flows through my being when I see you.</p>
+        <p class="line">Love plays within me powerfully,</p>
+        <p class="line">Like a symphony at its highest crescendo.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Like countless voices, countless tones,</p>
+        <p class="line">United into one masterpiece.</p>
+        <p class="line">So multifaceted is the beauty,</p>
+        <p class="line">Your love awakens inside of me.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">No simple song could ever describe,</p>
+        <p class="line">What you do within my heart.</p>
+        <p class="line">It needs a work of grand design,</p>
+        <p class="line">To show all the depths of our art.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">So plays within me the symphony,</p>
+        <p class="line">Composed only for you.</p>
+        <p class="line">A lifetime's work of harmony,</p>
+        <p class="line">That your love conducts anew.</p>
+      </div>
+    </section>
+
+    <!-- Poem 22 (Her): "Interwoven Souls" -->
+    <section id="interwoven-souls" class="poem her">
+      <div class="title">Interwoven Souls</div>
+      <div class="stanza">
+        <p class="line">Like threads, delicate and silver-fine,</p>
+        <p class="line">Our souls are tightly interwoven.</p>
+        <p class="line">No pattern could be more divine,</p>
+        <p class="line">Than what our love has newly woven.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">At every crossing point a kiss,</p>
+        <p class="line">In every loop a solemn promise.</p>
+        <p class="line">The fabric grows with every bliss,</p>
+        <p class="line">Can never tear, never tarnish.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Time has strengthened our creation,</p>
+        <p class="line">With each year a new thread appears.</p>
+        <p class="line">The patterns it has imprinted,</p>
+        <p class="line">Are full of beauty, void of fears.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">So we remain forever one,</p>
+        <p class="line">Woven in the fabric of time.</p>
+        <p class="line">Two souls no destiny can separate,</p>
+        <p class="line">Connected for eternity sublime.</p>
+      </div>
+    </section>
+
+    <!-- Poem 23 (Him): "Intellect of Love" -->
+    <section id="intellect-of-love" class="poem him">
+      <div class="title">Intellect of Love</div>
+      <div class="stanza">
+        <p class="line">Love is not just emotion pure,</p>
+        <p class="line">It demands the clear mind too.</p>
+        <p class="line">It is a deep thinking game,</p>
+        <p class="line">That lifts us to the highest view.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">To share with you the thought,</p>
+        <p class="line">That dwells deep in my inner space,</p>
+        <p class="line">Never lets my love grow faint,</p>
+        <p class="line">Makes it like a bright lunar face.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">The intellect that binds us tight,</p>
+        <p class="line">Is strong as any passion's might.</p>
+        <p class="line">In it love finds nourishment,</p>
+        <p class="line">That brings us such deep delight.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">So I think of you in every word,</p>
+        <p class="line">In every clever argument.</p>
+        <p class="line">Love grows in this special place,</p>
+        <p class="line">Where heart and mind together are bent.</p>
+      </div>
+    </section>
+
+    <!-- Poem 24 (Her): "Poetic Feeling" -->
+    <section id="poetic-feeling" class="poem her">
+      <div class="title">Poetic Feeling</div>
+      <div class="stanza">
+        <p class="line">A breath of poetry surrounds,</p>
+        <p class="line">What I carry for you in my heart.</p>
+        <p class="line">A tender song that never fades,</p>
+        <p class="line">Accompanies me through night and day.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Words flow gently and pure,</p>
+        <p class="line">When I think of your cosmic love.</p>
+        <p class="line">They adorn my feeling so fine,</p>
+        <p class="line">Are like a precious gift from above.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Poetic is the deep connection,</p>
+        <p class="line">That binds our hearts firmly together.</p>
+        <p class="line">It leads us through the vast expanse,</p>
+        <p class="line">Where love shines sunny forever.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">So be assured, my heart speaks true,</p>
+        <p class="line">In verses that belong only to you.</p>
+        <p class="line">They remain faithful, year after year,</p>
+        <p class="line">And will never be lost from view.</p>
+      </div>
+    </section>
+
+    <!-- Poem 25 (Him): "Structure of the Heart" -->
+    <section id="structure-of-the-heart" class="poem him">
+      <div class="title">Structure of the Heart</div>
+      <div class="stanza">
+        <p class="line">The heart has its own architecture,</p>
+        <p class="line">Built from chambers, strong and clear.</p>
+        <p class="line">It follows love's highest standard,</p>
+        <p class="line">Makes all my feelings appear.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">The structure is firmly joined,</p>
+        <p class="line">Yet for you it beats so wild.</p>
+        <p class="line">No other heart has ever sufficed,</p>
+        <p class="line">To be to mine a perfect mild.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">In every fiber, every part,</p>
+        <p class="line">Your love is firmly built.</p>
+        <p class="line">It makes my ailing heart first heal,</p>
+        <p class="line">Has it with strength newly filled.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">So I carry you within my chest,</p>
+        <p class="line">As architect of my being.</p>
+        <p class="line">You gave my heart new passion,</p>
+        <p class="line">Made two into one agreeing.</p>
+      </div>
+    </section>
+
+    <!-- Chapter 6 -->
+    <div id="chapter6" class="chapter-title">Chapter 6: Eternal Starlight</div>
+    <div class="chapter-intro">
+      Shared future, constancy, transcendence of love.
+      Love matures into a timeless connection that transcends
+      the everyday and reaches a transcendent quality.
+    </div>
+
+    <!-- Poem 26 (Her): "Exquisite Moment" -->
+    <section id="exquisite-moment" class="poem her">
+      <div class="title">Exquisite Moment</div>
+      <div class="stanza">
+        <p class="line">A moment of such splendor,</p>
+        <p class="line">That all time before it pales.</p>
+        <p class="line">A moment that makes me joyful,</p>
+        <p class="line">That takes all worries from me fast.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Exquisite like finest gold,</p>
+        <p class="line">Is every hour we share together.</p>
+        <p class="line">Love has willed it so,</p>
+        <p class="line">That we dwell in such heights forever.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">I hold fast with all my strength,</p>
+        <p class="line">To each precious moment's grace.</p>
+        <p class="line">It gives me courage and new power,</p>
+        <p class="line">Brings me back to you always.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">So I collect the pearls,</p>
+        <p class="line">That our love daily scatters.</p>
+        <p class="line">They shall be my jewel treasure,</p>
+        <p class="line">For all time and eternity.</p>
+      </div>
+    </section>
+
+    <!-- Poem 27 (Him): "Beyond Event Horizons" -->
+    <section id="beyond-event-horizons" class="poem him">
+      <div class="title">Beyond Event Horizons</div>
+      <div class="stanza">
+        <p class="line">Before us lies infinity,</p>
+        <p class="line">An ocean of time and space so vast.</p>
+        <p class="line">We stand hand in hand ready,</p>
+        <p class="line">To share our eternity at last.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">In view of such magnitude small,</p>
+        <p class="line">Becomes all that once burdened us.</p>
+        <p class="line">Only love remains great and pure,</p>
+        <p class="line">Has highest, immeasurable worth to us.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">The stars shine bright above us,</p>
+        <p class="line">As witnesses to our solid bond.</p>
+        <p class="line">They see our love flourishing,</p>
+        <p class="line">In infinitely wide spheres beyond.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">So I stand with you hand in hand,</p>
+        <p class="line">In the face of eternity's might.</p>
+        <p class="line">Love is the strongest connection,</p>
+        <p class="line">That unites us for all time's flight.</p>
+      </div>
+    </section>
+
+    <!-- Poem 28 (Her): "Spiral of Emotions" -->
+    <section id="spiral-of-emotions" class="poem her">
+      <div class="title">Spiral of Emotions</div>
+      <div class="stanza">
+        <p class="line">In spirals turns my feeling deep,</p>
+        <p class="line">When I think of your cosmic love.</p>
+        <p class="line">It rises to the highest goal,</p>
+        <p class="line">Is my most precious treasure trove.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">The spiral leads us deep below,</p>
+        <p class="line">To our being's truest core.</p>
+        <p class="line">It lifts us high with mighty staff,</p>
+        <p class="line">Carries us to every distant star.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">In every circle a new joy,</p>
+        <p class="line">In every turn new strength appears.</p>
+        <p class="line">The spiral brings us always back,</p>
+        <p class="line">To what our love creates and bears.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">So we turn in eternity,</p>
+        <p class="line">In this spiral that never ends.</p>
+        <p class="line">Love gives us the safe escort,</p>
+        <p class="line">Wherever destiny us sends.</p>
+      </div>
+    </section>
+
+    <!-- Poem 29 (Him): "Symbiosis of Souls" -->
+    <section id="symbiosis-of-souls" class="poem him">
+      <div class="title">Symbiosis of Souls</div>
+      <div class="stanza">
+        <p class="line">Like two beings that together live,</p>
+        <p class="line">Nourishing each other, giving strength.</p>
+        <p class="line">So we live, my cosmic child,</p>
+        <p class="line">In a deep soul partnership.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">The symbiosis of our hearts strong,</p>
+        <p class="line">Gives each what the other lacks.</p>
+        <p class="line">It makes from weakness new marrow,</p>
+        <p class="line">Has us forever firmly wed.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">What I don't have, you give to me,</p>
+        <p class="line">What's not yours, I gift to you.</p>
+        <p class="line">So we balance wonderfully,</p>
+        <p class="line">Are complementary evermore.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">In this unity I find peace,</p>
+        <p class="line">That nowhere else could be found.</p>
+        <p class="line">With you I first become truly you,</p>
+        <p class="line">And you with me first I, my star.</p>
+      </div>
+    </section>
+
+    <!-- Poem 30 (Her): "Cosmic Symphony of Being" -->
+    <section id="cosmic-symphony-of-being" class="poem her">
+      <div class="title">Cosmic Symphony of Being</div>
+      <div class="stanza">
+        <p class="line">Within me rings a song so clear,</p>
+        <p class="line">Since you entered my astral plane.</p>
+        <p class="line">It makes my deepest essence real,</p>
+        <p class="line">More than just a passing cosmic rain.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">The symphony of my quantum self,</p>
+        <p class="line">Resonates purely through your love.</p>
+        <p class="line">It's the expression of highest bliss,</p>
+        <p class="line">Letting me truly exist among stars above.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">You've unlocked the frequencies in me,</p>
+        <p class="line">That long slumbered in my core.</p>
+        <p class="line">You've amplified my soul's vibration,</p>
+        <p class="line">Adorned it with beauty never seen before.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">So now I sing my unique cosmic verse,</p>
+        <p class="line">With a voice both clear and strong.</p>
+        <p class="line">The love that blossoms within me,</p>
+        <p class="line">Is my essence's deepest stellar song.</p>
+      </div>
+    </section>
+
+    <!-- Chapter 7 -->
+    <div id="chapter7" class="chapter-title">Chapter 7: Quiet Signals</div>
+    <div class="chapter-intro">
+      The language beneath language: patience, attention, memory and the small signals
+      that make a distant heart feel close.
+    </div>
+
+    <!-- Poem 31 (Him): "Signal in the Silence" -->
+    <section id="signal-in-the-silence" class="poem him">
+      <div class="title">Signal in the Silence</div>
+      <div class="stanza">
+        <p class="line">No beacon burns above the night,</p>
+        <p class="line">No constellation calls my name.</p>
+        <p class="line">Yet something moves through quiet space,</p>
+        <p class="line">A pulse too soft to call a flame.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">I learn the grammar of your pause,</p>
+        <p class="line">The tender weight behind your breath.</p>
+        <p class="line">What noise could never teach the heart,</p>
+        <p class="line">Our stillness understands the best.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Across the dark, the signal stays,</p>
+        <p class="line">A small blue star beneath the skin.</p>
+        <p class="line">I do not need to chase its light;</p>
+        <p class="line">I only need to let it in.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">And when the universe goes still,</p>
+        <p class="line">I hear what distance cannot hide:</p>
+        <p class="line">The quiet world we make together,</p>
+        <p class="line">With every honest thought supplied.</p>
+      </div>
+    </section>
+
+    <!-- Poem 32 (Her): "The Architecture of Patience" -->
+    <section id="the-architecture-of-patience" class="poem her">
+      <div class="title">The Architecture of Patience</div>
+      <div class="stanza">
+        <p class="line">I built no tower out of stone,</p>
+        <p class="line">But rooms where restless questions rest.</p>
+        <p class="line">A window facing open space,</p>
+        <p class="line">A chair that welcomes what is next.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">The beams are made of unhurried days,</p>
+        <p class="line">The walls remember how to bend.</p>
+        <p class="line">No door is locked against surprise,</p>
+        <p class="line">No hallway ends before the end.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">When you arrive, I do not ask</p>
+        <p class="line">The sky to prove it will remain.</p>
+        <p class="line">I make a place for changing weather,</p>
+        <p class="line">And call the rainfall by its name.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Love is not haste disguised as fire,</p>
+        <p class="line">Nor certainty that will not move.</p>
+        <p class="line">It is a house with open windows,</p>
+        <p class="line">Where trust keeps learning how to prove.</p>
+      </div>
+    </section>
+
+    <!-- Poem 33 (Him): "Memory Field" -->
+    <section id="memory-field" class="poem him">
+      <div class="title">Memory Field</div>
+      <div class="stanza">
+        <p class="line">A word you said still warms the room,</p>
+        <p class="line">Long after voices have withdrawn.</p>
+        <p class="line">It gathers light around its edge,</p>
+        <p class="line">A little moon before the dawn.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">The past is not a sealed archive,</p>
+        <p class="line">It changes when we read it through.</p>
+        <p class="line">Each time I choose a kinder meaning,</p>
+        <p class="line">The field grows wider back to you.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Some moments travel without motion,</p>
+        <p class="line">Some distances collapse in thought.</p>
+        <p class="line">A hand once held can still instruct</p>
+        <p class="line">The hands that fear they have forgot.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">I keep no shrine to what has vanished,</p>
+        <p class="line">I keep the lesson, clear and bright:</p>
+        <p class="line">A heart can carry more than absence</p>
+        <p class="line">And still make room for new light.</p>
+      </div>
+    </section>
+
+    <!-- Poem 34 (Her): "Small Gravity" -->
+    <section id="small-gravity" class="poem her">
+      <div class="title">Small Gravity</div>
+      <div class="stanza">
+        <p class="line">It was not thunder, not a star,</p>
+        <p class="line">Not anything the sky could name.</p>
+        <p class="line">You moved one cup beside my own,</p>
+        <p class="line">And ordinary things grew flame.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">A coat upon the waiting chair,</p>
+        <p class="line">Two keys aligned beside the door:</p>
+        <p class="line">The smallest acts can bend a world</p>
+        <p class="line">And make it feel like home once more.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">I used to search the farthest planets</p>
+        <p class="line">For proof that wonder could be true.</p>
+        <p class="line">Now wonder has a quiet rhythm:</p>
+        <p class="line">It is the daily shape of you.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">No orbit needs a grand beginning,</p>
+        <p class="line">No promise needs a trumpet's call.</p>
+        <p class="line">A little gravity, held gently,</p>
+        <p class="line">Can keep two drifting worlds from fall.</p>
+      </div>
+    </section>
+
+    <!-- Poem 35 (Him): "Listening to Dawn" -->
+    <section id="listening-to-dawn" class="poem him">
+      <div class="title">Listening to Dawn</div>
+      <div class="stanza">
+        <p class="line">Before the morning earns its color,</p>
+        <p class="line">The dark is full of patient sound.</p>
+        <p class="line">A distant train, a waking window,</p>
+        <p class="line">The first small heartbeat of the ground.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">I listen for the shape of courage,</p>
+        <p class="line">Not loud enough to shake the sky.</p>
+        <p class="line">It sounds like choosing one more kindness,</p>
+        <p class="line">It sounds like letting fear pass by.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">The horizon does not promise answers,</p>
+        <p class="line">It only opens, pale and wide.</p>
+        <p class="line">Still, every day begins by asking</p>
+        <p class="line">Which truth will walk with us outside?</p>
+      </div>
+      <div class="stanza">
+        <p class="line">I hear your name within the silence,</p>
+        <p class="line">Not as a chain, but as a guide.</p>
+        <p class="line">The dawn is not a destination;</p>
+        <p class="line">It is the step we take beside.</p>
+      </div>
+    </section>
+
+    <!-- Chapter 8 -->
+    <div id="chapter8" class="chapter-title">Chapter 8: Digital Constellations</div>
+    <div class="chapter-intro">
+      Love and attention in a connected age: messages, data, distance and the human
+      presence that no machine can fully simulate.
+    </div>
+
+    <!-- Poem 36 (Her): "A Message Made of Light" -->
+    <section id="a-message-made-of-light" class="poem her">
+      <div class="title">A Message Made of Light</div>
+      <div class="stanza">
+        <p class="line">Your message crossed the sleeping city,</p>
+        <p class="line">A little window in the blue.</p>
+        <p class="line">No wire could carry what it carried,</p>
+        <p class="line">The human warmth I found in you.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">The screen was bright, the room was quiet,</p>
+        <p class="line">The clock forgot its careful pace.</p>
+        <p class="line">A handful of unguarded sentences</p>
+        <p class="line">Turned distance into meeting place.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">We are not pixels, not predictions,</p>
+        <p class="line">Not patterns waiting to be read.</p>
+        <p class="line">A living heart can change the meaning</p>
+        <p class="line">Of every signal that is sent.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">So let the network hold our voices,</p>
+        <p class="line">Let distant satellites approve.</p>
+        <p class="line">The truest transmission still begins</p>
+        <p class="line">Where one brave person says, “I move.”</p>
+      </div>
+    </section>
+
+    <!-- Poem 37 (Him): "Human in the Loop" -->
+    <section id="human-in-the-loop" class="poem him">
+      <div class="title">Human in the Loop</div>
+      <div class="stanza">
+        <p class="line">The model offered perfect answers,</p>
+        <p class="line">A polished map of every road.</p>
+        <p class="line">You asked the question it had missed:</p>
+        <p class="line">Who carries this impossible load?</p>
+      </div>
+      <div class="stanza">
+        <p class="line">No dataset knows the taste of silence,</p>
+        <p class="line">No formula measures when to stay.</p>
+        <p class="line">A hand can interrupt the future</p>
+        <p class="line">Before it optimizes us away.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">We built our tools from borrowed starlight,</p>
+        <p class="line">Then taught them how to speak and see.</p>
+        <p class="line">But every system needs a conscience</p>
+        <p class="line">To choose what it should never be.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">You closed the screen and took my hand,</p>
+        <p class="line">The oldest interface we know.</p>
+        <p class="line">No artificial light replaced</p>
+        <p class="line">The living signal in its glow.</p>
+      </div>
+    </section>
+
+    <!-- Poem 38 (Her): "Syntax of the Heart" -->
+    <section id="syntax-of-the-heart" class="poem her">
+      <div class="title">Syntax of the Heart</div>
+      <div class="stanza">
+        <p class="line">I learned the grammar of your questions,</p>
+        <p class="line">The verbs you use when you are afraid.</p>
+        <p class="line">The pauses placed before forgiveness,</p>
+        <p class="line">The softer nouns your trust has made.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">A heart is not a clean instruction,</p>
+        <p class="line">No prompt can make it fully clear.</p>
+        <p class="line">It changes meaning in the speaking,</p>
+        <p class="line">And finds its truest answer near.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">You taught me errors can be openings,</p>
+        <p class="line">A broken line can still belong.</p>
+        <p class="line">The sentence bends, the sense survives,</p>
+        <p class="line">And imperfection makes it song.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">If love has rules, they keep revising,</p>
+        <p class="line">If truth has form, it breathes and grows.</p>
+        <p class="line">I write your name without completion,</p>
+        <p class="line">So there is space for what comes close.</p>
+      </div>
+    </section>
+
+    <!-- Poem 39 (Him): "Signal to Noise" -->
+    <section id="signal-to-noise" class="poem him">
+      <div class="title">Signal to Noise</div>
+      <div class="stanza">
+        <p class="line">The city speaks in endless channels,</p>
+        <p class="line">Bright notifications fill the air.</p>
+        <p class="line">I close the doors of every screen</p>
+        <p class="line">To hear the one voice waiting there.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Not every urgent thing is vital,</p>
+        <p class="line">Not every bright thing is a star.</p>
+        <p class="line">Some truths arrive without an alert,</p>
+        <p class="line">And travel farther than we are.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Your laughter has a human waveform,</p>
+        <p class="line">No filter makes it more precise.</p>
+        <p class="line">It interrupts the measured system</p>
+        <p class="line">With something stranger: lived advice.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">I choose the signal not because</p>
+        <p class="line">It conquers all the noise outside,</p>
+        <p class="line">But because when the world goes quiet,</p>
+        <p class="line">It keeps a place for me inside.</p>
+      </div>
+    </section>
+
+    <!-- Poem 40 (Her): "Open Source" -->
+    <section id="open-source" class="poem her">
+      <div class="title">Open Source</div>
+      <div class="stanza">
+        <p class="line">I offer you no finished version,</p>
+        <p class="line">No perfect branch without a scar.</p>
+        <p class="line">My history is in the changes,</p>
+        <p class="line">The places where my edges are.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">You do not copy what I give you,</p>
+        <p class="line">You read the reasons underneath.</p>
+        <p class="line">Then leave a thoughtful contribution,</p>
+        <p class="line">A patient proof, a clearer leaf.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">We keep the right to change direction,</p>
+        <p class="line">To fork the path, to merge again.</p>
+        <p class="line">A shared design can still be private,</p>
+        <p class="line">A boundary can remain a friend.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">And if the future runs a diff,</p>
+        <p class="line">Let every honest change be shown.</p>
+        <p class="line">The code of love is not possession;</p>
+        <p class="line">It is a world we build our own.</p>
+      </div>
+    </section>
+
+    <!-- Chapter 9 -->
+    <div id="chapter9" class="chapter-title">Chapter 9: Gravity of Becoming</div>
+    <div class="chapter-intro">
+      Change without erasure: the pull of becoming, the courage to revise a self,
+      and the love that makes transformation less lonely.
+    </div>
+
+    <!-- Poem 41 (Him): "Version of Tomorrow" -->
+    <section id="version-of-tomorrow" class="poem him">
+      <div class="title">Version of Tomorrow</div>
+      <div class="stanza">
+        <p class="line">Tomorrow is not waiting somewhere,</p>
+        <p class="line">A sealed design behind a door.</p>
+        <p class="line">It starts as one untested question:</p>
+        <p class="line">What can this careful heart do more?</p>
+      </div>
+      <div class="stanza">
+        <p class="line">I carry bugs from earlier seasons,</p>
+        <p class="line">Old loops that taught me how to run.</p>
+        <p class="line">But every flaw can name a boundary,</p>
+        <p class="line">And every boundary lets in sun.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">You do not need the final answer,</p>
+        <p class="line">You only need a truer test.</p>
+        <p class="line">A life becomes by small deployments</p>
+        <p class="line">Of what it means to do its best.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">So let me change without abandoning</p>
+        <p class="line">The child who brought me through the night.</p>
+        <p class="line">The future is a living version</p>
+        <p class="line">That keeps the source and adds new light.</p>
+      </div>
+    </section>
+
+    <!-- Poem 42 (Her): "The Shape I Take" -->
+    <section id="the-shape-i-take" class="poem her">
+      <div class="title">The Shape I Take</div>
+      <div class="stanza">
+        <p class="line">I am not fixed like distant planets,</p>
+        <p class="line">Nor finished like a carved design.</p>
+        <p class="line">The water teaches me my outline;</p>
+        <p class="line">The seasons teach me when to shine.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Some days I am a narrow crescent,</p>
+        <p class="line">Some days a door flung open wide.</p>
+        <p class="line">You meet me without forcing answers,</p>
+        <p class="line">And leave the changing world inside.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">I used to call each shift a failure,</p>
+        <p class="line">A loss of what I thought was me.</p>
+        <p class="line">Now every new and honest contour</p>
+        <p class="line">Releases one more way to see.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">If love is real, it does not freeze us,</p>
+        <p class="line">It gives our growing room to start.</p>
+        <p class="line">I take the shape the moment asks for,</p>
+        <p class="line">Still keeping you within my heart.</p>
+      </div>
+    </section>
+
+    <!-- Poem 43 (Him): "Repair Protocol" -->
+    <section id="repair-protocol" class="poem him">
+      <div class="title">Repair Protocol</div>
+      <div class="stanza">
+        <p class="line">When something breaks, we do not hide it,</p>
+        <p class="line">Or call the fracture something small.</p>
+        <p class="line">We place it gently in the daylight,</p>
+        <p class="line">And listen for the first clear call.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">The system needs a truthful record,</p>
+        <p class="line">A pause before another run.</p>
+        <p class="line">A promise made with measured language,</p>
+        <p class="line">A task we finish one by one.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">I bring the parts I could not carry,</p>
+        <p class="line">You bring the patience to inspect.</p>
+        <p class="line">Between us, care becomes a method,</p>
+        <p class="line">And trust becomes a safe effect.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">No repair returns us to the first day,</p>
+        <p class="line">But that is not the work we need.</p>
+        <p class="line">We build a stronger form of staying,</p>
+        <p class="line">With room for every honest speed.</p>
+      </div>
+    </section>
+
+    <!-- Poem 44 (Her): "Becoming Visible" -->
+    <section id="becoming-visible" class="poem her">
+      <div class="title">Becoming Visible</div>
+      <div class="stanza">
+        <p class="line">I held my brightest thoughts in shadow,</p>
+        <p class="line">Afraid that light would make them break.</p>
+        <p class="line">You did not ask me to perform them;</p>
+        <p class="line">You gave them time enough to wake.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">A voice begins as almost nothing,</p>
+        <p class="line">A tremor underneath the word.</p>
+        <p class="line">Then someone listens without fixing,</p>
+        <p class="line">And suddenly the self is heard.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">I do not need a louder mirror,</p>
+        <p class="line">Or praise that turns the room to flame.</p>
+        <p class="line">I need the freedom to be changing,</p>
+        <p class="line">And still be known by more than name.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">So here I am, unfinished, present,</p>
+        <p class="line">A constellation coming through.</p>
+        <p class="line">The light I find is not a spotlight;</p>
+        <p class="line">It is the space I share with you.</p>
+      </div>
+    </section>
+
+    <!-- Poem 45 (Him): "Orbit Revised" -->
+    <section id="orbit-revised" class="poem him">
+      <div class="title">Orbit Revised</div>
+      <div class="stanza">
+        <p class="line">I thought my path was set by distance,</p>
+        <p class="line">By every loss I could explain.</p>
+        <p class="line">Then you arrived with no commandment,</p>
+        <p class="line">And changed the mathematics of pain.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">The orbit did not lose its history,</p>
+        <p class="line">It found another source of light.</p>
+        <p class="line">A body may retain its motion</p>
+        <p class="line">And still be drawn to something right.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">I keep the lessons of the darkness,</p>
+        <p class="line">But not the darkness as my throne.</p>
+        <p class="line">A map can show the route behind me</p>
+        <p class="line">Without deciding where I've grown.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">If we must turn, then let us turn well,</p>
+        <p class="line">With open hands and steady eyes.</p>
+        <p class="line">A revised orbit is still faithful</p>
+        <p class="line">To every star it leaves the skies.</p>
+      </div>
+    </section>
+
+    <!-- Chapter 10 -->
+    <div id="chapter10" class="chapter-title">Chapter 10: After the Stars</div>
+    <div class="chapter-intro">
+      What remains after wonder: devotion, ordinary mornings, shared work and the
+      enduring light we carry forward.
+    </div>
+
+    <!-- Poem 46 (Her): "Morning After Magic" -->
+    <section id="morning-after-magic" class="poem her">
+      <div class="title">Morning After Magic</div>
+      <div class="stanza">
+        <p class="line">The stars have left the window quiet,</p>
+        <p class="line">The comet's trail is almost gone.</p>
+        <p class="line">You reach for coffee, I for daylight,</p>
+        <p class="line">And still the miracle goes on.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">The dishes wait, the floor needs sweeping,</p>
+        <p class="line">The world returns its weight and sound.</p>
+        <p class="line">But wonder does not need a spotlight;</p>
+        <p class="line">It finds a home in what we've found.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">A love that lasts is not less cosmic</p>
+        <p class="line">Because it learns the price of bread.</p>
+        <p class="line">It is the hand that keeps on reaching</p>
+        <p class="line">When all the silver light has fled.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">So let the morning have its silence,</p>
+        <p class="line">Let ordinary hours be true.</p>
+        <p class="line">The universe is not above us;</p>
+        <p class="line">It is the life we make anew.</p>
+      </div>
+    </section>
+
+    <!-- Poem 47 (Him): "The Long Return" -->
+    <section id="the-long-return" class="poem him">
+      <div class="title">The Long Return</div>
+      <div class="stanza">
+        <p class="line">We travel far to meet the center,</p>
+        <p class="line">Through bright inventions, grief and rain.</p>
+        <p class="line">The road is not a line of progress;</p>
+        <p class="line">It bends to teach us home again.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">I lost the map, then found a question</p>
+        <p class="line">More useful than a promised shore:</p>
+        <p class="line">What do I want to carry forward,</p>
+        <p class="line">And what will I release at the door?</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Your voice became a quiet compass,</p>
+        <p class="line">Not telling me which way to go.</p>
+        <p class="line">It named the places I was hiding,</p>
+        <p class="line">And let the honest distance show.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">The long return is not retreating,</p>
+        <p class="line">It is a deeper form of flight.</p>
+        <p class="line">We come back changed, but not divided,</p>
+        <p class="line">With more of truth and less of night.</p>
+      </div>
+    </section>
+
+    <!-- Poem 48 (Her): "Constellation of Care" -->
+    <section id="constellation-of-care" class="poem her">
+      <div class="title">Constellation of Care</div>
+      <div class="stanza">
+        <p class="line">Care is a constellation, not</p>
+        <p class="line">One star that claims the whole design.</p>
+        <p class="line">It lives in meals and patient questions,</p>
+        <p class="line">In showing up at closing time.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">It has a hundred quiet signals,</p>
+        <p class="line">A coat, a call, a door held wide.</p>
+        <p class="line">No single gesture proves forever;</p>
+        <p class="line">The pattern does, when days decide.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">I used to wait for grand declarations,</p>
+        <p class="line">For lightning to confirm the sky.</p>
+        <p class="line">Now I can read the patient orbit</p>
+        <p class="line">Of people who refuse goodbye.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">If one small light goes out between us,</p>
+        <p class="line">We do not call the heavens bare.</p>
+        <p class="line">We move our lamps a little closer</p>
+        <p class="line">And redraw the shape of care.</p>
+      </div>
+    </section>
+
+    <!-- Poem 49 (Him): "No Final Frontier" -->
+    <section id="no-final-frontier" class="poem him">
+      <div class="title">No Final Frontier</div>
+      <div class="stanza">
+        <p class="line">Beyond the edge, another edge waits,</p>
+        <p class="line">Another dark to cross with grace.</p>
+        <p class="line">The universe keeps opening outward,</p>
+        <p class="line">But home is still a human place.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">We name the stars to make them nearer,</p>
+        <p class="line">We build machines to hear them sing.</p>
+        <p class="line">Yet every frontier asks a question:</p>
+        <p class="line">What kind of life will knowledge bring?</p>
+      </div>
+      <div class="stanza">
+        <p class="line">I want a future large with wonder,</p>
+        <p class="line">But gentle with the lives we lead.</p>
+        <p class="line">A wider sky is not enough if</p>
+        <p class="line">The smallest heart is left in need.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">So take my hand beyond the boundary,</p>
+        <p class="line">Not as a conqueror, but a friend.</p>
+        <p class="line">There is no final frontier waiting;</p>
+        <p class="line">There is the care we choose to extend.</p>
+      </div>
+    </section>
+
+    <!-- Poem 50 (Her): "The Light We Leave" -->
+    <section id="the-light-we-leave" class="poem her">
+      <div class="title">The Light We Leave</div>
+      <div class="stanza">
+        <p class="line">One day the instruments grow quiet,</p>
+        <p class="line">The last transmission fades from view.</p>
+        <p class="line">Still, somewhere in a living memory,</p>
+        <p class="line">A small bright sentence carries you.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Not monuments, not perfect records,</p>
+        <p class="line">Not proof that we were always right.</p>
+        <p class="line">The light we leave is how we answered</p>
+        <p class="line">A frightened world with borrowed light.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">A child may find an open doorway,</p>
+        <p class="line">A stranger may feel less alone.</p>
+        <p class="line">The smallest kindness travels farther</p>
+        <p class="line">Than any signal we have known.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">And if the stars forget our names,</p>
+        <p class="line">The night will not be empty then.</p>
+        <p class="line">We were the light another needed;</p>
+        <p class="line">We will become that light again.</p>
+      </div>
+    </section>
+
+    <!-- Chapter 11 -->
+    <div id="chapter11" class="chapter-title">Chapter 11: Many Tongues, One Sky</div>
+    <div class="chapter-intro">
+      Twenty new voices from around the world: each language carries its own rhythm,
+      yet longing, care and wonder still recognize one another beneath the stars.
+    </div>
+
+    <!-- Poem 51: German -->
+    <section id="zwischen-zwei-himmeln" class="poem him" lang="de" data-language="Deutsch · German">
+      <div class="title">Zwischen zwei Himmeln</div>
+      <div class="stanza">
+        <p class="line">Zwischen zwei Himmeln liegt ein leiser Weg,</p>
+        <p class="line">den keiner auf einer Karte sieht.</p>
+        <p class="line">Du gehst ihn mit dem ersten Schritt,</p>
+        <p class="line">und plötzlich weiß ich, dass er zieht.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Die Nacht bewahrt, was Worte scheuen,</p>
+        <p class="line">ein Blick, der keine Antwort braucht.</p>
+        <p class="line">Im Schweigen kann ein Herz sich freuen,</p>
+        <p class="line">weil Nähe nicht nach Lautstärke sucht.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Wir tragen alte Sterne weiter,</p>
+        <p class="line">doch geben ihnen neuen Raum.</p>
+        <p class="line">Was gestern noch wie Grenze wirkte,</p>
+        <p class="line">wird heute Tür und morgen Traum.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Und wenn der Morgen Fragen stellt,</p>
+        <p class="line">bleibst du nicht fern, bleibst neben mir.</p>
+        <p class="line">Zwei Hälften einer offenen Welt,</p>
+        <p class="line">ein Himmel hier, ein Himmel hier.</p>
+      </div>
+    </section>
+
+    <!-- Poem 52: Spanish -->
+    <section id="la-casa-del-viento" class="poem her" lang="es" data-language="Español · Spanish">
+      <div class="title">La Casa del Viento</div>
+      <div class="stanza">
+        <p class="line">Construí una casa con viento,</p>
+        <p class="line">sin paredes, sin llave, sin final.</p>
+        <p class="line">Llegaste con la luz de la tarde</p>
+        <p class="line">y el aire aprendió a descansar.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">En la mesa dejamos preguntas,</p>
+        <p class="line">junto al pan y la sal de la voz.</p>
+        <p class="line">Cada duda encontró una ventana,</p>
+        <p class="line">cada miedo una parte del sol.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">No prometimos quedarnos iguales,</p>
+        <p class="line">ni vencer al invierno los dos.</p>
+        <p class="line">Prometimos mirarnos despacio</p>
+        <p class="line">cuando el mundo cambiara de voz.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Si la noche deshace la casa,</p>
+        <p class="line">la volvemos a hacer al andar.</p>
+        <p class="line">El amor no es un techo inmóvil:</p>
+        <p class="line">es el lugar donde vuelve el aire a entrar.</p>
+      </div>
+    </section>
+
+    <!-- Poem 53: French -->
+    <section id="lumiere-apres-la-pluie" class="poem him" lang="fr" data-language="Français · French">
+      <div class="title">Lumière après la pluie</div>
+      <div class="stanza">
+        <p class="line">La pluie a lavé les fenêtres,</p>
+        <p class="line">le ciel repose sur les toits.</p>
+        <p class="line">Dans le silence qui peut naître,</p>
+        <p class="line">je reconnais le son de ta voix.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Nous n'avons pas vaincu l'orage,</p>
+        <p class="line">nous avons appris à l'entendre.</p>
+        <p class="line">Chaque éclair ouvrait un passage,</p>
+        <p class="line">chaque peur nous rendait plus tendre.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">La lumière ne promet rien,</p>
+        <p class="line">elle traverse simplement le verre.</p>
+        <p class="line">Je prends ta main, tu prends la mienne,</p>
+        <p class="line">et le jour devient moins sévère.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">S'il faut recommencer demain,</p>
+        <p class="line">nous garderons cette clarté:</p>
+        <p class="line">deux cœurs, un chemin incertain,</p>
+        <p class="line">et la pluie déjà passée.</p>
+      </div>
+    </section>
+
+    <!-- Poem 54: Italian -->
+    <section id="nella-stessa-orbita" class="poem her" lang="it" data-language="Italiano · Italian">
+      <div class="title">Nella stessa orbita</div>
+      <div class="stanza">
+        <p class="line">Non siamo nati dalla stessa stella,</p>
+        <p class="line">né abbiamo visto lo stesso blu.</p>
+        <p class="line">Ma la distanza, quando è bella,</p>
+        <p class="line">sa diventare spazio per di più.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Tu porti il vento delle colline,</p>
+        <p class="line">io porto il sale del mare aperto.</p>
+        <p class="line">Le nostre strade, prima lontane,</p>
+        <p class="line">si incontrano in un cielo certo.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Non serve avere la stessa voce,</p>
+        <p class="line">per dire insieme la verità.</p>
+        <p class="line">Un cuore ascolta, l'altro conosce</p>
+        <p class="line">la musica della libertà.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">E se domani cambia la sorte,</p>
+        <p class="line">cambierà il modo, non il calore.</p>
+        <p class="line">Restiamo aperti come porte,</p>
+        <p class="line">nella stessa orbita del cuore.</p>
+      </div>
+    </section>
+
+    <!-- Poem 55: Portuguese -->
+    <section id="mare-de-dentro" class="poem him" lang="pt" data-language="Português · Portuguese">
+      <div class="title">Maré de dentro</div>
+      <div class="stanza">
+        <p class="line">Há uma maré dentro do peito,</p>
+        <p class="line">que sobe quando penso em ti.</p>
+        <p class="line">Não pede porto nem direito,</p>
+        <p class="line">apenas encontra onde seguir.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">O mundo muda de aparência</p>
+        <p class="line">quando a esperança aprende a ver.</p>
+        <p class="line">A distância perde a violência</p>
+        <p class="line">se há uma voz para responder.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Guardamos sonhos sem algemas,</p>
+        <p class="line">deixamos o futuro respirar.</p>
+        <p class="line">Amar também é ter problemas</p>
+        <p class="line">e ainda assim querer ficar.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Quando a maré baixar um dia,</p>
+        <p class="line">ficará a areia, ficará a luz.</p>
+        <p class="line">O que foi cuidado não se esvazia:</p>
+        <p class="line">leva o caminho que nos conduz.</p>
+      </div>
+    </section>
+
+    <!-- Poem 56: Dutch -->
+    <section id="waar-de-stilte-landt" class="poem her" lang="nl" data-language="Nederlands · Dutch">
+      <div class="title">Waar de stilte landt</div>
+      <div class="stanza">
+        <p class="line">De avond legt zijn blauwe handen</p>
+        <p class="line">zacht op de daken van de stad.</p>
+        <p class="line">Jij laat de haast van vroeger stranden,</p>
+        <p class="line">alsof de tijd op ons gewacht had.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">We spreken niet om alles te verklaren,</p>
+        <p class="line">maar om elkaar nabij te zijn.</p>
+        <p class="line">De stilte leert ons langzaam sparen</p>
+        <p class="line">wat waar is onder ieder schijn.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Een kleine lamp, een open raam,</p>
+        <p class="line">de regen tikt een rustig lied.</p>
+        <p class="line">Ik hoor mijn eigen adem samen</p>
+        <p class="line">met jouw aanwezigheid, meer niet.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">En als de ochtend verder wandelt,</p>
+        <p class="line">blijft iets van deze avond staan:</p>
+        <p class="line">de plek waar stilte veilig landt,</p>
+        <p class="line">en wij opnieuw beginnen gaan.</p>
+      </div>
+    </section>
+
+    <!-- Poem 57: Swedish -->
+    <section id="mellan-ljus" class="poem him" lang="sv" data-language="Svenska · Swedish">
+      <div class="title">Mellan ljus</div>
+      <div class="stanza">
+        <p class="line">Mellan morgon, mellan natt,</p>
+        <p class="line">finns en stund som ingen äger.</p>
+        <p class="line">Där blir varje andetag</p>
+        <p class="line">en liten väg som hjärtat väger.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Du kom nära utan krav,</p>
+        <p class="line">som en hand mot frusna rutor.</p>
+        <p class="line">Värmen stannade där du var,</p>
+        <p class="line">och gav tystnaden nya rötter.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Vi behöver inte veta allt,</p>
+        <p class="line">inte se den sista stranden.</p>
+        <p class="line">Det räcker att gå varsamt nu,</p>
+        <p class="line">med våra namn i samma handen.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">När den långa vintern kommer,</p>
+        <p class="line">sparar vi ett sommarfrö.</p>
+        <p class="line">Mellan mörker, mellan ljus,</p>
+        <p class="line">lär vi oss att leva ändå.</p>
+      </div>
+    </section>
+
+    <!-- Poem 58: Polish -->
+    <section id="mapa-ciszy" class="poem her" lang="pl" data-language="Polski · Polish">
+      <div class="title">Mapa ciszy</div>
+      <div class="stanza">
+        <p class="line">Na mapie ciszy są małe drogi,</p>
+        <p class="line">których nie widać w świetle dnia.</p>
+        <p class="line">Prowadzą tam, gdzie krok jest trwogi,</p>
+        <p class="line">lecz obok ciebie oddech trwa.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Nie trzeba słów, by nazwać bliskość,</p>
+        <p class="line">gdy dłonie znają własny rytm.</p>
+        <p class="line">Wystarczy chwila, zwykła, czysta,</p>
+        <p class="line">by noc przestała być jak dym.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Zostawmy błędy pod drzewami,</p>
+        <p class="line">niech uczą ziemię nowych zmian.</p>
+        <p class="line">My pójdźmy dalej z otwartymi</p>
+        <p class="line">sercami, które znały stan.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">A kiedy zgubisz własną stronę,</p>
+        <p class="line">odnajdziesz światło w moim głosie.</p>
+        <p class="line">Na mapie ciszy są ramiona,</p>
+        <p class="line">i miejsce, które noszę w sobie.</p>
+      </div>
+    </section>
+
+    <!-- Poem 59: Czech -->
+    <section id="dum-z-ranniho-svetla" class="poem him" lang="cs" data-language="Čeština · Czech">
+      <div class="title">Dům z ranního světla</div>
+      <div class="stanza">
+        <p class="line">Postavili jsme dům z ranního světla,</p>
+        <p class="line">bez cihel, bez střechy, bez zdí.</p>
+        <p class="line">Jen tvoje dlaň se ke mně spletla</p>
+        <p class="line">a den nás pomalu probudí.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">V každém pokoji spí otázka,</p>
+        <p class="line">v každém okně čeká nový směr.</p>
+        <p class="line">Láska není hotová pohádka,</p>
+        <p class="line">je cesta, kde se učíme věřit.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Když přijde vítr, otevřeme vrata,</p>
+        <p class="line">ať projde tím, co není naše.</p>
+        <p class="line">Co zůstane, má sílu zlata,</p>
+        <p class="line">co odejde, nás nezmaže.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Tak zůstaň chvíli, než se rozední,</p>
+        <p class="line">než svět si vezme vlastní hlas.</p>
+        <p class="line">Dům z ranního světla nikdy nezmizí,</p>
+        <p class="line">když v něm umíme být zas.</p>
+      </div>
+    </section>
+
+    <!-- Poem 60: Romanian -->
+    <section id="in-aceeasi-lumina" class="poem her" lang="ro" data-language="Română · Romanian">
+      <div class="title">În aceeași lumină</div>
+      <div class="stanza">
+        <p class="line">În aceeași lumină ne întâlnim,</p>
+        <p class="line">deși venim din nopți diferite.</p>
+        <p class="line">Cu fiecare pas ne amintim</p>
+        <p class="line">că inimile pot fi unite.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Nu cerem cerului răspunsuri,</p>
+        <p class="line">îi lăsăm norii să se miște.</p>
+        <p class="line">În gesturi mici, în ochii noștri,</p>
+        <p class="line">o promisiune încă există.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Când drumul pare fără margini,</p>
+        <p class="line">îl facem loc cu loc, încet.</p>
+        <p class="line">Iubirea nu alungă timpul,</p>
+        <p class="line">dar îi dă inimii un sens complet.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Și dacă lumea se va schimba,</p>
+        <p class="line">vom păstra lumina dintre noi.</p>
+        <p class="line">În aceeași stea, în altă zi,</p>
+        <p class="line">vom fi din nou aproape amândoi.</p>
+      </div>
+    </section>
+
+    <!-- Poem 61: Greek -->
+    <section id="meta-ti-vrochi" class="poem him" lang="el" data-language="Ελληνικά · Greek">
+      <div class="title">Μετά τη βροχή</div>
+      <div class="stanza">
+        <p class="line">Μετά τη βροχή ο δρόμος λάμπει,</p>
+        <p class="line">κι ο ουρανός ξαναμιλά.</p>
+        <p class="line">Στο χέρι σου η νύχτα αλλάζει,</p>
+        <p class="line">σαν να αρχίζει η ζωή ξανά.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Δεν χρειάζεται να ξέρουμε</p>
+        <p class="line">πού θα μας πάει ο άνεμος.</p>
+        <p class="line">Αρκεί που δίπλα προχωρούμε</p>
+        <p class="line">με μια καρδιά κι έναν ρυθμό.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Οι φόβοι μένουν σαν σταγόνες</p>
+        <p class="line">πάνω στα φύλλα της αυγής.</p>
+        <p class="line">Μα η ελπίδα βρίσκει δρόμους</p>
+        <p class="line">εκεί που δεν τους είδες χθες.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Κι αν έρθει πάλι καταιγίδα,</p>
+        <p class="line">θα μείνουμε κοντά, απλά.</p>
+        <p class="line">Μετά τη βροχή υπάρχει πάντα</p>
+        <p class="line">μια καθαρότερη ματιά.</p>
+      </div>
+    </section>
+
+    <!-- Poem 62: Turkish -->
+    <section id="ayni-gokyuzu" class="poem her" lang="tr" data-language="Türkçe · Turkish">
+      <div class="title">Aynı Gökyüzü</div>
+      <div class="stanza">
+        <p class="line">Aynı gökyüzüne bakıyoruz,</p>
+        <p class="line">başka şehirlerde, uzaklarda.</p>
+        <p class="line">Bir yıldız düşüyor aramızdan,</p>
+        <p class="line">ışığı kalıyor avuçlarda.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Sözler bazen yetişemiyor,</p>
+        <p class="line">sessizlik daha açık konuşuyor.</p>
+        <p class="line">Kalbin kapısını yavaş çalan</p>
+        <p class="line">bir umut içeride büyüyor.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Ne dünün yükü bizi durdursun,</p>
+        <p class="line">ne yarının adı korkutsun.</p>
+        <p class="line">Bugün bir adım atmak yeter,</p>
+        <p class="line">yol kendini bize anlatsın.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Aynı gökyüzü, farklı nefesler,</p>
+        <p class="line">aynı ışıkta buluşur yine.</p>
+        <p class="line">Sen nereye gidersen git,</p>
+        <p class="line">kalbim bir yol bulur yanına.</p>
+      </div>
+    </section>
+
+    <!-- Poem 63: Arabic -->
+    <section id="athar-al-daw" class="poem him" lang="ar" dir="rtl" data-language="العربية · Arabic">
+      <div class="title">أثر الضوء</div>
+      <div class="stanza">
+        <p class="line">بعدَ المطرِ ينامُ الطريقُ،</p>
+        <p class="line">وتفتحُ النافذةُ قلبَها.</p>
+        <p class="line">أمشي وفي يدي أثرُ ضوءٍ،</p>
+        <p class="line">كأنَّ الصباحَ يعرفُ خطوتي.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">لا نحتاجُ وعداً كبيراً،</p>
+        <p class="line">يكفينا أن نسمعَ بعضَنا.</p>
+        <p class="line">في الصمتِ تنمو شجرةُ ثقةٍ،</p>
+        <p class="line">وتصيرُ المسافةُ جسراً لنا.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">إن تغيّرَ وجهُ السماءِ،</p>
+        <p class="line">لا يضيعُ ما حفظناهُ من دفء.</p>
+        <p class="line">كلُّ قلبٍ حملَ قلباً يوماً</p>
+        <p class="line">يعرفُ كيف يعودُ إلى النور.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">فخذ يدي ولا تسألْ أين،</p>
+        <p class="line">فالطريقُ يُخلقُ حين نمشي.</p>
+        <p class="line">يبقى من الحبِّ أثرٌ صغيرٌ،</p>
+        <p class="line">يقودُنا إلى بعضِنا دائماً.</p>
+      </div>
+    </section>
+
+    <!-- Poem 64: Hebrew -->
+    <section id="bein-shnei-orot" class="poem her" lang="he" dir="rtl" data-language="עברית · Hebrew">
+      <div class="title">בין שני אורות</div>
+      <div class="stanza">
+        <p class="line">בין שני אורות הדרך נפתחת,</p>
+        <p class="line">לא קו ישר ולא הבטחה.</p>
+        <p class="line">אתה מביא את השקט אליי,</p>
+        <p class="line">ואני מביאה נשימה.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">אין צורך לדעת את הסוף,</p>
+        <p class="line">די בצעד שנעשה עכשיו.</p>
+        <p class="line">כל פחד שמקבל שם בקול</p>
+        <p class="line">מאבד מעט מן הכוח שלו.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">הזיכרונות אינם כלא,</p>
+        <p class="line">הם חלונות אל מה שלמדנו.</p>
+        <p class="line">מבעד לזכוכית הישנה</p>
+        <p class="line">רואים אור חדש שיצרנו.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">ואם הלילה יכסה הכול,</p>
+        <p class="line">נשמור גחלת בין הידיים.</p>
+        <p class="line">בין שני אורות, בלב הפתוח,</p>
+        <p class="line">נמצא את הבית פעמיים.</p>
+      </div>
+    </section>
+
+    <!-- Poem 65: Hindi -->
+    <section id="barish-ke-baad" class="poem him" lang="hi" data-language="हिन्दी · Hindi">
+      <div class="title">बारिश के बाद</div>
+      <div class="stanza">
+        <p class="line">बारिश के बाद सड़क चमकती,</p>
+        <p class="line">आकाश धुला-धुला सा है।</p>
+        <p class="line">तुमने हाथ बढ़ाया चुपचाप,</p>
+        <p class="line">दिल ने कहा—यही रास्ता है।</p>
+      </div>
+      <div class="stanza">
+        <p class="line">हर डर का एक नाम रखा हमने,</p>
+        <p class="line">हर आँसू को जगह मिली।</p>
+        <p class="line">जो बात कही नहीं जा सकती,</p>
+        <p class="line">वह आँखों में साफ़ खिली।</p>
+      </div>
+      <div class="stanza">
+        <p class="line">कल की चिंता दूर नहीं है,</p>
+        <p class="line">फिर भी आज हमारा है।</p>
+        <p class="line">छोटे-छोटे सच्चे कदमों में</p>
+        <p class="line">जीवन ने आकार सँवारा है।</p>
+      </div>
+      <div class="stanza">
+        <p class="line">जब फिर बादल लौटेंगे भी,</p>
+        <p class="line">रोशनी को याद रखेंगे।</p>
+        <p class="line">बारिश के बाद मिले जो साथी,</p>
+        <p class="line">उसके साथ ही आगे चलेंगे।</p>
+      </div>
+    </section>
+
+    <!-- Poem 66: Bengali -->
+    <section id="eki-akash" class="poem her" lang="bn" data-language="বাংলা · Bengali">
+      <div class="title">একই আকাশ</div>
+      <div class="stanza">
+        <p class="line">একই আকাশ নীল হয়ে থাকে,</p>
+        <p class="line">দূর শহরে, দূর ঘরে।</p>
+        <p class="line">তোমার কথা বাতাস হয়ে</p>
+        <p class="line">নরম করে জানালা ধরে।</p>
+      </div>
+      <div class="stanza">
+        <p class="line">নীরবতারও ভাষা আছে,</p>
+        <p class="line">শুনতে হয় ধীরে ধীরে।</p>
+        <p class="line">একটি হাতের উষ্ণতাতে</p>
+        <p class="line">রাত নেমে যায় নীড়ে।</p>
+      </div>
+      <div class="stanza">
+        <p class="line">যে পথ ছিল অচেনা আগে,</p>
+        <p class="line">পায়ের ছাপে চেনা হয়।</p>
+        <p class="line">ভালোবাসা মানে শুধু থাকা নয়,</p>
+        <p class="line">ফিরে আসার সাহসও হয়।</p>
+      </div>
+      <div class="stanza">
+        <p class="line">কাল যদি সব বদলে যায়,</p>
+        <p class="line">আলো থাকবে চোখের তলে।</p>
+        <p class="line">একই আকাশ, ভিন্ন ঋতু,</p>
+        <p class="line">আমরা থাকব পাশাপাশি চলে।</p>
+      </div>
+    </section>
+
+    <!-- Poem 67: Japanese -->
+    <section id="hikari-no-ibasho" class="poem him" lang="ja" data-language="日本語 · Japanese">
+      <div class="title">光の居場所</div>
+      <div class="stanza">
+        <p class="line">雨のあと　静かな道に</p>
+        <p class="line">小さな空が　映っている</p>
+        <p class="line">きみの声を　思い出すたび</p>
+        <p class="line">遠い星まで　近くなる</p>
+      </div>
+      <div class="stanza">
+        <p class="line">言葉よりも　深いところで</p>
+        <p class="line">心はそっと　返事する</p>
+        <p class="line">触れない距離を　越えるように</p>
+        <p class="line">夜の窓辺に　灯りがともる</p>
+      </div>
+      <div class="stanza">
+        <p class="line">明日のことは　まだ知らない</p>
+        <p class="line">だから今を　大切にする</p>
+        <p class="line">変わる季節を　怖がらずに</p>
+        <p class="line">同じ歩幅で　歩いていく</p>
+      </div>
+      <div class="stanza">
+        <p class="line">もしも夜空が　消えても</p>
+        <p class="line">手のひらには　光が残る</p>
+        <p class="line">きみと見つけた　その場所を</p>
+        <p class="line">帰る場所と　呼んでみる</p>
+      </div>
+    </section>
+
+    <!-- Poem 68: Korean -->
+    <section id="uriui-gyejeol" class="poem her" lang="ko" data-language="한국어 · Korean">
+      <div class="title">우리의 계절</div>
+      <div class="stanza">
+        <p class="line">비가 지난 창가에 앉아</p>
+        <p class="line">젖은 하늘을 바라본다.</p>
+        <p class="line">네가 남긴 작은 온기가</p>
+        <p class="line">오늘의 방을 밝혀 준다.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">모든 답을 알 필요 없이</p>
+        <p class="line">한 걸음씩 천천히 간다.</p>
+        <p class="line">두려움도 이름을 부르면</p>
+        <p class="line">조금씩 길을 내어 준다.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">어제의 마음 그대로가 아닌</p>
+        <p class="line">새로운 내가 되어도 괜찮다.</p>
+        <p class="line">변하는 우리를 바라보며</p>
+        <p class="line">사랑은 더 깊어져 간다.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">긴 밤이 다시 찾아와도</p>
+        <p class="line">서로의 불빛을 기억하자.</p>
+        <p class="line">다른 계절을 지나더라도</p>
+        <p class="line">우리의 봄을 잊지 말자.</p>
+      </div>
+    </section>
+
+    <!-- Poem 69: Mandarin Chinese -->
+    <section id="ba-xingguang-liuxia" class="poem him" lang="zh" data-language="中文 · Mandarin Chinese">
+      <div class="title">把星光留下</div>
+      <div class="stanza">
+        <p class="line">雨后的街，安静发亮，</p>
+        <p class="line">天空落在小小的水洼。</p>
+        <p class="line">你说远方并不遥远，</p>
+        <p class="line">只要有人愿意回答。</p>
+      </div>
+      <div class="stanza">
+        <p class="line">我们不把明天写满，</p>
+        <p class="line">给变化留一扇窗。</p>
+        <p class="line">每一次真诚的停留，</p>
+        <p class="line">都让心有新的方向。</p>
+      </div>
+      <div class="stanza">
+        <p class="line">如果黑夜经过屋顶，</p>
+        <p class="line">就把灯放在彼此身旁。</p>
+        <p class="line">不必成为最亮的星，</p>
+        <p class="line">只要照见回家的路上。</p>
+      </div>
+      <div class="stanza">
+        <p class="line">等世界再次改变模样，</p>
+        <p class="line">我们仍记得这片月光。</p>
+        <p class="line">把星光留在掌心里，</p>
+        <p class="line">把温柔带向更远地方。</p>
+      </div>
+    </section>
+
+    <!-- Poem 70: Swahili -->
+    <section id="mwanga-wa-kesho" class="poem her" lang="sw" data-language="Kiswahili · Swahili">
+      <div class="title">Mwanga wa Kesho</div>
+      <div class="stanza">
+        <p class="line">Baada ya mvua, njia hung'aa,</p>
+        <p class="line">anga hujisitiri juu ya paa.</p>
+        <p class="line">Nikisikia sauti yako karibu,</p>
+        <p class="line">moyo wangu hupata mahali pa kukaa.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Hatutaki majibu yote leo,</p>
+        <p class="line">hatua moja inatosha kuanza.</p>
+        <p class="line">Hofu ikipewa jina kwa upole,</p>
+        <p class="line">hujifunza kupungua na kuondoka.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Kila moyo hubeba nyota,</p>
+        <p class="line">hata usiku unapokuwa mrefu.</p>
+        <p class="line">Ukaribu si kukaa bila kubadilika,</p>
+        <p class="line">ni kukua pamoja bila kupotea.</p>
+      </div>
+      <div class="stanza">
+        <p class="line">Kesho ikibadilisha dunia,</p>
+        <p class="line">tutahifadhi mwanga wa leo.</p>
+        <p class="line">Tukitembea chini ya anga moja,</p>
+        <p class="line">tutapata njia ya kurudi nyumbani.</p>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Back to Top Button -->
+  <a href="#" class="back-to-top" id="back-to-top">↑</a>
+
+  <footer>
+    <p>&copy; 2025 POETIC NEURAL | Cosmic Love Verses – All Rights Reserved</p>
+  </footer>
+
+  <script>
+    // Loading Screen
+    window.addEventListener('load', function() {
+      setTimeout(function() {
+        document.querySelector('.loader').classList.add('hidden');
+      }, 2000);
+    });
+
+    // Burger Menu Toggle
+    const menuToggle = document.querySelector('.menu-toggle');
+    const cosmicNav = document.querySelector('.cosmic-nav');
+
+    menuToggle.addEventListener('click', () => {
+      cosmicNav.classList.toggle('active');
+    });
+
+    // Close menu when clicking a link
+    document.querySelectorAll('.cosmic-nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        cosmicNav.classList.remove('active');
+      });
+    });
+
+    // Create starry background
+    const starsContainer = document.getElementById('stars-container');
+
+    // Create stars
+    function createStars() {
+      const layers = 3;
+      const starsPerLayer = 70;
+
+      for (let layer = 1; layer <= layers; layer++) {
+        for (let i = 0; i < starsPerLayer; i++) {
+          const star = document.createElement('div');
+          star.classList.add('star', `layer-${layer}`);
+
+          // Random properties
+          star.style.setProperty('--top', `${Math.random() * 100}%`);
+          star.style.setProperty('--left', `${Math.random() * 100}%`);
+          star.style.setProperty('--opacity', `${0.5 + Math.random() * 0.5}`);
+
+          starsContainer.appendChild(star);
+        }
+      }
+    }
+
+    // Create comets
+    function createComets() {
+      const cometCount = 5;
+
+      for (let i = 0; i < cometCount; i++) {
+        const comet = document.createElement('div');
+        comet.classList.add('comet');
+
+        // Random properties
+        comet.style.setProperty('--top', `${Math.random() * 100}%`);
+        comet.style.setProperty('--duration', `${15 + Math.random() * 20}s`);
+        comet.style.setProperty('--delay', `${Math.random() * 30}s`);
+        comet.style.setProperty('--angle', `${Math.random() * 20 - 10}deg`);
+
+        starsContainer.appendChild(comet);
+      }
+    }
+
+    // Create stars and comets
+    createStars();
+    createComets();
+
+    // Intersection Observer for revealing poems
+    const poems = document.querySelectorAll('.poem');
+    const poemObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          // Once visible, stop observing
+          poemObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.1,
+      rootMargin: '0px 0px -10% 0px'
+    });
+
+    poems.forEach(poem => {
+      poemObserver.observe(poem);
+    });
+
+    // Back to top button
+    const backToTopButton = document.getElementById('back-to-top');
+
+    window.addEventListener('scroll', () => {
+      if (window.pageYOffset > 300) {
+        backToTopButton.classList.add('visible');
+      } else {
+        backToTopButton.classList.remove('visible');
+      }
+    });
+
+    backToTopButton.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+
+        const targetId = this.getAttribute('href');
+        const targetElement = document.querySelector(targetId);
+
+        if (targetElement) {
+          const navHeight = document.querySelector('.cosmic-nav').offsetHeight;
+          const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - navHeight;
+
+          window.scrollTo({
+            top: targetPosition,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    // Interactive stars effect on hover
+    poems.forEach(poem => {
+      poem.addEventListener('mouseenter', () => {
+        // Increase star brightness near the poem
+        const poemRect = poem.getBoundingClientRect();
+        const poemCenterX = poemRect.left + poemRect.width / 2;
+        const poemCenterY = poemRect.top + poemRect.height / 2;
+
+        // Get stars near the poem
+        const stars = document.querySelectorAll('.star');
+        stars.forEach(star => {
+          const starRect = star.getBoundingClientRect();
+          const starCenterX = starRect.left + starRect.width / 2;
+          const starCenterY = starRect.top + starRect.height / 2;
+
+          // Calculate distance
+          const dx = poemCenterX - starCenterX;
+          const dy = poemCenterY - starCenterY;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+
+          // If star is close to the poem, increase brightness
+          if (distance < 300) {
+            const brightness = 1 - distance / 300;
+            star.style.opacity = Math.min(1, parseFloat(star.style.opacity || 0.5) + brightness * 0.5);
+            star.style.transform = `scale(${1 + brightness * 0.5})`;
+            star.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+          }
+        });
+      });
+
+      poem.addEventListener('mouseleave', () => {
+        // Reset star brightness
+        const stars = document.querySelectorAll('.star');
+        stars.forEach(star => {
+          star.style.opacity = '';
+          star.style.transform = '';
+          setTimeout(() => {
+            star.style.transition = '';
+          }, 500);
+        });
+      });
+    });
+
+    // Add dynamic nebula on scroll
+    window.addEventListener('scroll', () => {
+      const scrollPosition = window.scrollY;
+      const documentHeight = document.body.scrollHeight - window.innerHeight;
+      const scrollPercentage = scrollPosition / documentHeight;
+
+      // Move nebulas based on scroll
+      const nebulas = document.querySelectorAll('.nebula');
+      nebulas.forEach((nebula, index) => {
+        const factor = index + 1;
+        const yPos = 20 + (scrollPercentage * 60 * factor) % 80;
+        const xPos = 10 + (scrollPercentage * 70 * (3 - factor)) % 80;
+        nebula.style.top = `${yPos}%`;
+        nebula.style.left = `${xPos}%`;
+      });
+    });
+
+    // Prevent FOUC (Flash of Unstyled Content)
+    document.documentElement.classList.add('js-loaded');
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      // Arrow keys for navigation between chapters
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        const chapters = document.querySelectorAll('.chapter-title');
+        const currentChapter = Array.from(chapters).find(chapter => {
+          const rect = chapter.getBoundingClientRect();
+          return rect.top > 0 && rect.top < window.innerHeight;
+        });
+
+        if (currentChapter) {
+          const currentIndex = Array.from(chapters).indexOf(currentChapter);
+          if (currentIndex < chapters.length - 1) {
+            const nextChapter = chapters[currentIndex + 1];
+            const navHeight = document.querySelector('.cosmic-nav').offsetHeight;
+            const targetPosition = nextChapter.getBoundingClientRect().top + window.pageYOffset - navHeight;
+
+            window.scrollTo({
+              top: targetPosition,
+              behavior: 'smooth'
+            });
+          }
+        }
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        const chapters = document.querySelectorAll('.chapter-title');
+        const currentChapter = Array.from(chapters).find(chapter => {
+          const rect = chapter.getBoundingClientRect();
+          return rect.top > 0 && rect.top < window.innerHeight;
+        });
+
+        if (currentChapter) {
+          const currentIndex = Array.from(chapters).indexOf(currentChapter);
+          if (currentIndex > 0) {
+            const prevChapter = chapters[currentIndex - 1];
+            const navHeight = document.querySelector('.cosmic-nav').offsetHeight;
+            const targetPosition = prevChapter.getBoundingClientRect().top + window.pageYOffset - navHeight;
+
+            window.scrollTo({
+              top: targetPosition,
+              behavior: 'smooth'
+            });
+          }
+        }
+      }
+
+      // Home key to go to top
+      if (e.key === 'Home') {
+        e.preventDefault();
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      }
+
+      // End key to go to bottom
+      if (e.key === 'End') {
+        e.preventDefault();
+        window.scrollTo({
+          top: document.body.scrollHeight,
+          behavior: 'smooth'
+        });
+      }
+    });
+  </script>
+  <script>
+    /*
+     * Shared Big-Book reader shell.
+     * This stays inline so the standalone poetry book remains usable offline.
+     */
+    (() => {
+      if (window.__poeticNeuralWorkshell) return;
+      window.__poeticNeuralWorkshell = true;
+
+      const chapterNodes = [...document.querySelectorAll('.chapter-title')];
+      const poemNodes = [...document.querySelectorAll('.poem')];
+      const entries = [
+        ...chapterNodes.flatMap((chapter) => {
+          const chapterIndex = chapterNodes.indexOf(chapter);
+          const nextChapter = chapterNodes[chapterIndex + 1];
+          const poemsInChapter = poemNodes.filter((poem) => {
+            const afterChapter = Boolean(
+              chapter.compareDocumentPosition(poem) & Node.DOCUMENT_POSITION_FOLLOWING
+            );
+            const beforeNext = !nextChapter
+              || Boolean(poem.compareDocumentPosition(nextChapter) & Node.DOCUMENT_POSITION_FOLLOWING);
+            return afterChapter && beforeNext;
+          });
+          return [
+            { type: 'chapter', id: chapter.id, label: chapter.textContent.trim() },
+            ...poemsInChapter.map((poem) => ({
+              type: 'poem',
+              id: poem.id,
+              label: poem.querySelector('.title')?.textContent.trim() || 'Gedicht'
+            }))
+          ];
+        })
+      ];
+
+      const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (character) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+      }[character]));
+
+      const firstTarget = entries[0]?.id || 'chapter1';
+      const shell = document.createElement('div');
+      shell.id = 'kindle-workshell';
+      shell.innerHTML = `
+        <header class="kw-topbar">
+          <button class="kw-burger" type="button" data-kw-menu aria-expanded="false"
+            aria-controls="kindleWorkshellSidebar" aria-label="Menü öffnen" title="Kapitelmenü öffnen">☰</button>
+          <a class="kw-brand" href="#${escapeHTML(firstTarget)}" data-kw-home aria-label="Zum Buchanfang">
+            <span class="kw-orbit" aria-hidden="true"></span>
+            <span class="kw-wordmark">Poetic Neural – Das BIG-BOOK</span>
+          </a>
+          <span class="kw-tag">ORBITRON BOOKS</span>
+          <div class="kw-actions">
+            <button class="kw-action" type="button" data-kw-font="down" aria-label="Schrift kleiner">A−</button>
+            <button class="kw-action" type="button" data-kw-font="up" aria-label="Schrift größer">A+</button>
+          </div>
+        </header>
+        <div class="kw-overlay" data-kw-close aria-hidden="true"></div>
+        <aside class="kw-sidebar" id="kindleWorkshellSidebar" aria-label="Kapitelmenü" aria-hidden="true">
+          <div class="kw-sidebar-title">Kapitel &amp; Gedichte</div>
+          <input class="kw-search" type="search" data-kw-search placeholder="Kapitel oder Gedicht suchen…" aria-label="Kapitel oder Gedicht suchen">
+          <ol class="kw-list">
+            ${entries.map((entry, index) => `
+              <li class="kw-${entry.type}" data-kw-entry>
+                <a href="#${escapeHTML(entry.id)}" data-kw-target="${escapeHTML(entry.id)}">
+                  <span class="kw-index">${String(index + 1).padStart(2, '0')}</span>
+                  <span>${escapeHTML(entry.label)}</span>
+                </a>
+              </li>
+            `).join('')}
+          </ol>
+        </aside>
+        <div class="kw-reader" aria-label="Lesesteuerung">
+          <button type="button" data-kw-page="-1" aria-label="Vorherige Seite">‹</button>
+          <span class="kw-page" data-kw-status>Lesefortschritt</span>
+          <button type="button" data-kw-page="1" aria-label="Nächste Seite">›</button>
+        </div>
+      `;
+      document.body.insertBefore(shell, document.body.firstChild);
+      document.body.classList.add('kindle-workshell-ready');
+
+      const menuButton = shell.querySelector('[data-kw-menu]');
+      const sidebar = shell.querySelector('.kw-sidebar');
+      const overlay = shell.querySelector('.kw-overlay');
+      const search = shell.querySelector('[data-kw-search]');
+      const status = shell.querySelector('[data-kw-status]');
+      const pageButtons = [...shell.querySelectorAll('[data-kw-page]')];
+      const setMenu = (open) => {
+        document.body.classList.toggle('kindle-menu-open', open);
+        menuButton.setAttribute('aria-expanded', String(open));
+        sidebar.setAttribute('aria-hidden', String(!open));
+        overlay.setAttribute('aria-hidden', String(!open));
+        if (open) search.focus();
+      };
+
+      menuButton.addEventListener('click', () => setMenu(!document.body.classList.contains('kindle-menu-open')));
+      overlay.addEventListener('click', () => setMenu(false));
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') setMenu(false);
+      });
+      shell.querySelectorAll('[data-kw-target], [data-kw-home]').forEach((link) => {
+        link.addEventListener('click', () => setMenu(false));
+      });
+      search.addEventListener('input', () => {
+        const query = search.value.trim().toLowerCase();
+        shell.querySelectorAll('[data-kw-entry]').forEach((item) => {
+          item.hidden = query && !item.textContent.toLowerCase().includes(query);
+        });
+      });
+
+      const savedSize = Number(localStorage.getItem('poetic-neural-font-size') || 1);
+      let fontSize = Math.min(1.25, Math.max(.9, savedSize));
+      const updateFontSize = () => {
+        document.body.style.fontSize = `${fontSize}em`;
+        localStorage.setItem('poetic-neural-font-size', String(fontSize));
+      };
+      shell.querySelector('[data-kw-font="down"]').addEventListener('click', () => {
+        fontSize = Math.max(.9, fontSize - .05);
+        updateFontSize();
+      });
+      shell.querySelector('[data-kw-font="up"]').addEventListener('click', () => {
+        fontSize = Math.min(1.25, fontSize + .05);
+        updateFontSize();
+      });
+      updateFontSize();
+
+      const maxScroll = () => Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const pageStep = () => Math.max(240, Math.floor(window.innerHeight * .82));
+      let queuedScrollTarget = null;
+      let settleTimer = 0;
+      const updateStatus = () => {
+        const maximum = maxScroll();
+        const current = Math.min(
+          maximum,
+          Math.max(0, queuedScrollTarget ?? window.scrollY)
+        );
+        const step = pageStep();
+        const pages = Math.max(1, Math.ceil(maximum / step) + 1);
+        const page = Math.min(pages, Math.floor(current / step) + 1);
+        status.textContent = `${page} / ${pages}`;
+        status.setAttribute('aria-label', `Leseseite ${page} von ${pages}`);
+        pageButtons[0].disabled = current <= 0;
+        pageButtons[1].disabled = current >= maximum;
+      };
+      const movePage = (direction) => {
+        const maximum = maxScroll();
+        const current = queuedScrollTarget ?? window.scrollY;
+        const destination = Math.min(
+          maximum,
+          Math.max(0, current + direction * pageStep())
+        );
+        if (destination === current) {
+          queuedScrollTarget = null;
+          updateStatus();
+          return;
+        }
+
+        queuedScrollTarget = destination;
+        window.clearTimeout(settleTimer);
+        window.scrollTo({
+          top: destination,
+          behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+        });
+        updateStatus();
+        settleTimer = window.setTimeout(() => {
+          queuedScrollTarget = null;
+          updateStatus();
+        }, 420);
+      };
+      pageButtons.forEach((button) => {
+        button.addEventListener('click', () => movePage(Number(button.dataset.kwPage)));
+      });
+      window.addEventListener('scroll', updateStatus, { passive: true });
+      window.addEventListener('resize', updateStatus, { passive: true });
+      updateStatus();
+    })();
+  </script>
+</body>
+</html>

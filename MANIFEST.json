@@ -1,0 +1,102 @@
+[
+    {
+        "path":  "README.md",
+        "bytes":  1979,
+        "sha256":  "9681666845760eccc7fec445017065ed7f82f3dac5af5c29acd9a78113bdac52"
+    },
+    {
+        "path":  "SOURCE-MAP.json",
+        "bytes":  369,
+        "sha256":  "76296af157a73b9eea58b930b08e8c09f0750866777abe4647e5f644f4282d49"
+    },
+    {
+        "path":  "02-KATECHESE/KATECHESE-MERGE.html",
+        "bytes":  39361,
+        "sha256":  "c6c2c1c0de2e1d0910942353e39443e9f9bce0087c0c329658586d26a23eb1d9"
+    },
+    {
+        "path":  "02-KATECHESE/KATECHESE-QUELLENPRUEFUNG.md",
+        "bytes":  2315,
+        "sha256":  "3541451b8eda4e5dffcca1bdf4d41af36f86952fe71738d0a5e0901701e66510"
+    },
+    {
+        "path":  "03-BIG-BOOK-SERIEN/curated-files/BIG-BOOK.html",
+        "bytes":  228418,
+        "sha256":  "7eb2a6c65a3a4cb211073023b6ea6973673af5cd59c95a1093adfdb9326d1e74"
+    },
+    {
+        "path":  "03-BIG-BOOK-SERIEN/curated-files/cum-ex-BIG-BOOK.html",
+        "bytes":  81256,
+        "sha256":  "a78599cd9ffd9a97c09716d0c5b0b192991b1173b1e045050c35810838ea0a6a"
+    },
+    {
+        "path":  "03-BIG-BOOK-SERIEN/curated-files/deBeauvoir.html",
+        "bytes":  246152,
+        "sha256":  "52de4dd9bf388f9bc45584de19179f8e7f318b78c1c054a4269c6ea6fdffc7cc"
+    },
+    {
+        "path":  "03-BIG-BOOK-SERIEN/curated-files/dendemann.html",
+        "bytes":  119662,
+        "sha256":  "15bb9d94417bc70d31a2642d554f2491d96150d19075938a4347fe9dfbec427b"
+    },
+    {
+        "path":  "03-BIG-BOOK-SERIEN/curated-files/FOOTBALL-MERGE.html",
+        "bytes":  591385,
+        "sha256":  "c2facc030dc9a8db109e4d1fcdbe81219e8d0e3809137fe7dff39e521f2355b5"
+    },
+    {
+        "path":  "03-BIG-BOOK-SERIEN/curated-files/hausmeister.html",
+        "bytes":  256002,
+        "sha256":  "a098c4993e97b2720a45740688279a15e8be1347618fc5427f76b880768709fe"
+    },
+    {
+        "path":  "03-BIG-BOOK-SERIEN/curated-files/KATH-MERGE.html",
+        "bytes":  1868717,
+        "sha256":  "b98c1e5cdec1b4e346afb56418220f08749cab98849a0d5676a1f573c8b488d8"
+    },
+    {
+        "path":  "03-BIG-BOOK-SERIEN/curated-files/kempis.html",
+        "bytes":  315230,
+        "sha256":  "ae780639b813c7584541f1c05648c445b274b9ba6018c644a33d3b8979dfe71f"
+    },
+    {
+        "path":  "03-BIG-BOOK-SERIEN/curated-files/PeakValleyAI.html",
+        "bytes":  47942,
+        "sha256":  "c1c947f6b6fa899ef6002b7b2c5f0724d67cf8641b5deb6a81bbef3360aa0877"
+    },
+    {
+        "path":  "03-BIG-BOOK-SERIEN/curated-files/PECUNIA-BIG.html",
+        "bytes":  312509,
+        "sha256":  "db70f7f30eb98f5d7d724505ad8ecf38024cf6cd49d67d6b7cbdd54330ea5608"
+    },
+    {
+        "path":  "03-BIG-BOOK-SERIEN/curated-files/poetic-neural.html",
+        "bytes":  136527,
+        "sha256":  "1213c47f10c91a044ebf273c234995a5bb63aefef41517094feea06eb66fa8a1"
+    },
+    {
+        "path":  "03-BIG-BOOK-SERIEN/curated-files/reasoning-mode.html",
+        "bytes":  157927,
+        "sha256":  "87893b75f1e5d5d222237e3ed4d9bfce0b4f4d215ed0861528498b0069411be8"
+    },
+    {
+        "path":  "docs/HANDOFF.md",
+        "bytes":  970,
+        "sha256":  "493952dc4615452d2fc8ed6bf0a5c73083d9b90a73515a9adef46c5e80f5144c"
+    },
+    {
+        "path":  "pecunia-et-fides/DISCLAIMER.txt",
+        "bytes":  3254,
+        "sha256":  "0f6f37f267e9e1579306f06de589ffe7d186c1bb966ec808e82555a5b73c11fe"
+    },
+    {
+        "path":  "pecunia-et-fides/pecunia-et-fides-FINAL-COMPLETE.html",
+        "bytes":  344638,
+        "sha256":  "86065bcab8eef897fc6bbdde17dc24c5ed19ad32c779fac37287d3d81c153927"
+    },
+    {
+        "path":  "pecunia-et-fides/pecunia-et-fides-FINAL.md",
+        "bytes":  250405,
+        "sha256":  "0a6cd0032825e3fab1690b55de0ce66d7c7173f72cea632e0532c0f4c756985d"
+    }
+]

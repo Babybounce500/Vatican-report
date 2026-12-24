@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="KATECHESE-MERGE: kuratierte Katechese aus den lokalen Glaubens-eBooks.">
+  <link rel="icon" href="assets/icons/orbitron-books.svg" type="image/svg+xml">
+  <title>KATECHESE-MERGE · Orbitron Books</title>
+  <style>
+    :root {
+      --ink: #243746;
+      --muted: #62727b;
+      --navy: #17384b;
+      --blue: #2f6e86;
+      --gold: #bd8a32;
+      --gold-soft: #ead6a5;
+      --paper: #f6f1e6;
+      --card: #fffdf8;
+      --line: rgba(36,55,70,.18);
+      --shadow: 0 18px 45px rgba(23,56,75,.13);
+      --top: 68px;
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--paper); scroll-behavior: auto; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 0%, rgba(234,214,165,.34), transparent 30rem),
+        linear-gradient(180deg, #fbf9f2 0%, var(--paper) 58%, #efe7d7 100%);
+      font: 18px/1.72 Georgia, "Times New Roman", serif;
+    }
+    a { color: var(--blue); text-underline-offset: .16em; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    img, video, svg, canvas { max-width: 100%; height: auto; }
+    .km-topbar {
+      position: sticky; top: 0; z-index: 20; min-height: var(--top);
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px clamp(14px, 3vw, 38px);
+      color: #fffaf0; background: rgba(23,56,75,.97);
+      border-bottom: 2px solid var(--gold); box-shadow: 0 8px 24px rgba(23,56,75,.2);
+    }
+    .km-menu, .km-actions button {
+      min-width: 42px; min-height: 42px; padding: 7px 10px;
+      color: #fffaf0; background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.25); border-radius: 9px;
+    }
+    .km-menu { font-size: 1.3rem; }
+    .km-brand { display: flex; align-items: center; gap: 12px; min-width: 0; color: inherit; text-decoration: none; }
+    .km-orbit { width: 28px; height: 17px; flex: 0 0 auto; border: 2px solid var(--gold); border-radius: 50%; transform: rotate(-19deg); position: relative; }
+    .km-orbit::after { content: ""; position: absolute; width: 7px; height: 7px; right: 2px; top: 3px; border-radius: 50%; background: var(--gold); }
+    .km-wordmark { overflow: hidden; font: 700 1rem/1.2 system-ui, sans-serif; letter-spacing: .05em; text-overflow: ellipsis; white-space: nowrap; }
+    .km-tag { padding: 4px 9px; color: var(--gold-soft); border: 1px solid rgba(234,214,165,.75); border-radius: 999px; font: 700 .62rem/1 system-ui, sans-serif; letter-spacing: .09em; }
+    .km-actions { display: flex; gap: 8px; margin-left: auto; }
+    .km-layout { width: min(1480px, 100%); margin: 0 auto; padding: 40px clamp(16px, 4vw, 52px) 100px; }
+    .km-sidebar {
+      position: fixed; z-index: 24; top: var(--top); left: 0; bottom: 0;
+      width: min(88vw, 350px); overflow: auto; padding: 20px;
+      background: rgba(255,253,248,.97); border: 1px solid var(--line);
+      border-radius: 0 16px 16px 0; box-shadow: var(--shadow);
+      transform: translateX(-105%); visibility: hidden; pointer-events: none; opacity: 0;
+      transition: transform .2s ease, opacity .2s ease, visibility .2s ease;
+    }
+    .km-open .km-sidebar { transform: translateX(0); visibility: visible; pointer-events: auto; opacity: 1; }
+    .km-backdrop { display: none; position: fixed; z-index: 22; inset: var(--top) 0 0; border: 0; background: rgba(0,0,0,.45); }
+    .km-open .km-backdrop { display: block; }
+    .km-side-title, .km-category-label { color: var(--navy); font: 700 .84rem/1.3 system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+    .km-side-title { margin: 0 0 14px; }
+    .km-search { width: 100%; padding: 9px 11px; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 8px; font: .9rem system-ui, sans-serif; }
+    .km-toc { display: grid; gap: 5px; margin: 16px 0 0; padding: 0; list-style: none; }
+    .km-toc a { display: block; padding: 8px 10px; color: var(--muted); border-left: 3px solid transparent; border-radius: 0 8px 8px 0; font: 600 .86rem/1.35 system-ui, sans-serif; text-decoration: none; }
+    .km-toc a:hover, .km-toc a:focus-visible, .km-toc a.is-active { color: var(--navy); background: rgba(189,138,50,.12); border-left-color: var(--gold); }
+    .km-category-label { margin: 18px 10px 3px; font-size: .68rem; color: var(--gold); }
+    .km-hero {
+      position: relative; overflow: hidden; margin-bottom: 28px;
+      padding: clamp(30px, 6vw, 72px) clamp(24px, 6vw, 72px);
+      color: #fffaf0; background: linear-gradient(125deg, rgba(23,56,75,.98), rgba(43,97,121,.94));
+      border-bottom: 5px solid var(--gold); border-radius: 0 0 24px 24px; box-shadow: var(--shadow);
+    }
+    .km-hero::after { content: "✠"; position: absolute; right: 6%; bottom: -1.2rem; color: rgba(234,214,165,.24); font-size: 10rem; line-height: 1; }
+    .km-kicker { position: relative; z-index: 1; margin: 0 0 10px; color: var(--gold-soft); font: 700 .72rem/1.2 system-ui, sans-serif; letter-spacing: .16em; text-transform: uppercase; }
+    .km-hero h1 { position: relative; z-index: 1; max-width: 850px; margin: 0; font-size: clamp(2.1rem, 5vw, 4.6rem); line-height: 1.04; }
+    .km-hero p:last-child { position: relative; z-index: 1; max-width: 760px; margin: 20px 0 0; color: #f6eee0; font-size: clamp(1rem, 2vw, 1.22rem); }
+    .km-note { margin: 0 auto 28px; padding: 17px 20px; color: #4e5d64; background: rgba(255,253,248,.78); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 10px; }
+    .km-book { scroll-margin-top: calc(var(--top) + 20px); margin: 0 0 34px; padding: clamp(22px, 4vw, 42px); background: rgba(255,253,248,.92); border: 1px solid var(--line); border-top: 4px solid var(--gold); border-radius: 18px; box-shadow: 0 10px 30px rgba(23,56,75,.07); }
+    .km-book[hidden] { display: none; }
+    .km-book-head { margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+    .km-book-category { margin: 0 0 7px; color: var(--terra, #9d6045); font: 700 .7rem/1.2 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+    .km-book h2 { margin: 0; color: var(--navy); font-size: clamp(1.7rem, 3.4vw, 2.5rem); line-height: 1.12; }
+    .km-book-meta { margin: 10px 0 0; color: var(--muted); font: .76rem/1.45 system-ui, sans-serif; }
+    .km-book-body { min-width: 0; }
+    .km-book-body h1 { color: var(--navy); font-size: 1.9rem; }
+    .km-book-body h2 { margin-top: 2.1rem; color: var(--navy); font-size: 1.45rem; border-bottom: 1px solid var(--line); padding-bottom: .28rem; }
+    .km-book-body h3 { margin-top: 1.7rem; color: #315c6b; font-size: 1.16rem; }
+    .km-book-body p { margin: .9rem 0; }
+    .km-book-body blockquote, .km-book-body .callout, .km-book-body .takeaway, .km-book-body .warning, .km-book-body .hinweis {
+      margin: 1.25rem 0; padding: 1rem 1.2rem; background: rgba(234,214,165,.2); border-left: 4px solid var(--gold); border-radius: 7px;
+    }
+    .km-book-body table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
+    .km-book-body th, .km-book-body td { padding: .55rem .7rem; border: 1px solid var(--line); vertical-align: top; }
+    .km-book-body th { color: #fffaf0; background: var(--navy); }
+    .km-book-body img { display: block; max-width: min(100%, 620px); margin: 1.2rem auto; border-radius: 10px; box-shadow: 0 8px 24px rgba(23,56,75,.14); }
+    .km-loading, .km-error, .km-review-hold { padding: 24px; color: var(--muted); background: rgba(255,255,255,.6); border: 1px dashed var(--line); border-radius: 12px; }
+    .km-error { color: #8a3b2d; border-color: rgba(138,59,45,.35); }
+    .km-review-hold { color: #5b4b2e; background: #fff8df; border-color: rgba(184,155,82,.65); }
+    .km-review-hold-label { margin: 0 0 8px !important; color: #8c6b1f; font: 700 .72rem/1.2 system-ui,sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+    .km-footer { margin-top: 46px; padding-top: 22px; color: var(--muted); border-top: 1px solid var(--line); font: .84rem/1.55 system-ui, sans-serif; }
+    .km-pager { position: fixed; z-index: 18; right: clamp(12px, 3vw, 38px); bottom: 18px; display: flex; align-items: center; gap: 8px; padding: 7px 10px; color: #fffaf0; background: rgba(23,56,75,.95); border: 1px solid rgba(234,214,165,.62); border-radius: 999px; box-shadow: var(--shadow); font: 700 .74rem/1 system-ui, sans-serif; }
+    .km-pager button { min-width: 35px; min-height: 35px; border: 0; border-radius: 50%; color: var(--navy); background: var(--gold-soft); }
+    body.km-night {
+      color: #e9e4d9;
+      background: #121b21;
+    }
+    body.km-night .km-note,
+    body.km-night .km-book,
+    body.km-night .km-sidebar {
+      color: #e9e4d9;
+      background: #1d2a32;
+      border-color: rgba(234,214,165,.24);
+    }
+    body.km-night .km-book h2,
+    body.km-night .km-book-body h1,
+    body.km-night .km-book-body h2,
+    body.km-night .km-side-title,
+    body.km-night .km-toc a:hover,
+    body.km-night .km-toc a:focus-visible,
+    body.km-night .km-toc a.is-active {
+      color: #f3dca5;
+    }
+    body.km-night .km-book-meta,
+    body.km-night .km-toc a,
+    body.km-night .km-footer {
+      color: #bdc6c8;
+    }
+    @media (max-width: 680px) {
+      body { font-size: 16px; }
+      .km-layout { padding-top: 18px; }
+      .km-tag { display: none; }
+      .km-hero { border-radius: 0 0 16px 16px; }
+      .km-book { padding: 20px 16px; border-radius: 13px; }
+      .km-pager { right: 10px; bottom: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="km-topbar">
+    <button class="km-menu" type="button" aria-label="Inhaltsverzeichnis öffnen" aria-expanded="false">☰</button>
+    <a class="km-brand" href="#katechese-start">
+      <span class="km-orbit" aria-hidden="true"></span>
+      <span class="km-wordmark">KATECHESE-MERGE · ORBITRON BOOKS</span>
+      <span class="km-tag">CATECHESIS</span>
+    </a>
+    <div class="km-actions" aria-label="Lesewerkzeuge">
+      <button type="button" data-scale="-1" aria-label="Schrift verkleinern">A-</button>
+      <button type="button" data-scale="1" aria-label="Schrift vergrößern">A+</button>
+      <button type="button" data-theme aria-label="Nachtmodus umschalten">☾</button>
+    </div>
+  </header>
+  <div class="km-layout">
+    <aside class="km-sidebar" aria-label="Katechese-Inhaltsverzeichnis">
+      <p class="km-side-title">Lehrweg</p>
+      <input class="km-search" type="search" placeholder="Titel durchsuchen …" aria-label="Titel durchsuchen">
+      <nav><ul class="km-toc" data-toc><li>Inhaltsverzeichnis wird erstellt …</li></ul></nav>
+    </aside>
+    <button class="km-backdrop" type="button" aria-label="Inhaltsverzeichnis schließen"></button>
+    <main class="km-content" id="katechese-start">
+      <section class="km-hero">
+        <p class="km-kicker">Redaktionelle Arbeitsausgabe · 57 redaktionelle Einträge · 0 Rohquellen</p>
+        <h1>KATECHESE-MERGE</h1>
+        <p>Ein geordneter Lehrweg durch Glaubensgrundlagen, Christusverständnis, Sakramente, geistliches Leben, Heilige und die letzten Dinge — mit einer ruhigen Workshell für konzentriertes Lesen.</p>
+      </section>
+      <p class="km-note"><strong>Quellenstatus:</strong> Diese Arbeitsausgabe verbindet ausgewählte Dateien aus dem Ordner <code>ebooks/</code>. Alle 57 Einträge verwenden jetzt redaktionelle Ersatzfassungen oder bereits überarbeitete Quellen; keine Rohquelle wird direkt ausgeliefert. Die Sammlung bleibt dennoch eine redaktionelle Arbeitsausgabe und ist nicht mit einer vollständigen lehramtlichen Fachprüfung gleichzusetzen. Bibelzitate und Lehramtsverweise dürfen nur als wörtliche Zitate gelten, wenn die jeweilige Ausgabe und Fundstelle geprüft sind. Wiederholte „Infinita“, „Finale“ und Marker-Varianten wurden nicht als eigene Haupttitel aufgenommen.</p>
+      <div data-books><div class="km-loading">Die kuratierten Katechese-Quellen werden vorbereitet …</div></div>
+      <footer class="km-footer">KATECHESE-MERGE ist eine lokale Vereinigungsansicht. Die Aussagen der einzelnen eBooks bleiben quellengebunden; die gemeinsame Lesefläche ersetzt keine historische, kirchenrechtliche oder theologische Quellenprüfung.</footer>
+    </main>
+  </div>
+  <div class="km-pager" aria-label="Seitennavigation">
+    <button type="button" data-move="-1" aria-label="Eine Seite zurück">←</button>
+    <span data-status>1 / 1</span>
+    <button type="button" data-move="1" aria-label="Eine Seite weiter">→</button>
+  </div>
+  <script>
+    (() => {
+      "use strict";
+      const sources = [
+        { id: "gesamtvision", title: "Gesamtvision katholisch – Weltanschauung", category: "01 · Grundlagen", description: "Ein orientierender Gesamtblick auf katholische Glaubens- und Lebensdeutung.", path: "../ebooks/ebook-gesamtvision-redaktionell.html" },
+        { id: "33-kapitel", title: "33 Kapitel – Katholische Kernthemen", category: "01 · Grundlagen", description: "Ein geordneter Überblick über zentrale Katechese-Themen.", path: "../ebooks/ebook-33-kapitel-redaktionell.html" },
+        { id: "dogmen", title: "Ausgewählte dogmatische Lehren", category: "01 · Grundlagen", description: "Ein vorsichtig eingeordnetes Nachschlagewerk, keine offizielle Zählliste.", path: "../ebooks/ebook-dogmen-auswahl-redaktionell.html" },
+        { id: "dreifaltigkeit", title: "Die Dreifaltigkeit", category: "01 · Grundlagen", description: "Grundzüge des trinitarischen Gottesglaubens.", path: "../ebooks/ebook-dreifaltigkeit-redaktionell.html" },
+        { id: "gnadenordnung", title: "Die Gnadenordnung – Gottes Heilswirken", category: "01 · Grundlagen", description: "Gnade, Freiheit, Sakramente und Hoffnung ohne schematische Heilsformeln.", path: "../ebooks/ebook-306-gnadenordnung-redaktionell.html" },
+        { id: "gnade-gerechtfertigung", title: "Gnade und Rechtfertigung", category: "01 · Grundlagen", description: "Einführung in Gnade, Rechtfertigung und christliches Leben.", path: "../ebooks/ebook-gnade-gerechtfertigung-redaktionell.html" },
+        { id: "glaube-hoffnung-liebe", title: "Glaube, Hoffnung, Liebe – Die Symphonie", category: "01 · Grundlagen", description: "Die drei theologischen Tugenden als zusammengehöriger Weg.", path: "../ebooks/ebook-glaube-hoffnung-liebe-redaktionell.html" },
+        { id: "imago-dei", title: "Imago Dei – Der Mensch als Ebenbild Gottes", category: "01 · Grundlagen", description: "Menschsein, Leib, Seele und die Würde der Person.", path: "../ebooks/ebook-imago-dei-redaktionell.html" },
+
+        { id: "christus-alpha-omega", title: "Christus – Alpha und Omega", category: "02 · Christus und Erlösung", description: "Christologische Orientierung vom Anfang bis zur Vollendung.", path: "../ebooks/ebook-christus-alpha-omega-redaktionell.html" },
+        { id: "christus-opfer", title: "Christus – Das Opfer für alle Zeit", category: "02 · Christus und Erlösung", description: "Kreuz, Opfer und die bleibende Bedeutung Christi.", path: "../ebooks/ebook-308-christus-hochfrequente-opfer.html" },
+        { id: "auferstehung", title: "Die Auferstehung Christi", category: "02 · Christus und Erlösung", description: "Die Auferstehung als Mitte des christlichen Glaubens.", path: "../ebooks/ebook-auferstehung-christi-redaktionell.html" },
+        { id: "auferstehung-sieg", title: "Auferstehung – Christus, Sieg über den Tod", category: "02 · Christus und Erlösung", description: "Auferstehung als Sieg, Hoffnung und neue Lebenswirklichkeit.", path: "../ebooks/ebook-auferstehung-christi-redaktionell.html" },
+        { id: "gethsemani", title: "Gethsemani – Agonie und Gelassenheit", category: "02 · Christus und Erlösung", description: "Das Gebet Christi und die Schule des Vertrauens.", path: "../ebooks/ebook-gethsemani-redaktionell.html" },
+        { id: "christkoenigtum", title: "Christkönigtum – Die Herrschaft Christi", category: "02 · Christus und Erlösung", description: "Christi Königtum und seine Bedeutung für Welt und Gewissen.", path: "../ebooks/ebook-christkoenigtum-redaktionell.html" },
+        { id: "leiden", title: "Leiden – Das Mysterium und die Frucht", category: "02 · Christus und Erlösung", description: "Leiden im Licht des Kreuzes und der Hoffnung.", path: "../ebooks/ebook-leiden-redaktionell.html" },
+
+        { id: "eucharistie", title: "Die Eucharistie", category: "03 · Sakramente und Gebet", description: "Die Eucharistie als Quelle und Mitte des kirchlichen Lebens.", path: "../ebooks/ebook-eucharistie.html" },
+        { id: "abendmahl", title: "Das Abendmahl – Die letzten Worte Christi", category: "03 · Sakramente und Gebet", description: "Das letzte Mahl, Vermächtnis und eucharistische Verheißung.", path: "../ebooks/ebook-abendmahl-redaktionell.html" },
+        { id: "busssakrament", title: "Das Bußsakrament – Sakrament der Barmherzigkeit", category: "03 · Sakramente und Gebet", description: "Umkehr, Beichte, Vergebung und Wiederherstellung.", path: "../ebooks/ebook-busssakrament-redaktionell.html" },
+        { id: "beichtspiegel", title: "Beichtspiegel", category: "03 · Sakramente und Gebet", description: "Eine praktische Gewissenserforschung als Vorbereitung auf die Beichte.", path: "../ebooks/ebook-beichtspiegel-redaktionell.html" },
+        { id: "firmung", title: "Die Firmung – Kraft des Heiligen Geistes", category: "03 · Sakramente und Gebet", description: "Firmung, Geistkraft und mündiges christliches Zeugnis.", path: "../ebooks/ebook-firmung-redaktionell.html" },
+        { id: "allerheiligstes", title: "Das Allerheiligste Sakrament – Christus gegenwärtig", category: "03 · Sakramente und Gebet", description: "Eucharistische Gegenwart und sakramentale Verehrung.", path: "../ebooks/ebook-eucharistie.html" },
+        { id: "gebetsanleitung", title: "Gebetsanleitung", category: "03 · Sakramente und Gebet", description: "Grundformen und Haltungen eines geordneten Gebetslebens.", path: "../ebooks/ebook-gebet-redaktionell.html" },
+        { id: "vater-unser", title: "Das Vaterunser – Zentralgebet", category: "03 · Sakramente und Gebet", description: "Das Gebet des Herrn als Schule des Glaubens.", path: "../ebooks/ebook-vater-unser-redaktionell.html" },
+        { id: "anbetung", title: "Anbetung und Verehrung", category: "03 · Sakramente und Gebet", description: "Die Unterscheidung von Anbetung, Verehrung und Gebet.", path: "../ebooks/ebook-gebet-redaktionell.html" },
+        { id: "gottesliebe", title: "Gottesliebe – Mystisches Gebet", category: "03 · Sakramente und Gebet", description: "Gebet als wachsende Beziehung und Liebe zu Gott.", path: "../ebooks/ebook-mystisches-gebet-redaktionell.html" },
+
+        { id: "tugenden", title: "Tugenden – Praktisch gelebt", category: "04 · Geistliches Leben", description: "Tugend als eingeübte Form christlicher Freiheit.", path: "../ebooks/ebook-geistliches-leben-redaktionell.html" },
+        { id: "demut", title: "Demut – Wahrheit über das eigene Selbst", category: "04 · Geistliches Leben", description: "Demut, Wahrheit und die Abwehr des Hochmuts.", path: "../ebooks/ebook-geistliches-leben-redaktionell.html" },
+        { id: "acedia", title: "Faulheit – Acedia und geistliche Trägheit", category: "04 · Geistliches Leben", description: "Die geistliche Trägheit erkennen und überwinden.", path: "../ebooks/ebook-geistliches-leben-redaktionell.html" },
+        { id: "berufung", title: "Berufung – Gottes Ruf an jeden", category: "04 · Geistliches Leben", description: "Vocatio, Lebensstand und persönliche Verantwortung.", path: "../ebooks/ebook-berufung-redaktionell.html" },
+        { id: "heiligung-alltag", title: "Heiligung des Alltags – Der Weg des Laien", category: "04 · Geistliches Leben", description: "Christliche Heiligung in Arbeit, Familie und Alltag.", path: "../ebooks/ebook-berufung-redaktionell.html" },
+        { id: "caritas", title: "Caritas – Liebe praktisch in Werken", category: "04 · Geistliches Leben", description: "Nächstenliebe als konkrete Verantwortung und Tat.", path: "../ebooks/ebook-geistliches-leben-redaktionell.html" },
+        { id: "ehe-familie", title: "Ehe und Familie", category: "04 · Geistliches Leben", description: "Familie, Liebe und Verantwortung im christlichen Horizont.", path: "../ebooks/ebook-ehe-familie-redaktionell.html" },
+        { id: "ehesakrament", title: "Die Ehe als Sakrament", category: "04 · Geistliches Leben", description: "Bund, Treue und sakramentale Ehegemeinschaft.", path: "../ebooks/ebook-ehe-ehesakrament-redaktionell.html" },
+        { id: "friede", title: "Der christliche Friede", category: "04 · Geistliches Leben", description: "Frieden als innere Haltung und soziale Aufgabe.", path: "../ebooks/ebook-geistliches-leben-redaktionell.html" },
+        { id: "gewissen", title: "Das Gewissen – Das moralische Urteil", category: "04 · Geistliches Leben", description: "Gewissen, Wahrheit, Freiheit und moralische Verantwortung.", path: "../ebooks/ebook-gewissen-redaktionell.html" },
+        { id: "gewissenserforschung", title: "Gewissenserforschung – Praktisch", category: "04 · Geistliches Leben", description: "Ein praktischer Weg zur täglichen Prüfung des eigenen Handelns.", path: "../ebooks/ebook-gewissen-redaktionell.html" },
+        { id: "gottes-wille", title: "Gottes Wille – Unterwerfung und Vertrauen", category: "04 · Geistliches Leben", description: "Unterscheidung, Gehorsam und Gelassenheit.", path: "../ebooks/ebook-berufung-redaktionell.html" },
+
+        { id: "heiliger-geist", title: "Der Heilige Geist – Kraft Gottes", category: "05 · Heiliger Geist, Maria und Heilige", description: "Der Heilige Geist als göttliche Person und Gegenwart.", path: "../ebooks/ebook-heiliger-geist-redaktionell.html" },
+        { id: "gaben-geist", title: "Die Gaben des Heiligen Geistes", category: "05 · Heiliger Geist, Maria und Heilige", description: "Geistliche Gaben, Charismen und ihre Unterscheidung.", path: "../ebooks/ebook-heiliger-geist-redaktionell.html" },
+        { id: "pfingsten", title: "Pfingsten aktuell – Der Heilige Geist wirkt jetzt", category: "05 · Heiliger Geist, Maria und Heilige", description: "Pfingsten als bleibendes kirchliches Geschehen.", path: "../ebooks/ebook-heiliger-geist-redaktionell.html" },
+        { id: "tempel-geist", title: "Tempel des Heiligen Geistes", category: "05 · Heiliger Geist, Maria und Heilige", description: "Die Gegenwart des Heiligen Geistes im Menschen.", path: "../ebooks/ebook-heiliger-geist-redaktionell.html" },
+        { id: "maria", title: "Jungfrau Maria – Mutter Gottes", category: "05 · Heiliger Geist, Maria und Heilige", description: "Maria als Theotokos und Mutter im Heilsgeheimnis.", path: "../ebooks/ebook-maria-redaktionell.html" },
+        { id: "mariologie", title: "Mariologie – Maria, Mutter Gottes", category: "05 · Heiliger Geist, Maria und Heilige", description: "Ein systematischer Zugang zur Lehre über Maria.", path: "../ebooks/ebook-maria-redaktionell.html" },
+        { id: "heilige", title: "Heilige – Menschen, die Heiligkeit gelebt haben", category: "05 · Heiliger Geist, Maria und Heilige", description: "Heiligkeit, Vorbild und kirchliches Gedächtnis.", path: "../ebooks/ebook-heilige-redaktionell.html" },
+        { id: "teresa", title: "Heilige Teresa von Ávila – Mystik und Gebet", category: "05 · Heiliger Geist, Maria und Heilige", description: "Teresa, innere Wohnung und mystischer Gebetsweg.", path: "../ebooks/ebook-heilige-redaktionell.html" },
+        { id: "communio-sanctorum", title: "Gemeinschaft der Heiligen", category: "05 · Heiliger Geist, Maria und Heilige", description: "Die Communio Sanctorum als lebendige geistliche Gemeinschaft.", path: "../ebooks/ebook-heilige-redaktionell.html" },
+        { id: "kanonisation", title: "Kanonisation – Die Kirche bestätigt Heiligkeit", category: "05 · Heiliger Geist, Maria und Heilige", description: "Grundzüge des kirchlichen Heiligsprechungsprozesses.", path: "../ebooks/ebook-heilige-redaktionell.html" },
+
+        { id: "himmel-hoelle", title: "Himmel, Hölle, Fegefeuer – Eschatologie", category: "06 · Die letzten Dinge", description: "Ein Gesamtbild der eschatologischen Grundbegriffe.", path: "../ebooks/ebook-himmel-hoelle-redaktionell.html" },
+        { id: "fegefeuer", title: "Fegefeuer – Purgatorium", category: "06 · Die letzten Dinge", description: "Reinigung, Hoffnung und die Lehre vom Purgatorium.", path: "../ebooks/ebook-fegefeuer-redaktionell.html" },
+        { id: "juengster-tag", title: "Eschatologie – Der Jüngste Tag", category: "06 · Die letzten Dinge", description: "Gericht, Vollendung und christliche Erwartung.", path: "../ebooks/ebook-juengster-tag-redaktionell.html" },
+        { id: "himmel", title: "Himmel – Ewige Seligkeit", category: "06 · Die letzten Dinge", description: "Der Himmel als Ziel und Erfüllung des Menschen.", path: "../ebooks/ebook-eschatologie-hoffnung-redaktionell.html" },
+        { id: "eschatologie-jetzt", title: "Eschatologie – Die letzten Dinge beginnen jetzt", category: "06 · Die letzten Dinge", description: "Die Spannung zwischen gegenwärtigem Leben und endgültiger Vollendung.", path: "../ebooks/ebook-eschatologie-hoffnung-redaktionell.html" },
+        { id: "ewige-perspektive", title: "Ewige Perspektive – Himmel heute", category: "06 · Die letzten Dinge", description: "Eschatologische Hoffnung als Orientierung für die Gegenwart.", path: "../ebooks/ebook-eschatologie-hoffnung-redaktionell.html" },
+
+        { id: "apologetik", title: "Apologetik – Kompendium", category: "07 · Apologetik und Weltdeutung", description: "Glauben verständlich erklären, prüfen und verantworten.", path: "../ebooks/ebook-apologetik-redaktionell.html" },
+        { id: "apologie", title: "Apologie – Den Glauben klug verteidigen", category: "07 · Apologetik und Weltdeutung", description: "Argumentation, Gespräch und verantwortete Verteidigung des Glaubens.", path: "../ebooks/ebook-apologetik-redaktionell.html" },
+        { id: "wissenschaft-glaube", title: "Wissenschaft und Glaube – ohne Scheingegensätze", category: "07 · Apologetik und Weltdeutung", description: "Einordnung von Naturwissenschaft, Philosophie und Glauben ohne Scheinbeweise.", path: "../ebooks/ebook-318-wissenschaft-glaube-redaktionell.html" },
+        { id: "gewissheit", title: "Gewissheit – Gott vertrauen", category: "07 · Apologetik und Weltdeutung", description: "Glaubensgewissheit, Vertrauen und die Grenzen vorschneller Behauptungen.", path: "../ebooks/ebook-glaubensgewissheit-redaktionell.html" }
+      ];
+
+      const root = document.documentElement;
+      const body = document.body;
+      const booksHost = document.querySelector("[data-books]");
+      const toc = document.querySelector("[data-toc]");
+      const search = document.querySelector(".km-search");
+      const menuButton = document.querySelector(".km-menu");
+      const backdrop = document.querySelector(".km-backdrop");
+      const status = document.querySelector("[data-status]");
+      const bookKey = "katechese-merge-scroll";
+      function safeGet(key) {
+        try { return localStorage.getItem(key); } catch (_error) { return null; }
+      }
+      function safeSet(key, value) {
+        try { localStorage.setItem(key, value); } catch (_error) {}
+      }
+      let textScale = Number(safeGet("katechese-merge-scale") || "1");
+      const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+      let queuedScrollTarget = null;
+      let settleTimer = 0;
+
+      function slug(value) {
+        return String(value || "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
+      }
+      function closeMenu() {
+        body.classList.remove("km-open");
+        menuButton.setAttribute("aria-expanded", "false");
+      }
+      function openMenu() {
+        body.classList.add("km-open");
+        menuButton.setAttribute("aria-expanded", "true");
+      }
+      function setScale(next) {
+        textScale = Math.max(.88, Math.min(1.18, next));
+        root.style.fontSize = `${textScale}em`;
+        safeSet("katechese-merge-scale", String(textScale));
+      }
+      function cleanSource(doc, source) {
+        doc.querySelectorAll("style, script, link, meta, base, nav, header, footer, aside, form, .navbar, .nav-links, .breadcrumb-nav, .burger, .burger-menu, .menu-overlay, .chapter-menu, .sidebar, [role='navigation']").forEach((node) => node.remove());
+        doc.querySelectorAll("[hidden], [aria-hidden='true']").forEach((node) => node.remove());
+        const firstHeading = doc.body.querySelector("h1");
+        if (firstHeading) firstHeading.remove();
+        const idMap = new Map();
+        doc.body.querySelectorAll("[id]").forEach((node) => {
+          const oldId = node.id;
+          const newId = `km-${source.id}-${slug(oldId || node.textContent)}`;
+          idMap.set(oldId, newId);
+          node.id = newId;
+        });
+        doc.body.querySelectorAll("[href^='#']").forEach((link) => {
+          const target = link.getAttribute("href").slice(1);
+          link.setAttribute("href", `#${idMap.get(target) || `km-${source.id}-${slug(target)}`}`);
+        });
+        doc.body.querySelectorAll("img[src]").forEach((image) => {
+          try { image.src = new URL(image.getAttribute("src"), new URL(source.path, location.href)).href; } catch (_error) {}
+          image.loading = "lazy";
+        });
+        doc.body.querySelectorAll("a.back-btn").forEach((link) => link.remove());
+        doc.body.querySelectorAll("*").forEach((node) => {
+          Array.from(node.attributes).forEach((attribute) => {
+            if (attribute.name.toLowerCase().startsWith("on")) node.removeAttribute(attribute.name);
+          });
+        });
+        return doc.body.innerHTML;
+      }
+      function normalizeSourceMarkup(markup) {
+        return markup
+          .replace(/<\s+\//g, "</")
+          .replace(/\(\s*,\s*[^)]*\)/g, "")
+          .replace(/\(\s*;\s*[^)]*\)/g, "")
+          .replace(/\bAnprellung Gnade\b/gi, "Zuvorkommende Gnade")
+          .replace(/\bpresent\b/gi, "gegenwärtig")
+          .replace(/\bcorporeal\b/gi, "leiblich")
+          .replace(/\bspouses\b/gi, "Eheleute")
+          .replace(/\bhappens\b/gi, "geschieht")
+          .replace(/\bperfect\b/gi, "vollständig")
+          .replace(/„Lasset uns Menschen machen“/g, "„Lasst uns Menschen machen“")
+          .replace(/„Dies tut zum Gedenken meiner“/g, "„Tut dies zu meinem Gedächtnis“")
+          .replace(/„Thomad, sehe hier meine Hände\.\.\.“/g, "„Thomas, sieh meine Hände …“")
+          .replace(/„Was Gott zusammengefügt hat, soll der Mensch nicht scheiden“/g, "„Was aber Gott verbunden hat, das darf der Mensch nicht trennen“");
+      }
+      const reviewedSourcePaths = new Set([
+        "../ebooks/ebook-308-christus-hochfrequente-opfer.html",
+        "../ebooks/ebook-eucharistie.html",
+        "../ebooks/ebook-ehe-familie-redaktionell.html",
+        "../ebooks/ebook-ehe-ehesakrament-redaktionell.html"
+      ]);
+      function isReviewedSource(source) {
+        return source.path.includes("-redaktionell.html") || reviewedSourcePaths.has(source.path);
+      }
+      function makeReviewHold(source) {
+        return makeBookShell(source, `
+          <div class="km-review-hold">
+            <p class="km-review-hold-label">Redaktionelle Prüfung ausstehend</p>
+            <h3>Diese Quelle bleibt vorläufig zurückgestellt.</h3>
+            <p>Die ursprüngliche Datei enthält noch ungeprüfte Zitate, Quellenangaben oder theologische Formulierungen. Sie wird deshalb nicht als Lesetext in die Arbeitsausgabe übernommen.</p>
+            <p>Die Quelle wird erst wieder freigeschaltet, wenn Bibelstellen, Lehramtsverweise, theologischer Rang und Sprache quellenweise geprüft sind.</p>
+          </div>
+        `);
+      }
+      function makeBookShell(source, content) {
+        const article = document.createElement("article");
+        article.className = "km-book";
+        article.id = `kate-${source.id}`;
+        article.dataset.category = source.category;
+        article.dataset.search = `${source.title} ${source.category} ${source.description}`.toLowerCase();
+        article.innerHTML = `
+          <header class="km-book-head">
+            <p class="km-book-category">${source.category}</p>
+            <h2>${source.title}</h2>
+            <p class="km-book-meta">${source.description} · lokale Quelle: <code>${source.path.replace("../", "")}</code></p>
+          </header>
+          <div class="km-book-body">${content}</div>
+        `;
+        return article;
+      }
+      function buildToc() {
+        const fragment = document.createDocumentFragment();
+        let category = "";
+        sources.forEach((source, index) => {
+          if (source.category !== category) {
+            category = source.category;
+            const label = document.createElement("li");
+            label.className = "km-category-label";
+            label.textContent = category;
+            fragment.append(label);
+          }
+          const item = document.createElement("li");
+          item.innerHTML = `<a href="#kate-${source.id}" data-source-index="${index}">${String(index + 1).padStart(2, "0")} · ${source.title}</a>`;
+          fragment.append(item);
+        });
+        toc.replaceChildren(fragment);
+        toc.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => closeMenu()));
+      }
+      async function fetchBook(source) {
+        if (!isReviewedSource(source)) return makeReviewHold(source);
+        const response = await fetch(source.path, { cache: "no-cache" });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const markup = await response.text();
+         const doc = new DOMParser().parseFromString(normalizeSourceMarkup(markup), "text/html");
+        return makeBookShell(source, cleanSource(doc, source));
+      }
+      async function loadBooks() {
+        buildToc();
+        const results = await Promise.all(sources.map(async (source) => {
+          try { return await fetchBook(source); }
+          catch (error) {
+            const failed = document.createElement("article");
+            failed.className = "km-book km-error";
+            failed.id = `kate-${source.id}`;
+            failed.innerHTML = `<h2>${source.title}</h2><p>Quelle konnte nicht geladen werden: ${error.message}</p>`;
+            return failed;
+          }
+        }));
+        booksHost.replaceChildren(...results);
+        const saved = Number(safeGet(bookKey) || "0");
+        if (saved > 0) window.scrollTo({ top: saved, behavior: "auto" });
+        updateStatus();
+        observeBooks();
+      }
+      function updateStatus() {
+        const maximum = Math.max(0, document.documentElement.scrollHeight - innerHeight);
+        const current = Math.min(maximum, Math.max(0, queuedScrollTarget ?? scrollY));
+        const pageSize = Math.max(180, innerHeight * .72);
+        const page = Math.min(Math.ceil((current + 1) / pageSize), Math.max(1, Math.ceil((maximum + 1) / pageSize)));
+        const pages = Math.max(1, Math.ceil((maximum + 1) / pageSize));
+        status.textContent = `${page} / ${pages}`;
+      }
+      function movePage(direction) {
+        const maximum = Math.max(0, document.documentElement.scrollHeight - innerHeight);
+        const step = Math.max(180, innerHeight * .72);
+        const start = queuedScrollTarget ?? scrollY;
+        const destination = Math.min(maximum, Math.max(0, start + direction * step));
+        if (destination === start) return false;
+        queuedScrollTarget = destination;
+        window.scrollTo({ top: destination, behavior: reduceMotion.matches ? "auto" : "smooth" });
+        window.clearTimeout(settleTimer);
+        settleTimer = window.setTimeout(() => {
+          queuedScrollTarget = null;
+          updateStatus();
+        }, reduceMotion.matches ? 0 : 480);
+        updateStatus();
+        return true;
+      }
+      function observeBooks() {
+        const observer = new IntersectionObserver((entries) => {
+          entries.filter((entry) => entry.isIntersecting).forEach((entry) => {
+            toc.querySelectorAll("a").forEach((link) => link.classList.toggle("is-active", link.getAttribute("href") === `#${entry.target.id}`));
+          });
+        }, { rootMargin: "-20% 0px -60% 0px", threshold: 0 });
+        document.querySelectorAll(".km-book").forEach((book) => observer.observe(book));
+      }
+      menuButton.addEventListener("click", () => body.classList.contains("km-open") ? closeMenu() : openMenu());
+      backdrop.addEventListener("click", closeMenu);
+      document.querySelector("[data-move='-1']").addEventListener("click", () => movePage(-1));
+      document.querySelector("[data-move='1']").addEventListener("click", () => movePage(1));
+      document.querySelector("[data-scale='-1']").addEventListener("click", () => setScale(textScale - .05));
+      document.querySelector("[data-scale='1']").addEventListener("click", () => setScale(textScale + .05));
+      document.querySelector("[data-theme]").addEventListener("click", () => body.classList.toggle("km-night"));
+      search.addEventListener("input", () => {
+        const query = search.value.trim().toLowerCase();
+        document.querySelectorAll(".km-book").forEach((book) => { book.hidden = Boolean(query) && !book.dataset.search.includes(query); });
+        toc.querySelectorAll("a").forEach((link) => {
+          const book = document.querySelector(link.getAttribute("href"));
+          link.parentElement.hidden = Boolean(query) && !book?.dataset.search.includes(query);
+        });
+      });
+      addEventListener("scroll", () => {
+        if (!queuedScrollTarget) {
+          safeSet(bookKey, String(scrollY));
+          updateStatus();
+        }
+      }, { passive: true });
+      addEventListener("resize", updateStatus);
+      addEventListener("keydown", (event) => {
+        if (event.repeat || event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement || event.target instanceof HTMLSelectElement) return;
+        if (event.key === "ArrowRight" || event.key === "PageDown") {
+          event.preventDefault();
+          movePage(1);
+        }
+        if (event.key === "ArrowLeft" || event.key === "PageUp") {
+          event.preventDefault();
+          movePage(-1);
+        }
+      });
+      let touchStart = null;
+      addEventListener("touchstart", (event) => { touchStart = event.changedTouches[0]; }, { passive: true });
+      addEventListener("touchend", (event) => {
+        if (!touchStart) return;
+        const touch = event.changedTouches[0];
+        const dx = touch.clientX - touchStart.clientX;
+        const dy = touch.clientY - touchStart.clientY;
+        if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.25) movePage(dx < 0 ? 1 : -1);
+        touchStart = null;
+      }, { passive: true });
+      setScale(textScale);
+      loadBooks();
+    })();
+  </script>
+</body>
+</html>

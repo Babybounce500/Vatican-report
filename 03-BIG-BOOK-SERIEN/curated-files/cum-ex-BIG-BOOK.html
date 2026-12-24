@@ -1,0 +1,2061 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183342">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Cum-Ex, Cum-Cum und die Steuererstattung: Mechanik, Rechtslage, Schadensschätzungen und Aufarbeitung quellengebunden erklärt.">
+  <title>Cum-Ex, Cum-Cum und die Steuererstattung</title>
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTInIGZpbGw9JyMwZDExMTgnLz48Y2lyY2xlIGN4PSczMicgY3k9JzMyJyByPScxMycgZmlsbD0nI2U4YjM0YScvPjxlbGxpcHNlIGN4PSczMicgY3k9JzMyJyByeT0nOScgZmlsbD0nbm9uZScgc3Ryb2tlPScjZThiMzRhJyBzdHJva2Utd2lkdGg9JzMnIHRyYW5zZm9ybT0ncm90YXRlKC0yNCAzMiAzMiknLz48L3N2Zz4=">
+  <style>
+    :root {
+      --paper: #f5f1e8;
+      --surface: #fffdf7;
+      --surface-raised: #ffffff;
+      --ink: #20262b;
+      --muted: #5c6870;
+      --line: #cdbda7;
+      --accent: #7b4e2c;
+      --accent-strong: #5f351f;
+      --navy: #183342;
+      --blue: #215a7a;
+      --blue-soft: #d8e7ee;
+      --gold: #7b5a22;
+      --gold-soft: #eee3bd;
+      --red: #8a473d;
+      --red-soft: #f0dcd8;
+      --green: #35644d;
+      --green-soft: #dbe8dc;
+      --shadow: 0 1rem 2.5rem rgba(53, 39, 25, .09);
+      --radius: 10px;
+    }
+
+    * { box-sizing: border-box; }
+    html {
+      color-scheme: light;
+      scroll-behavior: smooth;
+      scroll-padding-top: 5.4rem;
+      scrollbar-gutter: stable;
+    }
+    .skip-link {
+      position: fixed;
+      top: .75rem;
+      left: .75rem;
+      z-index: 20;
+      padding: .65rem .85rem;
+      color: #fffdf7;
+      background: var(--navy);
+      border-radius: 6px;
+      transform: translateY(-160%);
+      transition: transform .18s ease;
+    }
+    .skip-link:focus { transform: translateY(0); }
+    body {
+      margin: 0;
+      min-width: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1.06rem/1.76 Georgia, "Times New Roman", serif;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+    body[data-tone="blue"] { --accent: #215a7a; --accent-strong: #16445f; --navy: #122f43; --gold-soft: #d8e7ee; }
+    body[data-tone="red"] { --accent: #8a473d; --accent-strong: #6e3028; --navy: #421f20; --gold-soft: #f0dcd8; }
+    body[data-tone="gold"] { --accent: #7b5a22; --accent-strong: #614514; --navy: #3c3017; --gold-soft: #eee3bd; }
+    body[data-kw-theme="dark"] {
+      color-scheme: dark;
+      --paper: #0b1118;
+      --surface: #141d27;
+      --surface-raised: #1b2732;
+      --ink: #edf3f8;
+      --muted: #c0ccd6;
+      --line: #526474;
+      --shadow: 0 1.2rem 3rem rgba(0, 0, 0, .24);
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: .32;
+      background-image:
+        linear-gradient(90deg, rgba(90, 64, 35, .045) 1px, transparent 1px),
+        linear-gradient(rgba(90, 64, 35, .025) 1px, transparent 1px);
+      background-size: 8px 8px, 8px 8px;
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(circle at 88% 14%, rgba(123, 78, 44, .14), transparent 25rem);
+    }
+    a { color: var(--blue); text-underline-offset: .16em; }
+    a:focus-visible {
+      outline: 3px solid #145da0;
+      outline-offset: 3px;
+    }
+    .book-shell {
+      position: relative;
+      width: min(100% - 2rem, 72rem);
+      margin-inline: auto;
+      padding: 1.3rem 0 4rem;
+    }
+    .book-cover {
+      display: grid;
+      min-height: 31rem;
+      place-items: center;
+      padding: clamp(2rem, 7vw, 6rem) clamp(1.25rem, 7vw, 6rem);
+      overflow: hidden;
+      position: relative;
+      isolation: isolate;
+      color: #fffdf7;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% -18%, rgba(255,255,255,.13), transparent 38%),
+        linear-gradient(135deg, #183342, #0d1824 72%);
+      border: 1px solid rgba(255,255,255,.16);
+      border-bottom: .35rem solid var(--accent);
+      border-radius: var(--radius);
+      box-shadow: 0 1.25rem 3rem rgba(25, 18, 18, .2), inset 0 1px 0 rgba(255,255,255,.1);
+    }
+    .book-cover::before {
+      content: "";
+      position: absolute;
+      inset: 12% -18% auto 36%;
+      height: 14rem;
+      z-index: -1;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 50%;
+      transform: rotate(-24deg);
+      box-shadow: 0 0 0 2rem rgba(232,179,74,.06), 0 0 0 4rem rgba(232,179,74,.04);
+    }
+    .book-cover::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      opacity: .18;
+      background-image: linear-gradient(120deg, transparent 0 48%, rgba(255,255,255,.16) 49%, transparent 50%);
+      background-size: 13rem 13rem;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      margin: 0;
+      padding: .42rem .78rem;
+      border: 1px solid rgba(255,228,168,.38);
+      border-radius: 999px;
+      background: rgba(255,255,255,.06);
+      color: #ffe4a8;
+      font: 700 .75rem/1.3 ui-monospace, SFMono-Regular, Consolas, monospace;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      box-shadow: 0 .5rem 1.5rem rgba(0,0,0,.12);
+    }
+    h1, h2, h3, h4 {
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      line-height: 1.16;
+      text-wrap: balance;
+    }
+    h1 {
+      max-width: 16ch;
+      margin: .95rem auto 0;
+      font: 800 clamp(2.2rem, 7vw, 4.7rem)/1.02 "Trebuchet MS", Arial, sans-serif;
+      letter-spacing: -.04em;
+      text-shadow: 0 .08em .5em rgba(0,0,0,.22);
+    }
+    .book-cover h1::after {
+      content: "";
+      display: block;
+      width: 4.5rem;
+      height: .22rem;
+      margin: 1.1rem auto 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, #ffe4a8, transparent);
+      box-shadow: 0 0 .9rem rgba(255,228,168,.28);
+    }
+    .book-cover p {
+      max-width: 58ch;
+      margin: 0 auto;
+      color: #fff7e7;
+      font-size: clamp(1rem, 1.7vw, 1.2rem);
+    }
+    main { padding: 0 clamp(.1rem, 2vw, 1.6rem); }
+    .metadata,
+    .notice,
+    .evidence,
+    .caution,
+    .method,
+    .source-register {
+      margin: 1.35rem auto;
+      padding: 1rem 1.15rem;
+      border: 1px solid var(--line);
+      border-left: .35rem solid var(--accent);
+      border-radius: var(--radius);
+      background: linear-gradient(120deg, var(--surface), var(--surface-raised));
+      box-shadow: var(--shadow);
+      margin-inline: auto;
+      text-align: center;
+    }
+    .metadata {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+      gap: .8rem 1.2rem;
+      text-align: center;
+    }
+    .metadata > div {
+      display: grid;
+      align-content: start;
+      gap: .35rem;
+      min-height: 4rem;
+      padding: .35rem .5rem;
+    }
+    .metadata strong {
+      display: block;
+      color: var(--accent-strong);
+      font: 700 .72rem/1.3 ui-monospace, SFMono-Regular, Consolas, monospace;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+    .notice { border-left-color: var(--blue); }
+    .evidence { border-left-color: var(--green); background: var(--green-soft); }
+    .caution { border-left-color: var(--gold); background: var(--gold-soft); }
+    .method { border-left-color: var(--navy); }
+    .notice strong,
+    .evidence strong,
+    .caution strong,
+    .method strong { color: var(--accent-strong); }
+    .toc {
+      display: grid;
+      gap: .55rem;
+      max-width: 58rem;
+      margin: 1.5rem auto 2.8rem;
+      padding: 1rem 1.15rem;
+      border: 1px solid var(--line);
+      border-left: .35rem solid var(--accent);
+      border-radius: var(--radius);
+      background: linear-gradient(120deg, var(--surface), var(--surface-raised));
+      box-shadow: var(--shadow);
+    }
+    .toc h2 {
+      margin: .2rem 0 .8rem;
+      border: 0;
+      padding: 0;
+    }
+    .toc a {
+      display: grid;
+      grid-template-columns: 3rem minmax(0, 1fr);
+      gap: .65rem;
+      align-items: baseline;
+      padding: .5rem .65rem;
+      color: var(--ink);
+      text-decoration: none;
+      border-radius: 6px;
+      text-align: left;
+    }
+    .toc a:hover,
+    .toc a:focus-visible { background: var(--gold-soft); color: var(--accent-strong); }
+    .toc small {
+      color: var(--accent-strong);
+      font: 700 .72rem/1.2 ui-monospace, monospace;
+      letter-spacing: .08em;
+    }
+    .chapter {
+      margin: 4.5rem 0;
+      padding: clamp(1rem, 3vw, 2rem);
+      border: 1px solid var(--line);
+      border-top: .35rem solid var(--accent);
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, var(--surface), var(--surface-raised));
+      box-shadow: var(--shadow);
+      scroll-margin-top: 5.4rem;
+    }
+    #kapitel-01 { --chapter-accent: #8a473d; }
+    #kapitel-02 { --chapter-accent: #215a7a; }
+    #kapitel-03 { --chapter-accent: #5e4d82; }
+    #kapitel-04 { --chapter-accent: #7b5a22; }
+    #kapitel-05 { --chapter-accent: #35644d; }
+    #kapitel-06 { --chapter-accent: #7b5a22; }
+    #kapitel-07 { --chapter-accent: #8a473d; }
+    #kapitel-08 { --chapter-accent: #215a7a; }
+    #kapitel-09 { --chapter-accent: #35644d; }
+    #kapitel-10 { --chapter-accent: #7b5a22; }
+    .chapter { border-top-color: var(--chapter-accent, var(--accent)); }
+    .chapter:nth-of-type(2n) { border-top-color: var(--blue); }
+    .chapter:nth-of-type(3n) { border-top-color: var(--green); }
+    .chapter-head {
+      margin-bottom: 2rem;
+      padding-bottom: 1.2rem;
+      border-bottom: 1px solid var(--line);
+      text-align: center;
+    }
+    .chapter-head .kicker {
+      display: block;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: none;
+      box-shadow: none;
+      color: var(--accent);
+    }
+    .chapter-head h2::before { display: none; }
+    .chapter-head h2 {
+      margin: .5rem 0;
+      color: var(--accent-strong);
+      font: 700 clamp(1.55rem, 3vw, 2.35rem)/1.15 "Trebuchet MS", Arial, sans-serif;
+    }
+    .chapter-head p {
+      max-width: 62ch;
+      margin: .6rem auto 0;
+      color: var(--muted);
+    }
+    h2 {
+      position: relative;
+      margin: 2.8rem 0 1rem;
+      padding-top: .85rem;
+      border-top: 2px solid var(--line);
+      color: var(--accent-strong);
+      font-size: clamp(1.45rem, 2.7vw, 2rem);
+      text-align: center;
+    }
+    h2::before {
+      content: "";
+      position: absolute;
+      top: -2px;
+      left: 50%;
+      width: 4.5rem;
+      height: 2px;
+      background: var(--accent);
+      box-shadow: 0 0 14px rgba(123, 78, 44, .14);
+      transform: translateX(-50%);
+    }
+    h3 {
+      margin: 1.8rem 0 .6rem;
+      color: var(--blue);
+      font-size: 1.25rem;
+      text-align: center;
+    }
+    h4 { margin: 1.2rem 0 .35rem; color: var(--accent-strong); }
+    p, li { max-width: 72ch; }
+    p { margin: .8rem auto; text-align: center; }
+    .chapter > p,
+    .chapter > ul,
+    .chapter > ol { margin-inline: auto; }
+    blockquote {
+      margin: 1.2rem 0;
+      padding: .8rem 1.1rem;
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      background: var(--surface);
+      color: var(--muted);
+      font-style: italic;
+    }
+    .table-wrap {
+      max-width: 100%;
+      margin: 1.25rem auto;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overscroll-behavior-inline: contain;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x;
+      scrollbar-width: thin;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.12);
+      box-shadow: 0 .35rem 1rem rgba(53, 39, 25, .05);
+    }
+    table {
+      width: 100%;
+      min-width: 34rem;
+      border-collapse: collapse;
+      font-size: .95em;
+    }
+    th, td {
+      padding: .7rem .75rem;
+      border-bottom: 1px solid var(--line);
+      text-align: center;
+      vertical-align: top;
+    }
+    th {
+      color: var(--accent-strong);
+      background: var(--gold-soft);
+      font: 700 .82rem/1.3 "Trebuchet MS", Arial, sans-serif;
+      letter-spacing: .035em;
+      text-transform: uppercase;
+    }
+    tbody tr:nth-child(even) { background: rgba(255,255,255,.18); }
+    tbody tr:hover { background: rgba(232,179,74,.14); }
+    .source-register ol { padding-left: 1.5rem; }
+    .source-register li { margin: .75rem 0; }
+    .source-type {
+      display: inline-block;
+      margin-right: .35rem;
+      padding: .15rem .4rem;
+      border-radius: 4px;
+      color: #fff;
+      background: var(--blue);
+      font: 700 .7rem/1.2 ui-monospace, monospace;
+      text-transform: uppercase;
+    }
+    .status {
+      display: inline-block;
+      padding: .2rem .5rem;
+      border-radius: 4px;
+      color: #fff;
+      background: var(--green);
+      font: 700 .73rem/1.25 ui-monospace, monospace;
+      letter-spacing: .05em;
+    }
+    .status.review { background: var(--gold); color: #20180a; }
+    .status.open { background: var(--red); }
+    .footer {
+      margin-top: 4rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .9rem;
+      text-align: center;
+    }
+    .footer p { max-width: none; }
+    @media (max-width: 650px) {
+      .book-shell { width: min(100% - 1.1rem, 74rem); padding-top: .6rem; }
+      .book-cover { min-height: 27rem; border-radius: 8px; }
+      .chapter { padding: .9rem; border-radius: 8px; }
+      table { min-width: 32rem; }
+      .metadata { text-align: left; }
+      .metadata > div { min-height: auto; }
+    }
+    @media print {
+      body { background: #fff; color: #111; font-size: 10.8pt; }
+      .book-shell { width: 100%; padding: 0; }
+      .book-cover { min-height: 0; border-radius: 0; box-shadow: none; break-after: page; }
+      .metadata, .notice, .evidence, .caution, .method, .source-register,
+      .chapter { box-shadow: none; }
+      .toc { break-after: page; }
+      .chapter { break-before: page; }
+      .chapter:first-of-type { break-before: auto; }
+      .skip-link { display: none; }
+      h2, h3, h4 { break-after: avoid; }
+      p, li, table, blockquote { orphans: 2; widows: 2; }
+      a { color: inherit; text-decoration: none; }
+    }
+  </style>
+</head>
+<body data-tone="gold" data-reader-surface="curated">
+  <a class="skip-link" href="#hauptinhalt">Zum Inhalt springen</a>
+  <div class="book-shell">
+    <header class="book-cover" role="doc-cover">
+      <div>
+        <p class="kicker">Orbitron Books · Quellengebundene Arbeitsfassung</p>
+        <h1>Cum-Ex, Cum-Cum und die Steuererstattung</h1>
+        <p>Mechanik, Rechtslage, Schadensschätzungen und Aufarbeitung eines komplexen Finanz- und Steuerkomplexes.</p>
+      </div>
+    </header>
+
+    <main id="hauptinhalt">
+      <section class="metadata" aria-label="Werkmetadaten">
+        <div><strong>Gattung</strong>Erklärendes Sach- und Analysewerk</div>
+        <div><strong>Zielgruppe</strong>Leserinnen und Leser ohne Spezialvorkenntnisse</div>
+        <div><strong>Stand</strong>5. September 2026</div>
+        <div><strong>Status</strong><span class="status review">HOLD / REVISE</span></div>
+      </section>
+
+      <section class="notice">
+        <strong>Leseschlüssel:</strong>
+        Dieses Werk erklärt einen historischen und rechtlichen Komplex. Es ist
+        keine Rechts-, Steuer- oder Anlageberatung. Bei Zahlen wird zwischen
+        gerichtsfest festgestellten Beträgen, behördlich bearbeiteten Fällen,
+        wissenschaftlichen Schätzungen und politischen Behauptungen unterschieden.
+      </section>
+
+      <section class="method">
+        <strong>Redaktionelle Konsolidierung:</strong>
+        Die beiden Ausgangsdateien wurden nicht einfach zusammenkopiert. Die
+        anschaulichen Vergleiche und die Kapitelstruktur wurden übernommen, aber
+        absolute Schuldzuweisungen, unklare Summen, veraltete Fristbehauptungen
+        und unbelegte Verbindungen wurden präzisiert, zurückgestuft oder entfernt.
+      </section>
+
+      <nav class="toc" id="inhaltsverzeichnis" aria-label="Inhaltsverzeichnis" role="doc-toc">
+        <h2>Inhaltsverzeichnis</h2>
+        <a href="#kapitel-01"><small>01</small><span>Begriffe, Maßstab und Quellenlage</span></a>
+        <a href="#kapitel-02"><small>02</small><span>Die steuerliche Ausgangslage</span></a>
+        <a href="#kapitel-03"><small>03</small><span>Cum-Ex: Was die Konstruktion bezweckte</span></a>
+        <a href="#kapitel-04"><small>04</small><span>Cum-Cum: Nähe, Unterschied und Einzelfallprüfung</span></a>
+        <a href="#kapitel-05"><small>05</small><span>Zeitstrahl der Aufarbeitung</span></a>
+        <a href="#kapitel-06"><small>06</small><span>Gerichte und rechtliche Einordnung</span></a>
+        <a href="#kapitel-07"><small>07</small><span>Zahlen, Schätzungen und Rückforderungen</span></a>
+        <a href="#kapitel-08"><small>08</small><span>Akteure, Verantwortung und Beweisgrenzen</span></a>
+        <a href="#kapitel-09"><small>09</small><span>Was aus dem Komplex gelernt werden kann</span></a>
+        <a href="#kapitel-10"><small>10</small><span>Redaktionsaudit und Quellenregister</span></a>
+      </nav>
+
+      <article class="chapter" id="kapitel-01" role="doc-chapter">
+        <header class="chapter-head">
+          <p class="kicker">Kapitel 01 · Orientierung</p>
+          <h2>Begriffe, Maßstab und Quellenlage</h2>
+          <p>Warum Cum-Ex und Cum-Cum nicht als ein einziger, bereits vollständig vermessener Skandal behandelt werden dürfen.</p>
+        </header>
+
+        <h3>1.1 Zwei Begriffe, mehrere Ebenen</h3>
+        <p>
+          <strong>Cum-Ex</strong> bezeichnet im deutschen Aufarbeitungskontext
+          vor allem Gestaltungen rund um den Dividendenstichtag, bei denen
+          mehrere Beteiligte eine Anrechnung oder Erstattung von
+          Kapitalertragsteuer beanspruchten, obwohl die Steuer nicht in der
+          behaupteten Mehrfachheit entrichtet worden war. Der Bundesgerichtshof
+          hat in einem ersten bundesweiten Cum-Ex-Strafverfahren wahrheitswidrige
+          Erklärungen über angeblich gezahlte Kapitalertragsteuer festgestellt.
+          <a href="#quelle-01">[1]</a>
+        </p>
+        <p>
+          <strong>Cum-Cum</strong> beschreibt dagegen Gestaltungen, bei denen
+          Aktien rund um den Dividendenstichtag vorübergehend auf einen
+          inländischen Empfänger übertragen oder dort gehalten werden, um eine
+          Definitivbelastung mit Kapitalertragsteuer zu vermeiden. Nach der
+          Beschreibung der Bundesregierung kommen regelmäßig Sicherungs- oder
+          Begleitgeschäfte hinzu, durch die Kursrisiken verteilt und Gewinne
+          zwischen den Beteiligten aufgeteilt werden. <a href="#quelle-03">[3]</a>
+        </p>
+
+        <div class="evidence">
+          <strong>Wichtige Trennung:</strong>
+          Nicht jeder Kauf oder Verkauf einer Aktie um den Dividendenstichtag ist
+          Cum-Cum. Nach der Bundesregierung entscheidet die Kombination mit
+          weiteren Rechtsgeschäften und die tatsächliche Verteilung von Chancen,
+          Risiken und Erträgen über die Einordnung im Einzelfall.
+        </div>
+
+        <h3>1.2 Was „Schaden“ bedeuten kann</h3>
+        <p>In der öffentlichen Debatte werden mindestens vier verschiedene Größen vermischt:</p>
+        <ol>
+          <li>eine wissenschaftliche Schätzung potenziell entgangener Steuer;</li>
+          <li>ein in konkreten Fällen aufgegriffenes oder beanstandetes Volumen;</li>
+          <li>ein rechtskräftig festgestellter oder eingezogener Betrag;</li>
+          <li>ein politisch oder journalistisch verwendeter Gesamtschätzwert.</li>
+        </ol>
+        <p>
+          Diese Größen sind nicht austauschbar. Ein Schätzwert von 28,5
+          Milliarden Euro für Cum-Cum wird in parlamentarischen Dokumenten als
+          Bezugnahme auf eine Studie von Christoph Spengel genannt; die
+          Bundesregierung erklärt zugleich, der Umfang des Cum-Cum-Steuerausfalls
+          lasse sich seriös nicht abschätzen, und verweist auf konkrete
+          Prüfungsaufgriffe. <a href="#quelle-03">[3]</a>
+        </p>
+      </article>
+
+      <article class="chapter" id="kapitel-02" role="doc-chapter">
+        <header class="chapter-head">
+          <p class="kicker">Kapitel 02 · Grundlagen</p>
+          <h2>Die steuerliche Ausgangslage</h2>
+          <p>Dividende, Kapitalertragsteuer, Steuerbescheinigung und die Bedeutung wirtschaftlichen Eigentums.</p>
+        </header>
+
+        <h3>2.1 Die normale Dividendenbesteuerung</h3>
+        <p>
+          Eine Aktiengesellschaft kann einen Teil ihres Gewinns als Dividende
+          ausschütten. Auf eine deutsche Dividende kann Kapitalertragsteuer
+          einbehalten werden. Die konkrete Belastung und eine mögliche
+          Anrechnung oder Erstattung hängen jedoch von der Person des
+          Empfängers, seiner Steuerpflicht, anwendbaren Abkommen und der
+          jeweiligen Rechtsgrundlage ab.
+        </p>
+        <p>
+          Die vereinfachte Faustformel „25 Prozent plus Solidaritätszuschlag“
+          erklärt die Größenordnung für bestimmte Fälle, ist aber keine
+          universelle Aussage über jeden Anleger und jede grenzüberschreitende
+          Struktur. Genau diese Unterschiede waren für Dividendenarbitrage
+          wirtschaftlich relevant.
+        </p>
+
+        <h3>2.2 Warum Steuerbescheinigungen entscheidend waren</h3>
+        <p>
+          Eine Steuerbescheinigung soll dokumentieren, dass Kapitalertragsteuer
+          einbehalten oder abgeführt wurde. In einem nachgelagerten
+          Erstattungs- oder Anrechnungsverfahren kann eine falsche oder nicht
+          eindeutig zuordenbare Bescheinigung zu einer ungerechtfertigten
+          Entlastung führen.
+        </p>
+        <p>
+          Der Bundesrechnungshof beschrieb 2020 bei sogenannten Cum/Fake-
+          Gestaltungen ein Missbrauchspotenzial des damaligen
+          Erstattungsverfahrens und empfahl, ein Verfahren wie TRACE zu prüfen,
+          bei dem die Steuerentlastung bereits bei der Dividendenauszahlung
+          nachvollziehbarer zugeordnet wird. Cum/Fake ist nicht identisch mit
+          Cum-Ex oder Cum-Cum, zeigt aber dieselbe Kontrollfrage: Wem ist die
+          tatsächlich gezahlte Steuer eindeutig zuzurechnen? <a href="#quelle-04">[4]</a>
+        </p>
+
+        <div class="caution">
+          <strong>Kein Kuchen- oder Parkticket ist ein Beweis:</strong>
+          Vergleiche helfen beim Einstieg, ersetzen aber keine Prüfung von
+          Eigentum, Lieferung, Steuerabzug, Bescheinigung, Vertrag,
+          Risikoverteilung und tatsächlichem Geldfluss.
+        </div>
+      </article>
+
+      <article class="chapter" id="kapitel-03" role="doc-chapter">
+        <header class="chapter-head">
+          <p class="kicker">Kapitel 03 · Mechanik</p>
+          <h2>Cum-Ex: Was die Konstruktion bezweckte</h2>
+          <p>Eine verständliche, aber nicht operative Rekonstruktion des Kernproblems.</p>
+        </header>
+
+        <h3>3.1 Die Idee in einem Satz</h3>
+        <p>
+          Die Konstruktion zielte darauf, rund um den Dividendenstichtag
+          Transaktionen, Leerverkäufe und Ausgleichszahlungen so zu verbinden,
+          dass mehrere Beteiligte den Eindruck oder die Dokumentation erhielten,
+          zur Anrechnung derselben Kapitalertragsteuer berechtigt zu sein.
+        </p>
+        <p>
+          In dem vom Bundesgerichtshof bestätigten Fall wurden Cum-Aktien kurz
+          vor dem Hauptversammlungstag gekauft, Ex-Aktien geliefert und eine
+          Dividendenkompensationszahlung geleistet. Laut BGH war den Beteiligten
+          bekannt, dass die entsprechende Steuer nicht einbehalten worden war;
+          dennoch wurden Steuerbescheinigungen mit einem angeblichen
+          Steuereinbehalt ausgestellt. <a href="#quelle-01">[1]</a>
+        </p>
+
+        <h3>3.2 Schematisches Beispiel</h3>
+        <p>
+          Das folgende Beispiel ist eine didaktische Skizze und kein konkreter
+          historischer Einzelfall:
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Phase</th>
+                <th>Was wirtschaftlich geschieht</th>
+                <th>Kontrollfrage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Vor dem Stichtag</td>
+                <td>Aktien mit Dividendenanspruch werden gehandelt; ein Leerverkauf kann Teil der Struktur sein.</td>
+                <td>Wer trägt zu welchem Zeitpunkt Chancen und Risiken?</td>
+              </tr>
+              <tr>
+                <td>Um den Stichtag</td>
+                <td>Lieferung, Dividende und Ausgleichszahlung fallen in eine komplexe Abwicklungsfolge.</td>
+                <td>Welche Zahlung wurde tatsächlich einbehalten und abgeführt?</td>
+              </tr>
+              <tr>
+                <td>Nach dem Stichtag</td>
+                <td>Mehrere Beteiligte können Unterlagen oder Ansprüche mit Bezug auf dieselbe Steuerposition vorlegen.</td>
+                <td>Gibt es eine eindeutige, einmalige Zuordnung der Steuer?</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>3.3 Was am beliebten „doppelten Kuchen“ stimmt — und was nicht</h3>
+        <p>
+          Der Kuchenvergleich macht die behauptete Mehrfacherstattung intuitiv:
+          Der Staat soll eine Leistung mehrfach anerkennen, obwohl sie nur
+          einmal erbracht wurde. Er verschleiert aber die entscheidenden
+          Unterschiede zu Aktiengeschäften. Es geht nicht einfach um eine
+          technische „Schwebe“, in der eine Aktie niemandem oder allen gehört.
+          Entscheidend sind die zivilrechtliche und wirtschaftliche Zuordnung,
+          die Abwicklung, die Steuerbescheinigung und die tatsächliche Zahlung.
+        </p>
+        <div class="evidence">
+          <strong>Gerichtsfester Kern:</strong>
+          Im BGH-Fall wurde nicht nur eine unklare Datenlage beschrieben,
+          sondern eine Verurteilung wegen Steuerhinterziehung bestätigt. Die
+          Erklärung „das Finanzamt war nur verwirrt“ wäre deshalb fachlich zu
+          schwach.
+        </div>
+      </article>
+
+      <article class="chapter" id="kapitel-04" role="doc-chapter">
+        <header class="chapter-head">
+          <p class="kicker">Kapitel 04 · Abgrenzung</p>
+          <h2>Cum-Cum: Nähe, Unterschied und Einzelfallprüfung</h2>
+          <p>Warum Cum-Cum steuerlich problematisch sein kann, aber nicht mit jeder Cum-Ex-Strafnorm gleichgesetzt werden darf.</p>
+        </header>
+
+        <h3>4.1 Das Grundmuster</h3>
+        <p>
+          Bei Cum-Cum werden Aktien eines ausländischen Anlegers rund um den
+          Dividendenstichtag auf einen inländischen Empfänger übertragen oder
+          dort gehalten. Der inländische Empfänger kann steuerlich anders
+          behandelt werden. Begleitgeschäfte können ihn gegen Kursrisiken
+          absichern; über Preise und Gebühren kann der wirtschaftliche Vorteil
+          zwischen den Beteiligten verteilt werden. Diese Beschreibung folgt
+          der Antwort der Bundesregierung auf eine Kleine Anfrage. <a href="#quelle-03">[3]</a>
+        </p>
+
+        <h3>4.2 Das Parkplatzbild — nützlich, aber begrenzt</h3>
+        <p>
+          Ein Parkplatzvergleich kann die Idee des zeitweisen „Parkens“
+          veranschaulichen: Ein Gegenstand wird kurz vor einer Kontrolle auf
+          eine Person übertragen, die eine günstigere Behandlung erhält, und
+          danach zurückübertragen. Bei Wertpapieren kommen aber Eigentum,
+          Dividendenanspruch, Quellensteuer, Abkommen, Risikotragung,
+          Sicherungsgeschäfte und Gewinnverteilung hinzu. Der Vergleich darf
+          deshalb nicht als Beweis für eine konkrete Steuerhinterziehung
+          verwendet werden.
+        </p>
+
+        <h3>4.3 Die zentrale Differenz zu Cum-Ex</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Frage</th>
+                <th>Cum-Ex</th>
+                <th>Cum-Cum</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Typischer Kern</td>
+                <td>Mehrfache Anrechnung/Erstattung einer nur einmal oder gar nicht abgeführten Steuer.</td>
+                <td>Vermeidung einer Definitivbelastung durch zeitweise Verlagerung auf einen begünstigten Empfänger.</td>
+              </tr>
+              <tr>
+                <td>Rechtlicher Status</td>
+                <td>Der BGH bestätigte in einem konkreten Fall Strafbarkeit wegen Steuerhinterziehung.</td>
+                <td>Einordnung hängt von Struktur, Zeitraum, Rechtslage, Abkommen und Missbrauchsprüfung ab.</td>
+              </tr>
+              <tr>
+                <td>Beweisfrage</td>
+                <td>Wurde eine nicht gezahlte Steuer wahrheitswidrig als gezahlt bescheinigt?</td>
+                <td>Wurde wirtschaftliches Eigentum nur formal verschoben und wurden Risiken/Erträge zurückgeleitet?</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="caution">
+          <strong>Keine Sammelbeschuldigung:</strong>
+          „Cum-Cum“ ist eine Bezeichnung für unterschiedliche Gestaltungen. Die
+          Bundesregierung weist ausdrücklich darauf hin, dass nicht jeder
+          Verkauf vor und Rückkauf nach dem Dividendenstichtag missbräuchlich
+          ist. Erst die zusätzlichen Sicherungs- und Gewinnverteilungsabreden
+          ermöglichen eine konkrete Einzelfallbewertung. <a href="#quelle-03">[3]</a>
+        </div>
+      </article>
+
+      <article class="chapter" id="kapitel-05" role="doc-chapter">
+        <header class="chapter-head">
+          <p class="kicker">Kapitel 05 · Zeitstrahl</p>
+          <h2>Zeitstrahl der Aufarbeitung</h2>
+          <p>Ein Arbeitszeitstrahl mit klarer Kennzeichnung von Ereignis, Quelle und Unsicherheit.</p>
+        </header>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Zeitraum</th>
+                <th>Ereignis oder Quelle</th>
+                <th>Einordnung</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>2000er Jahre</td>
+                <td>Dividendenarbitrage und steuerliche Gestaltungen werden in Deutschland und anderen europäischen Staaten relevant.</td>
+                <td>Breiter historischer Kontext; nicht jeder Handel ist Cum-Ex.</td>
+              </tr>
+              <tr>
+                <td>2007–2011</td>
+                <td>Zeitraum der vom BGH bestätigten Fallgestaltung um das Bankhaus W.</td>
+                <td>Konkreter gerichtlich festgestellter Sachverhalt. <a href="#quelle-01">[1]</a></td>
+              </tr>
+              <tr>
+                <td>2012</td>
+                <td>Das Europäische Parlament beschreibt 2012 als Zeitpunkt, an dem Cum-Ex in Deutschland erstmals entdeckt worden sei.</td>
+                <td>Parlamentarisches Informationsdokument; keine vollständige Entstehungsgeschichte. <a href="#quelle-05">[5]</a></td>
+              </tr>
+              <tr>
+                <td>2018</td>
+                <td>Das Europäische Parlament fordert Untersuchung, Rechtsänderungen und stärkere Steuerbehörden.</td>
+                <td>Politische Reaktion auf die europaweite Debatte. <a href="#quelle-06">[6]</a></td>
+              </tr>
+              <tr>
+                <td>2020</td>
+                <td>Der Bundesrechnungshof veröffentlicht Hinweise zu Cum/Fake und zur Reform des Erstattungsverfahrens.</td>
+                <td>Verwandte Kontrolllücke, nicht identisch mit Cum-Ex/Cum-Cum. <a href="#quelle-04">[4]</a></td>
+              </tr>
+              <tr>
+                <td>28.07.2021</td>
+                <td>Der BGH bestätigt das erste bundesweite Cum-Ex-Strafurteil, Aktenzeichen 1 StR 519/20.</td>
+                <td>Höchstrichterliche strafrechtliche Einordnung eines konkreten Falls. <a href="#quelle-01">[1]</a></td>
+              </tr>
+              <tr>
+                <td>31.12.2023</td>
+                <td>Die Bundesregierung nennt 380 Cum-Ex-Verdachtsfälle in Bearbeitung; bei Cum-Cum nennt sie 240 Fälle mit 6,7 Mrd. Euro in Bearbeitung.</td>
+                <td>Behördlicher Bearbeitungsstand, nicht Gesamtschaden. <a href="#quelle-02">[2]</a></td>
+              </tr>
+              <tr>
+                <td>31.12.2024</td>
+                <td>Die Bundesregierung nennt 253 aufgegriffene Cum-Cum-Fälle und ein Aufgriffsvolumen von 7,3 Mrd. Euro.</td>
+                <td>Konkrete Prüfungsaufgriffe; die Bundesregierung beteiligt sich nicht an einer seriösen Gesamtschadensschätzung. <a href="#quelle-03">[3]</a></td>
+              </tr>
+              <tr>
+                <td>08.06.2026 / 13.07.2026</td>
+                <td>Der BGH berichtet über einen rechtskräftigen Beschluss in einem weiteren Cum-Ex-Komplex mit Einziehung von rund 23,5 Mio. Euro.</td>
+                <td>Beleg dafür, dass die strafrechtliche Aufarbeitung weiterläuft; kein Gesamturteil über alle Verfahren. <a href="#quelle-07">[7]</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="chapter" id="kapitel-06" role="doc-chapter">
+        <header class="chapter-head">
+          <p class="kicker">Kapitel 06 · Recht</p>
+          <h2>Gerichte und rechtliche Einordnung</h2>
+          <p>Was ein Urteil feststellt — und was daraus nicht pauschal abgeleitet werden darf.</p>
+        </header>
+
+        <h3>6.1 Die BGH-Entscheidung 1 StR 519/20</h3>
+        <p>
+          Der Bundesgerichtshof bestätigte am 28. Juli 2021 die Verurteilung
+          eines Angeklagten wegen Steuerhinterziehung und eines Mitangeklagten
+          wegen Beihilfe. Das Landgericht hatte außerdem Taterträge in Höhe von
+          14 Millionen Euro beim Angeklagten und rund 176 Millionen Euro beim
+          beteiligten Bankhaus eingezogen. <a href="#quelle-01">[1]</a>
+        </p>
+        <p>
+          Für die fachliche Erklärung ist der Kern entscheidend: Im konkreten
+          Fall wurden wahrheitswidrige Erklärungen über angeblich gezahlte
+          Kapitalertragsteuer genutzt. Das ist eine andere Aussage als „eine
+          Gesetzeslücke wurde kreativ interpretiert“. Das Gericht bewertete den
+          festgestellten Sachverhalt strafrechtlich.
+        </p>
+
+        <h3>6.2 Cum-Cum ist nicht automatisch Cum-Ex-Strafrecht</h3>
+        <p>
+          Bei Cum-Cum müssen unter anderem Zeitraum, Abkommenslage,
+          wirtschaftliches Eigentum, Risikoverteilung, Zweck der
+          Begleitgeschäfte und konkrete Erklärung gegenüber der Finanzbehörde
+          geprüft werden. Die steuerliche Rückforderung, eine
+          Missbrauchsprüfung und eine strafrechtliche Verurteilung sind
+          verschiedene Ebenen.
+        </p>
+        <div class="evidence">
+          <strong>Präzise Formulierung:</strong>
+          „Cum-Cum kann zu unberechtigten Steuervorteilen und Rückforderungen
+          führen; ob ein konkretes Modell steuerwidrig oder strafbar war, muss
+          anhand der Einzelfallakten und der jeweils geltenden Rechtslage
+          beurteilt werden.“
+        </div>
+
+        <h3>6.3 Verjährung und Aufbewahrung</h3>
+        <p>
+          Die Ausgangstexte behaupteten, 2026 laufe „alles“ ab. Das ist zu
+          absolut. Verjährungs- und Aufbewahrungsfragen hängen vom Verfahren,
+          Tatvorwurf, Beginn und Unterbrechungen von Fristen sowie vom
+          anwendbaren Steuer- und Strafrecht ab. Die Bundesregierung berichtete
+          2025 außerdem über eine Sonderregelung für Finanzinstitutionen, die
+          eine Verkürzung von Aufbewahrungsfristen bis zum 1. Januar 2026
+          hinauszögerte. <a href="#quelle-03">[3]</a>
+        </p>
+        <p>
+          Daraus folgt: 2026 kann für bestimmte Unterlagen oder Verfahren ein
+          relevanter Stichtag sein. Es ist aber kein belastbarer Beleg für die
+          Aussage, dass an einem einzigen Datum sämtliche Ansprüche oder
+          Beweismittel verloren gehen.
+        </p>
+      </article>
+
+      <article class="chapter" id="kapitel-07" role="doc-chapter">
+        <header class="chapter-head">
+          <p class="kicker">Kapitel 07 · Zahlen</p>
+          <h2>Zahlen, Schätzungen und Rückforderungen</h2>
+          <p>Eine Zahlenkarte gegen die Vermischung von Studie, Aufgriff, Rückforderung und rechtskräftiger Einziehung.</p>
+        </header>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Zahl</th>
+                <th>Was sie bezeichnet</th>
+                <th>Quellenstatus</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>28,5 Mrd. Euro</td>
+                <td>Schätzung des Cum-Cum-Schadens, auf die parlamentarische Anfragen unter Bezug auf Spengel 2021 verweisen.</td>
+                <td><span class="status review">SCHÄTZUNG</span> Die Bundesregierung erklärt, sie könne den Gesamtschaden nicht seriös abschätzen. <a href="#quelle-03">[3]</a></td>
+              </tr>
+              <tr>
+                <td>38,5–40 Mrd. Euro</td>
+                <td>Zusammengefasste Schadensspanne, die in einer Kleinen Anfrage als Bezugspunkt genannt wurde.</td>
+                <td><span class="status review">PARL. FRAGE</span> Keine einheitliche amtliche Endabrechnung. <a href="#quelle-02">[2]</a></td>
+              </tr>
+              <tr>
+                <td>3,8 Mrd. Euro</td>
+                <td>Volumen nicht anrechenbarer oder erstatteter Kapitalertragsteuer inklusive Solidaritätszuschlag in 380 Cum-Ex-Verdachtsfällen in Bearbeitung, Stichtag 31.12.2023.</td>
+                <td><span class="status">AMTLICHE ANTWORT</span> Bearbeitungsvolumen, nicht der gesamte historische Schaden. <a href="#quelle-02">[2]</a></td>
+              </tr>
+              <tr>
+                <td>3,1 Mrd. Euro</td>
+                <td>In 174 rechtskräftig abgeschlossenen Cum-Ex-Fällen zurückgeforderte Kapitalertragsteuer inklusive Solidaritätszuschlag, Stichtag 31.12.2023.</td>
+                <td><span class="status">AMTLICHE ANTWORT</span> Rückforderung in abgeschlossenen Fällen. <a href="#quelle-02">[2]</a></td>
+              </tr>
+              <tr>
+                <td>205 Mio. Euro</td>
+                <td>Bei 76 abgeschlossenen Cum-Cum-Verdachtsfällen zurückgefordert oder nicht auf die Steuerschuld angerechnet, Stichtag 31.12.2023.</td>
+                <td><span class="status">AMTLICHE ANTWORT</span> Nicht gleichbedeutend mit dem gesamten Cum-Cum-Schaden. <a href="#quelle-02">[2]</a></td>
+              </tr>
+              <tr>
+                <td>7,3 Mrd. Euro</td>
+                <td>Aufgriffsvolumen aus 253 aufgegriffenen Cum-Cum-Fällen, Stand 31.12.2024.</td>
+                <td><span class="status">AMTLICHE ANTWORT</span> Konkrete Aufgriffe; keine Gesamtschadensschätzung. <a href="#quelle-03">[3]</a></td>
+              </tr>
+              <tr>
+                <td>55 Mrd. Euro</td>
+                <td>Europäische Gesamtschätzung, die in parlamentarischen Informations- und Debattendokumenten zitiert wurde.</td>
+                <td><span class="status review">EU-DEBATTE</span> Historische Schätzung, keine aktuelle amtliche Endabrechnung. <a href="#quelle-05">[5]</a> <a href="#quelle-06">[6]</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>7.1 Warum die 0,7-Prozent-Aussage nicht stehen bleibt</h3>
+        <p>
+          Die polemische Ausgangsdatei setzte 200 Millionen Euro Rückforderung
+          ins Verhältnis zu 28,5 Milliarden Euro und leitete daraus 0,7 Prozent
+          ab. Diese Rechnung ist redaktionell nicht belastbar, wenn die
+          28,5 Milliarden nur eine externe Gesamtschätzung und die 200
+          Millionen ein bestimmter, zeitgebundener Rückforderungsstand sind.
+          Zudem nennt die Bundesregierung für den Stichtag 31.12.2023 bei
+          abgeschlossenen Cum-Cum-Fällen rund 205 Millionen Euro, aber zugleich
+          weitere Fälle und offene Prüfungen. <a href="#quelle-02">[2]</a>
+        </p>
+      </article>
+
+      <article class="chapter" id="kapitel-08" role="doc-chapter">
+        <header class="chapter-head">
+          <p class="kicker">Kapitel 08 · Verantwortung</p>
+          <h2>Akteure, Verantwortung und Beweisgrenzen</h2>
+          <p>Wie Rollen beschrieben werden können, ohne ganze Institutionen oder Personen pauschal zu verurteilen.</p>
+        </header>
+
+        <h3>8.1 Das System aus Rollen</h3>
+        <p>Je nach Fall konnten unter anderem folgende Rollen auftreten:</p>
+        <ul>
+          <li>Investoren, Fonds oder institutionelle Anleger;</li>
+          <li>Banken, Broker und Depotstellen;</li>
+          <li>Wertpapierhändler und Arrangeure;</li>
+          <li>Steuerberater, Rechtsberater und Gutachter;</li>
+          <li>Clearing- und Abwicklungsstellen;</li>
+          <li>Finanzverwaltung, Aufsicht und politische Gesetzgebung.</li>
+        </ul>
+        <p>
+          Eine Rolle im Markt oder die Erwähnung eines Instituts in einer
+          Recherche beweist keine individuelle Straftat. Für eine konkrete
+          Zuschreibung braucht es den jeweiligen Aktenstand, die
+          Verantwortungsbeziehung, die Kenntnis, die Handlung und den
+          Verfahrensausgang.
+        </p>
+
+        <h3>8.2 Hanno Berger und andere prominente Namen</h3>
+        <p>
+          Hanno Berger wird in den Ausgangstexten als „Architekt“ und mit
+          pauschalen Verdienstangaben beschrieben. Eine konsolidierte
+          Sachfassung sollte solche Etiketten nur zusammen mit einem konkreten
+          Urteil, dem festgestellten Tatbeitrag und einem klaren Verfahrensstand
+          verwenden. Die Formulierung „der Pate des größten Steuerraubs“ ist
+          politische oder journalistische Sprache, keine neutrale
+          Gerichtsbezeichnung.
+        </p>
+        <p>
+          Gleiches gilt für die Aufzählung von Banken. Eine Bank kann in einem
+          Urteil als Einziehungsbeteiligte erscheinen, in einem anderen Kontext
+          Rückforderungen leisten oder in einer parlamentarischen Debatte
+          genannt werden. Diese Kategorien dürfen nicht zu einer pauschalen
+          Täterliste verschmolzen werden.
+        </p>
+
+        <h3>8.3 Anne Brorhilker und die institutionelle Kritik</h3>
+        <p>
+          Die Ausgangsdatei nutzt die frühere Kölner Oberstaatsanwältin Anne
+          Brorhilker als Symbol für die schleppende Aufarbeitung. Diese
+          Perspektive kann als Teil der öffentlichen Debatte dokumentiert
+          werden. Ihre Kritik ist aber als Stellungnahme einer Akteurin zu
+          kennzeichnen und nicht als vollständige amtliche Erklärung für alle
+          Verfahrensverläufe auszugeben.
+        </p>
+
+        <div class="caution">
+          <strong>Redaktionelle Grenze:</strong>
+          Der Titel erklärt Strukturen und Beweisfragen. Er spricht keine
+          Personen schuldig, die nicht durch ein rechtskräftiges Verfahren
+          entsprechend festgestellt wurden.
+        </div>
+      </article>
+
+      <article class="chapter" id="kapitel-09" role="doc-chapter">
+        <header class="chapter-head">
+          <p class="kicker">Kapitel 09 · Lehren</p>
+          <h2>Was aus dem Komplex gelernt werden kann</h2>
+          <p>Kontrollfragen für Steuererstattung, Kapitalmarkt, Verwaltung und grenzüberschreitende Aufsicht.</p>
+        </header>
+
+        <h3>9.1 Die fünf zentralen Kontrollprobleme</h3>
+        <ol>
+          <li><strong>Zuordnung:</strong> Ist eine konkrete Steuerzahlung eindeutig einer Person und einer Transaktion zugeordnet?</li>
+          <li><strong>Abwicklung:</strong> Stimmen Handels-, Liefer-, Dividenden- und Steuerdaten zeitlich zusammen?</li>
+          <li><strong>Risikotragung:</strong> Wer trägt wirtschaftlich Kursrisiko, Dividendenrisiko und Finanzierungskosten?</li>
+          <li><strong>Transparenz:</strong> Können Behörden die gesamte Transaktionskette grenzüberschreitend nachvollziehen?</li>
+          <li><strong>Verantwortung:</strong> Gibt es dokumentierte Freigaben, Warnungen, Prüfungen und Konsequenzen?</li>
+        </ol>
+
+        <h3>9.2 Prävention ohne neue Scheinsicherheit</h3>
+        <p>
+          Der Bundesrechnungshof verwies bei Cum/Fake auf ein Modell, bei dem
+          Steuerentlastungen näher an die Dividendenauszahlung und an eine
+          eindeutige Zuordnung rücken. Das ist eine mögliche Systemantwort,
+          aber kein Beweis, dass eine einzelne technische Reform jeden
+          Missbrauch verhindert. Gute Prävention braucht zusätzlich
+          Datenabgleich, risikobasierte Prüfungen, internationale Kooperation,
+          klare Verantwortlichkeiten und ausreichend Personal. <a href="#quelle-04">[4]</a>
+        </p>
+
+        <h3>9.3 Was Bürgerinnen und Bürger sinnvoll tun können</h3>
+        <p>
+          Der polemische Text forderte zum Teilen, Wütendwerden und Schreiben an
+          Abgeordnete auf. Eine sachlichere Bürgerperspektive ist möglich:
+          Quellen vergleichen, parlamentarische Antworten lesen, zwischen
+          Schätzung und Feststellung unterscheiden, bei politischen Forderungen
+          nach Kosten und Nebenwirkungen fragen und keine ungesicherten
+          Täterlisten weiterverbreiten.
+        </p>
+      </article>
+
+      <article class="chapter" id="kapitel-10" role="doc-chapter">
+        <header class="chapter-head">
+          <p class="kicker">Kapitel 10 · Audit</p>
+          <h2>Redaktionsaudit und Quellenregister</h2>
+          <p>Welche Teile der Ausgangsdateien übernommen, korrigiert oder bewusst zurückgestuft wurden.</p>
+        </header>
+
+        <h3>10.1 Übernommen und konsolidiert</h3>
+        <ul>
+          <li>die verständliche Einführung in Dividende, Steuerabzug und Steuerbescheinigung;</li>
+          <li>das Bedürfnis nach einem einfachen Cum-Ex-Beispiel;</li>
+          <li>die Unterscheidung zwischen Cum-Ex und Cum-Cum;</li>
+          <li>die historische, rechtliche und politische Mehrperspektivität;</li>
+          <li>die Frage nach Prävention, Rückforderung und institutioneller Verantwortung.</li>
+        </ul>
+
+        <h3>10.2 Korrigiert oder zurückgestuft</h3>
+        <ul>
+          <li>„40 Milliarden Euro wurden gestohlen“ → als nicht einheitlich amtlich bestätigte Gesamtschadenssumme erklärt;</li>
+          <li>„Cum-Cum ist eine Grauzone“ → durch Einzelfall- und Rechtslagenprüfung ersetzt;</li>
+          <li>„2026 läuft alles ab“ → durch eine differenzierte Erklärung von Fristen und Stichtagen ersetzt;</li>
+          <li>„Banken, Anwälte und Politiker“ als Sammelschuld → durch Rollen- und Beweisgrenzen ersetzt;</li>
+          <li>die Behauptung einer direkten Cum-Cum-Quelle für Cum-Ex → als Hypothese ohne ausreichenden Direktbeleg behandelt;</li>
+          <li>pauschale Rückforderungsquoten → durch stichtagsbezogene Behördenzahlen ersetzt;</li>
+          <li>„alle Zahlen basieren auf offiziellen Quellen“ → durch ein transparentes Quellenregister ersetzt.</li>
+        </ul>
+
+        <h3>10.3 Offene Reviewpunkte</h3>
+        <ul>
+          <li>vollständige Fall- und Verfahrensdatenbank für alle genannten Institute;</li>
+          <li>präzise Zuordnung einzelner Cum-Cum-Modelle zu damaligen Rechtslagen;</li>
+          <li>Prüfung der Spengel-Schätzung in ihrer jeweils neuesten Fassung;</li>
+          <li>Abgleich der Länder- und Europazahlen mit Originalmethodik;</li>
+          <li>fachjuristische Endprüfung vor öffentlicher oder kommerzieller Veröffentlichung.</li>
+        </ul>
+
+        <section class="source-register" aria-labelledby="quellen-heading">
+          <h3 id="quellen-heading">Quellenregister</h3>
+          <ol>
+            <li id="quelle-01">
+              <span class="source-type">BGH</span>
+              Bundesgerichtshof, Pressemitteilung Nr. 146/2021:
+              <em>Bundesgerichtshof bestätigt Urteil im bundesweit ersten Cum-Ex-Strafverfahren</em>,
+              Urteil vom 28.07.2021, 1 StR 519/20.
+              <a href="https://www.bundesgerichtshof.de/SharedDocs/Pressemitteilungen/DE/2021/2021146.html">Originalquelle öffnen</a>.
+            </li>
+            <li id="quelle-02">
+              <span class="source-type">Bundestag</span>
+              Deutscher Bundestag, hib 259/2025:
+              <em>Auskunft zum Cum/Ex und Cum/Cum</em>, mit Verweis auf Drucksache 21/548,
+              Stichtag 31.12.2023.
+              <a href="https://www.bundestag.de/presse/hib/kurzmeldungen-1096730">Originalquelle öffnen</a>.
+            </li>
+            <li id="quelle-03">
+              <span class="source-type">Bundestag</span>
+              Deutscher Bundestag, Drucksache 21/915:
+              <em>Antwort der Bundesregierung auf die Kleine Anfrage zum aktuellen Stand der Aufarbeitung und Rückforderungen von Cum-Cum-Geschäften</em>,
+              17.07.2025.
+              <a href="https://dserver.bundestag.de/btd/21/009/2100915.pdf">Originalquelle öffnen</a>.
+            </li>
+            <li id="quelle-04">
+              <span class="source-type">BRH</span>
+              Bundesrechnungshof:
+              <em>Cum/Fake-Geschäfte: Schlupfloch für Steuerbetrug schließen</em>,
+              07.10.2020.
+              <a href="https://www.bundesrechnungshof.de/SharedDocs/Pressemitteilungen/DE/2020/cum-fake.html">Originalquelle öffnen</a>.
+            </li>
+            <li id="quelle-05">
+              <span class="source-type">EU</span>
+              Europäisches Parlament:
+              <em>The Cum-ex files — information document</em>, 2018.
+              <a href="https://www.europarl.europa.eu/cmsdata/158435/2018-11-26%20-%20Information%20paper%20on%20Cum-ex%20-%20Cum-cum.pdf">Originalquelle öffnen</a>.
+            </li>
+            <li id="quelle-06">
+              <span class="source-type">EU</span>
+              Europäisches Parlament:
+              <em>The Cum Ex Scandal: financial crime and the loopholes in the current legal framework</em>,
+              Texte angenommen am 29.11.2018.
+              <a href="https://www.europarl.europa.eu/doceo/document/TA-8-2018-0475_EN.html">Originalquelle öffnen</a>.
+            </li>
+            <li id="quelle-07">
+              <span class="source-type">BGH</span>
+              Bundesgerichtshof, Pressemitteilung Nr. 126/2026:
+              <em>Verurteilung eines Cum-Ex-Kronzeugen zu einer Bewährungsstrafe rechtskräftig</em>,
+              Beschluss vom 08.06.2026, veröffentlicht am 13.07.2026.
+              <a href="https://www.bundesgerichtshof.de/SharedDocs/Pressemitteilungen/DE/2026/2026126.html">Originalquelle öffnen</a>.
+            </li>
+          </ol>
+        </section>
+
+        <div class="method">
+          <strong>Quellenstatus:</strong>
+          Gerichts- und Behördenquellen tragen die harten Aussagen zu
+          Fallfeststellungen, Behördenständen und Kontrollproblemen.
+          Parlamentarische Dokumente können auch die Position oder Prämisse
+          einer Fraktion wiedergeben; eine dort genannte Schätzung wird deshalb
+          im Text ausdrücklich als Schätzung markiert.
+        </div>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <p><strong>Redaktioneller Status:</strong> HOLD / REVISE. Diese Fassung ist quellengebunden konsolidiert, aber kein Ersatz für eine abschließende juristische Fachprüfung oder eine vollständige Fallakten-Recherche.</p>
+      <p>Orbitron Books · Konsolidierte Arbeitsfassung · 5. September 2026</p>
+    </footer>
+  </div>
+  <script>
+(function () {
+  "use strict";
+
+  if (window.__kindleReadingPagination) return;
+  window.__kindleReadingPagination = true;
+
+  const STYLE_ID = "kindle-reading-pagination-style";
+  const ROOT_ID = "kindle-reading-pagination";
+  const WORKSHELL_STYLE_ID = "kindle-workshell-style";
+  const WORKSHELL_ID = "kindle-workshell";
+  const STEP_RATIO = 0.82;
+  const SWIPE_DISTANCE = 56;
+  const SWIPE_RATIO = 1.25;
+  let touchStart = null;
+  let rafId = 0;
+
+  function hasNativeWorkshell() {
+    return Boolean(document.querySelector(".mr-topbar, #rdBurger, #rdSidebar"));
+  }
+
+  function safeStorageGet(key) {
+    try {
+      return window.localStorage.getItem(key);
+    } catch (_error) {
+      return null;
+    }
+  }
+
+  function safeStorageSet(key, value) {
+    try {
+      window.localStorage.setItem(key, value);
+    } catch (_error) {
+      // Private browsing and hardened browsers can disable storage.
+    }
+  }
+
+  function cleanLabel(text, fallback) {
+    const label = String(text || "").replace(/\s+/g, " ").trim();
+    return label || fallback;
+  }
+
+  function makeId(text, index) {
+    const slug = cleanLabel(text, `Kapitel ${index + 1}`)
+      .toLowerCase()
+      .normalize("NFKD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "")
+      .slice(0, 56);
+    return `kindle-chapter-${slug || index + 1}-${index + 1}`;
+  }
+
+  function getWorkshellHeadings() {
+    const candidates = Array.from(document.querySelectorAll("h1, h2"))
+      .filter((heading) => !heading.closest(`#${WORKSHELL_ID}, #${ROOT_ID}, .mr-topbar, .mr-sidebar`));
+
+    const headings = candidates.length > 1
+      ? candidates
+      : Array.from(document.querySelectorAll("h1, h2, h3"))
+        .filter((heading) => !heading.closest(`#${WORKSHELL_ID}, #${ROOT_ID}, .mr-topbar, .mr-sidebar`));
+
+    return headings.slice(0, 180).map((heading, index) => {
+      if (!heading.id) heading.id = makeId(heading.textContent, index);
+      return {
+        element: heading,
+        id: heading.id,
+        level: heading.tagName.toLowerCase(),
+        label: cleanLabel(heading.textContent, `Kapitel ${index + 1}`)
+      };
+    });
+  }
+
+  function installWorkshell() {
+    if (hasNativeWorkshell() || document.getElementById(WORKSHELL_ID)) return;
+
+    const headings = getWorkshellHeadings();
+    const title = cleanLabel(document.title, "Orbitron Books");
+      const firstTarget = headings[0]?.id || "";
+    const navMarkup = headings.length
+      ? headings.map((item, index) => `
+          <li class="kw-item kw-${item.level}">
+            <a href="#${item.id}" data-kw-target="${item.id}">
+              <span class="kw-index">${String(index + 1).padStart(2, "0")}</span>
+              <span>${item.label}</span>
+            </a>
+          </li>
+        `).join("")
+      : `<li class="kw-empty">Keine Kapitelüberschriften gefunden.</li>`;
+
+    const style = document.createElement("style");
+    style.id = WORKSHELL_STYLE_ID;
+    style.textContent = `
+      :root {
+        --kw-navy: #0d1118;
+        --kw-navy-2: #171d27;
+        --kw-gold: #e8b34a;
+        --kw-gold-2: #c9861a;
+        --kw-shell-text: #f8f4e9;
+        --kw-shell-muted: #b9c0c9;
+        --kw-shell-line: rgba(255,255,255,.16);
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 4.6rem;
+      }
+
+      body.kindle-workshell-ready {
+        --kw-type-scale: 1;
+      }
+
+      body.kindle-workshell-ready > .navbar.navbar-expand-lg,
+      body.kindle-workshell-ready > nav.navbar.navbar-expand-lg {
+        display: none !important;
+      }
+
+      /* The old books often carry a second horizontal chapter bar. Once the
+         shared drawer is present, keep one source of truth for navigation. */
+      body.kindle-workshell-ready .navbar {
+        display: none !important;
+      }
+
+      #${WORKSHELL_ID} {
+        position: relative;
+        z-index: 2147482000;
+        color: var(--kw-shell-text);
+        font: 400 16px/1.35 Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+      }
+
+      #${WORKSHELL_ID} .kw-topbar {
+        position: sticky;
+        top: 0;
+        z-index: 3;
+        display: flex;
+        align-items: center;
+        gap: .65rem;
+        min-height: 3.7rem;
+        padding: .5rem .8rem;
+        background: linear-gradient(120deg, var(--kw-navy), var(--kw-navy-2));
+        border-bottom: 2px solid var(--kw-gold-2);
+        box-shadow: 0 5px 18px rgba(0,0,0,.24);
+      }
+
+      #${WORKSHELL_ID} .kw-skip {
+        position: absolute;
+        top: -5rem;
+        left: .75rem;
+        z-index: 5;
+        padding: .65rem .8rem;
+        color: #17100a;
+        background: var(--kw-gold);
+        border-radius: 4px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: top .16s ease;
+      }
+
+      #${WORKSHELL_ID} .kw-skip:focus {
+        top: .55rem;
+        outline: 3px solid #fff;
+        outline-offset: 2px;
+      }
+
+      #${WORKSHELL_ID} .kw-brand {
+        display: flex;
+        align-items: center;
+        gap: .5rem;
+        min-width: 0;
+        color: var(--kw-shell-text);
+        text-decoration: none;
+      }
+
+      #${WORKSHELL_ID} .kw-orbit {
+        position: relative;
+        flex: 0 0 auto;
+        width: 1.8rem;
+        height: 1.8rem;
+      }
+
+      #${WORKSHELL_ID} .kw-orbit::before {
+        content: "";
+        position: absolute;
+        inset: .1rem;
+        border: 1.5px solid var(--kw-gold-2);
+        border-radius: 50%;
+        transform: rotate(-25deg) scaleY(.45);
+      }
+
+      #${WORKSHELL_ID} .kw-orbit::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: .5rem;
+        height: .5rem;
+        margin: -.25rem 0 0 -.25rem;
+        border-radius: 50%;
+        background: var(--kw-gold);
+        box-shadow: 0 0 8px var(--kw-gold);
+      }
+
+      #${WORKSHELL_ID} .kw-wordmark {
+        max-width: min(34vw, 17rem);
+        overflow: hidden;
+        color: #fff;
+        font: 700 .95rem/1.1 "Trebuchet MS", Inter, sans-serif;
+        letter-spacing: .08em;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      #${WORKSHELL_ID} .kw-tag {
+        flex: 0 0 auto;
+        padding: .16rem .45rem;
+        color: #f3d18c;
+        border: 1px solid var(--kw-gold-2);
+        border-radius: 4px;
+        font-size: .62rem;
+        letter-spacing: .05em;
+        white-space: nowrap;
+      }
+
+      #${WORKSHELL_ID} .kw-actions {
+        display: flex;
+        align-items: center;
+        gap: .3rem;
+        margin-left: auto;
+      }
+
+      #${WORKSHELL_ID} button {
+        min-width: 44px;
+        min-height: 44px;
+        padding: .4rem .6rem;
+        color: #fff;
+        background: rgba(255,255,255,.07);
+        border: 1px solid rgba(255,255,255,.28);
+        border-radius: 6px;
+        font: 600 .8rem/1 Inter, ui-sans-serif, system-ui, sans-serif;
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+
+      #${WORKSHELL_ID} button:hover {
+        background: rgba(255,255,255,.16);
+      }
+
+      #${WORKSHELL_ID} button:focus-visible,
+      #${WORKSHELL_ID} a:focus-visible,
+      #${WORKSHELL_ID} input:focus-visible {
+        outline: 3px solid var(--kw-gold);
+        outline-offset: 3px;
+      }
+
+      #${WORKSHELL_ID} .kw-burger {
+        order: -1;
+        font-size: 1.15rem;
+        line-height: 1;
+      }
+
+      #${WORKSHELL_ID} .kw-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        background: rgba(0,0,0,.56);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .22s ease;
+      }
+
+      #${WORKSHELL_ID} .kw-sidebar {
+        position: fixed;
+        inset: 0 auto 0 0;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        width: min(22rem, 88vw);
+        padding: 5.2rem .7rem 1.2rem;
+        overflow-y: auto;
+        color: var(--kw-shell-text);
+        background: linear-gradient(160deg, #101721, #1c2632);
+        border-right: 1px solid var(--kw-shell-line);
+        box-shadow: 12px 0 36px rgba(0,0,0,.3);
+        transform: translateX(-105%);
+        transition: transform .24s ease;
+      }
+
+      body.kindle-menu-open #${WORKSHELL_ID} .kw-sidebar {
+        transform: translateX(0);
+      }
+
+      body.kindle-menu-open #${WORKSHELL_ID} .kw-overlay {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      #${WORKSHELL_ID} .kw-sidebar-title {
+        margin: 0 .25rem .7rem;
+        color: var(--kw-gold);
+        font: 700 1.05rem/1.25 "Trebuchet MS", Inter, sans-serif;
+        letter-spacing: .04em;
+      }
+
+      #${WORKSHELL_ID} .kw-search {
+        width: 100%;
+        min-height: 44px;
+        margin-bottom: .65rem;
+        padding: .65rem .7rem;
+        color: #fff;
+        background: rgba(0,0,0,.22);
+        border: 1px solid var(--kw-shell-line);
+        border-radius: 6px;
+      }
+
+      #${WORKSHELL_ID} .kw-search::placeholder {
+        color: var(--kw-shell-muted);
+      }
+
+      #${WORKSHELL_ID} .kw-list {
+        display: grid;
+        gap: .14rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      #${WORKSHELL_ID} .kw-list a {
+        display: flex;
+        align-items: baseline;
+        gap: .5rem;
+        min-height: 44px;
+        padding: .58rem .55rem;
+        color: #f4f6f8;
+        border-radius: 5px;
+        text-decoration: none;
+        font-size: .88rem;
+        line-height: 1.3;
+      }
+
+      #${WORKSHELL_ID} .kw-list a:hover,
+      #${WORKSHELL_ID} .kw-list a.kw-active {
+        color: #17100a;
+        background: var(--kw-gold);
+      }
+
+      #${WORKSHELL_ID} .kw-index {
+        flex: 0 0 1.7rem;
+        color: var(--kw-gold);
+        font: 700 .7rem/1 Inter, ui-sans-serif, system-ui, sans-serif;
+      }
+
+      #${WORKSHELL_ID} .kw-list a:hover .kw-index,
+      #${WORKSHELL_ID} .kw-list a.kw-active .kw-index {
+        color: #17100a;
+      }
+
+      #${WORKSHELL_ID} .kw-h2 a {
+        font-weight: 650;
+      }
+
+      #${WORKSHELL_ID} .kw-h3 {
+        margin-left: .9rem;
+      }
+
+      #${WORKSHELL_ID} .kw-h3 a {
+        padding-top: .4rem;
+        padding-bottom: .4rem;
+        font-size: .8rem;
+        opacity: .88;
+      }
+
+      #${WORKSHELL_ID} .kw-empty {
+        padding: 1rem .5rem;
+        color: var(--kw-shell-muted);
+        font-size: .85rem;
+      }
+
+      body[data-kw-theme="dark"]:not([data-reader-surface="curated"]) {
+        background: #10151b !important;
+        color: #e9edf2 !important;
+      }
+
+      body[data-kw-theme="dark"]:not([data-reader-surface="curated"]) :is(main, article, section, .container, .content-section, .tab-content) {
+        color: #e9edf2 !important;
+        background-color: #171e27 !important;
+        border-color: #3a4652 !important;
+      }
+
+      body[data-kw-theme="dark"]:not([data-reader-surface="curated"]) :is(h1, h2, h3, h4, h5, h6) {
+        color: #f4f6f8 !important;
+      }
+
+      body[data-kw-theme="dark"]:not([data-reader-surface="curated"]) a {
+        color: #8ec9ff !important;
+      }
+
+      @media (max-width: 600px) {
+        #${WORKSHELL_ID} .kw-topbar {
+          gap: .35rem;
+          padding-inline: .5rem;
+        }
+
+        #${WORKSHELL_ID} .kw-tag,
+        #${WORKSHELL_ID} [data-kw-font] {
+          display: none;
+        }
+
+        #${WORKSHELL_ID} .kw-wordmark {
+          max-width: 42vw;
+          font-size: .82rem;
+        }
+
+        #${WORKSHELL_ID} .kw-sidebar {
+          width: min(21rem, 91vw);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        #${WORKSHELL_ID} .kw-skip {
+          transition: none;
+        }
+
+        #${WORKSHELL_ID} .kw-sidebar,
+        #${WORKSHELL_ID} .kw-overlay {
+          transition: none;
+        }
+      }
+
+      @media print {
+        #${WORKSHELL_ID} {
+          display: none !important;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+
+    const shell = document.createElement("div");
+    shell.id = WORKSHELL_ID;
+    shell.innerHTML = `
+      <a class="kw-skip" href="#${firstTarget}">Zum Buchinhalt springen</a>
+      <header class="kw-topbar">
+        <button class="kw-burger" type="button" data-kw-menu aria-expanded="false" aria-controls="kindleWorkshellSidebar" aria-label="Menü öffnen" title="Kapitelmenü öffnen">☰</button>
+        <a class="kw-brand" href="#${firstTarget}" data-kw-home aria-label="Zum Buchanfang">
+          <span class="kw-orbit" aria-hidden="true"></span>
+          <span class="kw-wordmark">${title}</span>
+        </a>
+        <span class="kw-tag">ORBITRON BOOKS</span>
+        <div class="kw-actions">
+          <button type="button" data-kw-font="down" aria-label="Schrift kleiner" title="Schrift kleiner">A−</button>
+          <button type="button" data-kw-font="up" aria-label="Schrift größer" title="Schrift größer">A+</button>
+          <button type="button" data-kw-theme aria-label="Dunklen Lesemodus umschalten" title="Dunklen Lesemodus umschalten">☾</button>
+        </div>
+      </header>
+      <div class="kw-overlay" data-kw-close aria-hidden="true"></div>
+      <aside class="kw-sidebar" id="kindleWorkshellSidebar" aria-label="Kapitelmenü" aria-hidden="true">
+        <div class="kw-sidebar-title">Kapitel &amp; Orientierung</div>
+        <input class="kw-search" type="search" data-kw-search placeholder="Kapitel durchsuchen…" aria-label="Kapitel durchsuchen">
+        <ol class="kw-list">${navMarkup}</ol>
+      </aside>
+    `;
+    document.body.insertBefore(shell, document.body.firstChild);
+    document.body.classList.add("kindle-workshell-ready");
+    if (window.location.hash) {
+      const hashId = decodeURIComponent(window.location.hash.slice(1));
+      const hashTarget = document.getElementById(hashId);
+      if (hashTarget) {
+        window.setTimeout(() => {
+          hashTarget.scrollIntoView({ behavior: "auto", block: "start" });
+        }, 0);
+      }
+    }
+
+    const menuButton = shell.querySelector("[data-kw-menu]");
+    const sidebar = shell.querySelector(".kw-sidebar");
+    const search = shell.querySelector("[data-kw-search]");
+    const links = Array.from(shell.querySelectorAll("[data-kw-target]"));
+    const storageKey = `kindle-workshell-theme:${window.location.pathname}`;
+    const fontKey = `kindle-workshell-font:${window.location.pathname}`;
+    let lastFocusedElement = null;
+    const setSidebarInert = (inert) => {
+      if ("inert" in sidebar) sidebar.inert = inert;
+      sidebar.toggleAttribute("inert", inert);
+    };
+    const setMenu = (open, restoreFocus = true) => {
+      if (open) lastFocusedElement = document.activeElement;
+      document.body.classList.toggle("kindle-menu-open", open);
+      menuButton.setAttribute("aria-expanded", String(open));
+      menuButton.setAttribute("aria-label", open ? "Menü schließen" : "Menü öffnen");
+      sidebar.setAttribute("aria-hidden", String(!open));
+      setSidebarInert(!open);
+      if (open) {
+        window.setTimeout(() => search?.focus(), 80);
+      } else if (restoreFocus) {
+        const focusTarget = lastFocusedElement instanceof HTMLElement
+          ? lastFocusedElement
+          : menuButton;
+        window.setTimeout(() => focusTarget.focus(), 0);
+      }
+    };
+    setSidebarInert(true);
+
+    menuButton.addEventListener("click", () => setMenu(!document.body.classList.contains("kindle-menu-open")));
+    shell.querySelector("[data-kw-close]").addEventListener("click", () => setMenu(false));
+    links.forEach((link) => link.addEventListener("click", () => setMenu(false, false)));
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && document.body.classList.contains("kindle-menu-open")) {
+        setMenu(false);
+        menuButton.focus();
+        return;
+      }
+      if (event.key !== "Tab" || !document.body.classList.contains("kindle-menu-open")) return;
+      const focusable = Array.from(sidebar.querySelectorAll(
+        "a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex='-1'])"
+      )).filter((element) => !element.hasAttribute("hidden"));
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+
+    search?.addEventListener("input", () => {
+      const query = search.value.trim().toLowerCase();
+      shell.querySelectorAll(".kw-item").forEach((item) => {
+        item.hidden = query && !item.textContent.toLowerCase().includes(query);
+      });
+    });
+
+    const setTheme = (theme) => {
+      document.body.toggleAttribute("data-kw-theme", theme === "dark");
+      if (theme === "dark") document.body.setAttribute("data-kw-theme", "dark");
+      safeStorageSet(storageKey, theme);
+    };
+    const savedTheme = safeStorageGet(storageKey);
+    shell.querySelector("[data-kw-theme]").addEventListener("click", () => {
+      setTheme(document.body.getAttribute("data-kw-theme") === "dark" ? "light" : "dark");
+    });
+    if (savedTheme === "dark") setTheme("dark");
+
+    let fontScale = Number(safeStorageGet(fontKey) || "1");
+    const applyFontScale = () => {
+      fontScale = Math.min(1.2, Math.max(.9, fontScale));
+      document.body.style.setProperty("--kindle-font-scale", fontScale);
+      document.body.style.fontSize = `${fontScale}em`;
+      safeStorageSet(fontKey, String(fontScale));
+    };
+    shell.querySelector("[data-kw-font='down']").addEventListener("click", () => {
+      fontScale -= .05;
+      applyFontScale();
+    });
+    shell.querySelector("[data-kw-font='up']").addEventListener("click", () => {
+      fontScale += .05;
+      applyFontScale();
+    });
+    if (fontScale !== 1) applyFontScale();
+
+    if ("IntersectionObserver" in window && headings.length) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          links.forEach((link) => link.classList.toggle("kw-active", link.dataset.kwTarget === entry.target.id));
+        });
+      }, { rootMargin: "-18% 0px -70% 0px", threshold: 0 });
+      headings.forEach((item) => observer.observe(item.element));
+    }
+  }
+
+  function installNativeTabsFallback() {
+    document.addEventListener("click", (event) => {
+      const trigger = event.target.closest("[data-toggle='tab'], [data-bs-toggle='tab']");
+      if (!trigger || !trigger.getAttribute("href")?.startsWith("#")) return;
+      const target = document.querySelector(trigger.getAttribute("href"));
+      if (!target) return;
+      event.preventDefault();
+      const group = trigger.closest("[role='tablist'], .nav-tabs");
+      (group ? group.querySelectorAll("[data-toggle='tab'], [data-bs-toggle='tab']") : [trigger])
+        .forEach((item) => {
+          item.classList.toggle("active", item === trigger);
+          item.setAttribute("aria-selected", String(item === trigger));
+        });
+      const container = target.parentElement;
+      container?.querySelectorAll(".tab-pane").forEach((pane) => {
+        pane.classList.toggle("active", pane === target);
+        pane.classList.toggle("show", pane === target);
+      });
+      target.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  }
+
+  installWorkshell();
+  installNativeTabsFallback();
+
+  const style = document.createElement("style");
+  style.id = STYLE_ID;
+  style.textContent = `
+    :root {
+       --kp-accent: #e8b34a;
+       --kp-accent-contrast: #17100a;
+       --kp-surface: rgba(13, 17, 24, .95);
+       --kp-text: #f8f4e9;
+       --kp-line: rgba(232, 179, 74, .38);
+       --kp-shadow: 0 14px 36px rgba(9, 12, 18, .3), 0 0 24px rgba(232, 179, 74, .08);
+    }
+
+    #${ROOT_ID} {
+      position: fixed;
+      z-index: 2147483000;
+      right: max(1rem, env(safe-area-inset-right));
+      bottom: max(1rem, env(safe-area-inset-bottom));
+      display: flex;
+      align-items: center;
+      gap: .35rem;
+      max-width: calc(100vw - 2rem);
+      padding: .35rem;
+      color: var(--kp-text);
+      background: var(--kp-surface);
+      border: 1px solid var(--kp-line);
+      border-radius: 999px;
+      box-shadow: var(--kp-shadow);
+       backdrop-filter: blur(16px);
+       -webkit-backdrop-filter: blur(16px);
+      font: 600 .82rem/1.2 system-ui, sans-serif;
+    }
+
+     body.kindle-pagination-ready {
+       padding-bottom: max(5.8rem, calc(5.25rem + env(safe-area-inset-bottom)));
+       touch-action: pan-y;
+       overscroll-behavior-x: none;
+     }
+
+     body.kindle-pagination-ready :is(a, button, input, textarea, select, summary, pre, code, table, .table-wrap, .table-responsive, [data-no-page-swipe]) {
+       touch-action: auto;
+     }
+
+    #${ROOT_ID} button {
+      display: inline-grid;
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+      place-items: center;
+      padding: .35rem .6rem;
+      color: var(--kp-accent-contrast);
+       background: linear-gradient(135deg, #f1c15c, var(--kp-accent));
+       border: 1px solid rgba(255, 239, 184, .68);
+      border-radius: 999px;
+      font: inherit;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    #${ROOT_ID} button:hover {
+       filter: brightness(1.08);
+       box-shadow: 0 0 16px rgba(232, 179, 74, .3);
+    }
+
+    #${ROOT_ID} button:focus-visible {
+      outline: 3px solid currentColor;
+      outline-offset: 3px;
+    }
+
+    #${ROOT_ID} button[disabled] {
+      opacity: .42;
+      cursor: not-allowed;
+      filter: none;
+    }
+
+    #${ROOT_ID} .kp-status {
+      min-width: 4.8rem;
+      padding: 0 .35rem;
+      text-align: center;
+      white-space: nowrap;
+       color: var(--kp-text);
+       font-size: .76rem;
+       letter-spacing: .04em;
+       font-variant-numeric: tabular-nums;
+    }
+
+    #${ROOT_ID} .kp-progress {
+      position: fixed;
+      z-index: 2147482999;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 3px;
+      overflow: hidden;
+      pointer-events: none;
+      background: transparent;
+    }
+
+    #${ROOT_ID} .kp-progress > span {
+      display: block;
+      width: 0;
+      height: 100%;
+       background: linear-gradient(90deg, var(--kp-accent), #fff0ae);
+      transition: width .16s ease-out;
+    }
+
+    @media (max-width: 600px) {
+      #${ROOT_ID} {
+        right: 50%;
+        bottom: max(.65rem, env(safe-area-inset-bottom));
+        transform: translateX(50%);
+      }
+
+      #${ROOT_ID} .kp-status {
+        min-width: 4.3rem;
+        font-size: .76rem;
+      }
+
+      #${ROOT_ID} button {
+        min-width: 2.9rem;
+        min-height: 2.9rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #${ROOT_ID} .kp-progress > span {
+        transition: none;
+      }
+
+     @media (forced-colors: active) {
+       #${ROOT_ID} {
+         color: CanvasText;
+         background: Canvas;
+         border-color: ButtonText;
+       }
+
+       #${ROOT_ID} button {
+         color: ButtonText;
+         background: ButtonFace;
+         border-color: ButtonText;
+       }
+     }
+    }
+
+    @media print {
+       body.kindle-pagination-ready {
+         padding-bottom: 0 !important;
+       }
+
+      #${ROOT_ID} {
+        display: none;
+      }
+    }
+  `;
+  document.head.appendChild(style);
+
+  // Use a neutral element instead of <nav>: legacy books often style every
+  // nav element as a full-width menu or a fixed sidebar.
+  const root = document.createElement("div");
+  root.id = ROOT_ID;
+  root.setAttribute("role", "group");
+  root.setAttribute("aria-label", "Lesenavigation");
+  root.innerHTML = `
+    <button type="button" data-kp-direction="-1" aria-label="Eine Leseseite zurück" title="Zurück (Pfeil links)">←</button>
+    <span class="kp-status" role="status" aria-live="polite" aria-atomic="true">Lesefortschritt</span>
+    <button type="button" data-kp-direction="1" aria-label="Eine Leseseite weiter" title="Weiter (Pfeil rechts)">→</button>
+    <span class="kp-progress" aria-hidden="true"><span></span></span>
+  `;
+  document.body.appendChild(root);
+
+  const status = root.querySelector(".kp-status");
+  const progressBar = root.querySelector(".kp-progress > span");
+  const previousButton = root.querySelector('[data-kp-direction="-1"]');
+  const nextButton = root.querySelector('[data-kp-direction="1"]');
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  document.body.classList.add("kindle-pagination-ready");
+
+  function viewportStep() {
+    return Math.max(240, Math.round(window.innerHeight * STEP_RATIO));
+  }
+
+  function maxScroll() {
+    return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  }
+
+  function pageCount() {
+    return Math.max(1, Math.ceil(maxScroll() / viewportStep()) + 1);
+  }
+
+  function updateStatus() {
+    const maximum = maxScroll();
+    const current = Math.min(maximum, Math.max(0, window.scrollY));
+    const pages = pageCount();
+    const page = maximum === 0
+      ? 1
+      : Math.min(pages, Math.round(current / viewportStep()) + 1);
+    const percent = maximum === 0 ? 100 : Math.round((current / maximum) * 100);
+
+    status.textContent = `${page} / ${pages}`;
+    status.setAttribute("aria-label", `Leseseite ${page} von ${pages}, ${percent} Prozent`);
+    progressBar.style.width = `${percent}%`;
+    previousButton.disabled = current <= 1;
+    nextButton.disabled = current >= maximum - 1;
+  }
+
+  function isEditableTarget(target) {
+    return target instanceof Element && Boolean(
+      target.closest("a, button, input, textarea, select, summary, [contenteditable='true'], [role='textbox'], pre, code, table, .table-wrap, .table-responsive, [data-no-page-swipe], #kindle-workshell")
+    );
+  }
+
+  function move(direction) {
+    const maximum = maxScroll();
+    const destination = Math.min(
+      maximum,
+      Math.max(0, window.scrollY + (direction * viewportStep()))
+    );
+
+    if (destination === window.scrollY) {
+      updateStatus();
+      return false;
+    }
+
+    window.scrollTo({
+      top: destination,
+      behavior: reduceMotion.matches ? "auto" : "smooth"
+    });
+    window.setTimeout(updateStatus, reduceMotion.matches ? 0 : 180);
+    return true;
+  }
+
+  root.addEventListener("click", function (event) {
+    const button = event.target.closest("button[data-kp-direction]");
+    if (button) move(Number(button.dataset.kpDirection));
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    if (isEditableTarget(event.target)) return;
+
+    const moved = move(event.key === "ArrowRight" ? 1 : -1);
+    if (moved) event.preventDefault();
+  });
+
+  document.addEventListener("touchstart", function (event) {
+    if (event.touches.length !== 1 || isEditableTarget(event.target)) {
+      touchStart = null;
+      return;
+    }
+    touchStart = {
+      x: event.touches[0].clientX,
+      y: event.touches[0].clientY,
+      target: event.target,
+      cancelled: false,
+      horizontalIntent: false
+    };
+  }, { passive: true });
+
+  document.addEventListener("touchmove", function (event) {
+    if (!touchStart || event.touches.length !== 1) return;
+    const point = event.touches[0];
+    const deltaX = point.clientX - touchStart.x;
+    const deltaY = point.clientY - touchStart.y;
+    if (Math.max(Math.abs(deltaX), Math.abs(deltaY)) < 12) return;
+
+    if (Math.abs(deltaY) >= Math.abs(deltaX) * .9) {
+      touchStart.cancelled = true;
+      return;
+    }
+
+    if (Math.abs(deltaX) > Math.abs(deltaY) * SWIPE_RATIO) {
+      touchStart.horizontalIntent = true;
+    }
+  }, { passive: true });
+
+  document.addEventListener("touchend", function (event) {
+    if (!touchStart || event.changedTouches.length !== 1) return;
+
+    const end = event.changedTouches[0];
+    const deltaX = end.clientX - touchStart.x;
+    const deltaY = end.clientY - touchStart.y;
+    const horizontalSwipe = !touchStart.cancelled
+      && (touchStart.horizontalIntent
+        || Math.abs(deltaX) > Math.abs(deltaY) * SWIPE_RATIO)
+      && Math.abs(deltaX) >= SWIPE_DISTANCE
+      && Math.abs(deltaX) > Math.abs(deltaY) * SWIPE_RATIO;
+
+    if (horizontalSwipe && !isEditableTarget(touchStart.target)) {
+      // Swipe left means next page; swipe right means previous page.
+      move(deltaX < 0 ? 1 : -1);
+    }
+    touchStart = null;
+  }, { passive: true });
+
+  document.addEventListener("touchcancel", function () {
+    touchStart = null;
+  }, { passive: true });
+
+  window.addEventListener("scroll", function () {
+    if (!rafId) {
+      rafId = window.requestAnimationFrame(function () {
+        rafId = 0;
+        updateStatus();
+      });
+    }
+  }, { passive: true });
+
+  window.addEventListener("resize", updateStatus, { passive: true });
+  if (window.ResizeObserver) new ResizeObserver(updateStatus).observe(document.body);
+  updateStatus();
+})();
+  </script>
+</body>
+</html>

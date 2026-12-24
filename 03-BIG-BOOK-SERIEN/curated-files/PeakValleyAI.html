@@ -1,0 +1,1396 @@
+<!doctype html>
+<html lang="de" data-neural-native="true">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PeakValleyAI — eine visuelle Einführung in ein regelbasiertes Peak- und Valley-Konzept für technische Marktbeobachtung.">
+  <title>PeakValleyAI — System Overview</title>
+  <link rel="icon" href="../assets/icons/orbitron-books.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/neural-reader.css">
+  <style>
+    :root {
+      --peak-bg: #06100f;
+      --peak-panel: rgba(7, 25, 23, 0.86);
+      --peak-line: rgba(83, 247, 189, 0.28);
+      --peak-green: #53f7bd;
+      --peak-soft: #b9d7d0;
+      --peak-blue: #8fd8ff;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: #effff9;
+      background:
+        radial-gradient(circle at 76% 8%, rgba(22, 151, 119, 0.24), transparent 28rem),
+        radial-gradient(circle at 15% 26%, rgba(25, 100, 145, 0.18), transparent 30rem),
+        linear-gradient(145deg, #071713 0%, var(--peak-bg) 55%, #020706 100%);
+      font: 16px/1.7 Inter, system-ui, sans-serif;
+    }
+
+    .peak-shell {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .peak-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--peak-line);
+    }
+
+    .peak-brand {
+      color: var(--peak-green);
+      font: 700 0.88rem/1 Orbitron, sans-serif;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .peak-nav a {
+      color: var(--peak-soft);
+      font-size: 0.86rem;
+      text-decoration: none;
+    }
+
+    .peak-nav a:hover { color: var(--peak-green); }
+
+    .peak-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(300px, 0.92fr);
+      align-items: center;
+      gap: clamp(28px, 6vw, 84px);
+      padding: clamp(44px, 9vw, 110px) 0 80px;
+    }
+
+    .eyebrow {
+      margin: 0 0 18px;
+      color: var(--peak-green);
+      font: 600 0.76rem/1.2 Orbitron, sans-serif;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 {
+      font-family: Orbitron, sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.025em;
+    }
+
+    h1 {
+      max-width: 780px;
+      margin: 0;
+      color: #f0fff8;
+      font-size: clamp(2.5rem, 7vw, 6.9rem);
+      line-height: 0.98;
+    }
+
+    .hero-copy {
+      max-width: 660px;
+      margin: 26px 0 0;
+      color: var(--peak-soft);
+      font-size: clamp(1.08rem, 2vw, 1.35rem);
+    }
+
+    .peak-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .peak-actions a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 18px;
+      border: 1px solid var(--peak-line);
+      border-radius: 9px;
+      color: #04130d;
+      background: linear-gradient(135deg, #39cf93, #74efbd);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .peak-actions a.secondary {
+      color: var(--peak-green);
+      background: rgba(83, 247, 189, 0.06);
+    }
+
+    .cover-frame {
+      position: relative;
+      padding: 13px;
+      border: 1px solid var(--peak-line);
+      border-radius: 18px;
+      background: rgba(3, 13, 13, 0.7);
+      box-shadow: 0 28px 100px rgba(0, 0, 0, 0.46), 0 0 80px rgba(45, 226, 163, 0.12);
+    }
+
+    .cover-frame::after {
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(143, 216, 255, 0.2);
+      border-radius: 11px;
+      pointer-events: none;
+      content: "";
+    }
+
+    .cover-frame img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 0.76;
+      object-fit: cover;
+      border-radius: 11px;
+    }
+
+    .section {
+      padding: 70px 0;
+      border-top: 1px solid rgba(83, 247, 189, 0.12);
+    }
+
+    .section-heading {
+      max-width: 740px;
+      margin-bottom: 30px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      color: #effff9;
+      font-size: clamp(1.8rem, 4vw, 3.3rem);
+      line-height: 1.12;
+    }
+
+    .section-heading p {
+      color: var(--peak-soft);
+      font-size: 1.06rem;
+    }
+
+    .signal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .signal-card,
+    .principle-card,
+    .scope-card {
+      padding: clamp(20px, 3vw, 32px);
+      border: 1px solid var(--peak-line);
+      border-radius: 14px;
+      background: var(--peak-panel);
+    }
+
+    .signal-card.peak { border-color: rgba(143, 216, 255, 0.4); }
+    .signal-card h3,
+    .principle-card h3,
+    .scope-card h3 {
+      margin: 0 0 12px;
+      color: var(--peak-green);
+      font-size: 1.1rem;
+    }
+
+    .signal-card.peak h3 { color: var(--peak-blue); }
+    .signal-card p,
+    .principle-card p,
+    .scope-card p { margin: 0; color: var(--peak-soft); }
+
+    .signal-label {
+      display: inline-flex;
+      margin-bottom: 18px;
+      padding: 5px 9px;
+      border: 1px solid currentColor;
+      border-radius: 999px;
+      color: var(--peak-green);
+      font: 600 0.72rem/1 Orbitron, sans-serif;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .signal-card.peak .signal-label { color: var(--peak-blue); }
+
+    .diagram {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .diagram figure {
+      margin: 0;
+      padding: 12px;
+      border: 1px solid rgba(83, 247, 189, 0.18);
+      border-radius: 14px;
+      background: rgba(2, 9, 12, 0.7);
+    }
+
+    .diagram img {
+      display: block;
+      width: 100%;
+      min-height: 180px;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #020807;
+    }
+
+    figcaption {
+      padding: 12px 4px 2px;
+      color: var(--peak-soft);
+      font-size: 0.9rem;
+    }
+
+    .principle-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .scope-card {
+      border-color: rgba(240, 198, 110, 0.34);
+      background: rgba(46, 37, 17, 0.48);
+    }
+
+    .scope-card h3 { color: #f0c66e; }
+
+    .peak-footer {
+      padding: 34px 0 55px;
+      color: #8fa8a6;
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 820px) {
+      .peak-hero,
+      .signal-grid,
+      .diagram,
+      .principle-grid { grid-template-columns: 1fr; }
+
+      .peak-hero { padding-top: 54px; }
+      .cover-frame { max-width: 560px; margin: 0 auto; }
+    }
+
+    @media (max-width: 520px) {
+      .peak-shell { width: min(100% - 20px, 1180px); }
+      .peak-nav { align-items: flex-start; flex-direction: column; gap: 9px; }
+      h1 { font-size: clamp(2.55rem, 15vw, 4.6rem); }
+    }
+  </style>
+  <style>
+    /* Native PeakValleyAI edition — preserve the signal-console mood while making it calmer to read. */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: #06100f; }
+    body { min-width: 0; overflow-x: hidden; font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif; }
+    img { max-width: 100%; height: auto; }
+    :where(a, button, input, summary):focus-visible { outline: 3px solid var(--peak-green); outline-offset: 4px; }
+    :where([id], section, article) { scroll-margin-top: 4.5rem; }
+    .peak-nav { position: sticky; top: 0; z-index: 8; background: rgba(6,16,15,.82); backdrop-filter: blur(14px); }
+    .peak-nav a { min-height: 44px; display: inline-flex; align-items: center; }
+    .peak-actions a { min-height: 48px; }
+    .signal-card, .principle-card, .scope-card { min-width: 0; }
+    .diagram img { min-width: 0; }
+    @media (max-width: 760px) {
+      .peak-shell { width: min(100% - 1.25rem, 1180px); }
+      .peak-nav { align-items: flex-start; flex-wrap: wrap; }
+      .peak-hero { grid-template-columns: 1fr; padding-top: 3.5rem; }
+      .signal-grid, .diagram, .principle-grid { grid-template-columns: 1fr; }
+      .section { padding: 3.5rem 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+    @media (forced-colors: active) { .cover-frame, .signal-card, .principle-card, .scope-card, .diagram figure { border: 1px solid CanvasText; background: Canvas; } }
+    @media print { .peak-nav, .peak-actions { display: none; } body { background: #fff; color: #111; } .peak-shell { width: 100%; } .section, .peak-hero { padding: 1.5rem 0; } .signal-card, .principle-card, .scope-card, .diagram figure { break-inside: avoid; background: #fff; box-shadow: none; } }
+  </style>
+</head>
+<body>
+  <div class="peak-shell">
+    <nav class="peak-nav" aria-label="PeakValleyAI Navigation">
+      <div class="peak-brand">PeakValleyAI / System Overview</div>
+      <a href="#method">Zur Methodik ↓</a>
+    </nav>
+
+    <main>
+      <section class="peak-hero" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">Original concept · visual trading framework</p>
+          <h1 id="page-title">Market rhythm.<br><span style="color:var(--peak-green)">Made visible.</span></h1>
+          <p class="hero-copy">
+            PeakValleyAI ist ein regelbasiertes Konzept zur technischen Marktbeobachtung:
+            Es sucht nach klar erkennbaren Wendepunkten in Kursbewegungen und übersetzt sie
+            in eine visuell verständliche Sprache aus Peaks, Valleys und bestätigten Mustern.
+          </p>
+          <div class="peak-actions">
+            <a href="https://domusaurea.tech/BOOK2.html" target="_blank" rel="noopener noreferrer">Original-App öffnen ↗</a>
+            <a class="secondary" href="#method">Konzept verstehen</a>
+          </div>
+        </div>
+        <div class="cover-frame">
+          <img src="https://babybounce500.github.io/icon/455.webp" alt="Originales PeakValleyAI-Cover mit leuchtendem neuronalen Trading-Diagramm" loading="eager">
+        </div>
+      </section>
+
+      <section class="section" id="method" aria-labelledby="method-title">
+        <div class="section-heading">
+          <p class="eyebrow">The core idea</p>
+          <h2 id="method-title">Nicht jeder Kurs ist ein Signal. Aber jeder Wendepunkt erzählt eine Geschichte.</h2>
+          <p>
+            Die Originalausgabe verbindet klassische Candlestick-Beobachtung mit einer
+            visuellen Peak-/Valley-Systematik. Das Ziel ist nicht, Zukunft zu behaupten,
+            sondern Regeln für die eigene Analyse nachvollziehbar zu machen.
+          </p>
+        </div>
+        <div class="signal-grid">
+          <article class="signal-card">
+            <span class="signal-label">Valley / bullish context</span>
+            <h3>Das Tal markiert mögliche Stabilisierung</h3>
+            <p>
+              Ein Valley wird im ursprünglichen Konzept als lokaler Tiefpunkt beschrieben,
+              der von höheren Tiefs flankiert wird. Erst die Bestätigung durch nachfolgende
+              Kerzen macht daraus ein beobachtbares Muster — keine Erfolgsgarantie.
+            </p>
+          </article>
+          <article class="signal-card peak">
+            <span class="signal-label">Peak / bearish context</span>
+            <h3>Der Gipfel markiert mögliche Erschöpfung</h3>
+            <p>
+              Ein Peak beschreibt einen lokalen Hochpunkt, dessen Niveau von benachbarten
+              Kerzen nicht überschritten wird. Das kann auf nachlassenden Druck hinweisen,
+              bleibt aber immer abhängig von Markt, Zeitraum und Bestätigung.
+            </p>
+          </article>
+        </div>
+        <div class="diagram" aria-label="Originale Peak- und Valley-Skizzen">
+          <figure>
+            <img src="https://babybounce500.github.io/icon/VALLEY1.png" alt="Originale Valley-Skizze des PeakValley-Systems" loading="lazy">
+            <figcaption>Valley — ein visueller Anker für mögliche Bodenbildung.</figcaption>
+          </figure>
+          <figure>
+            <img src="https://babybounce500.github.io/icon/PEAK1.png" alt="Originale Peak-Skizze des PeakValley-Systems" loading="lazy">
+            <figcaption>Peak — ein visueller Anker für mögliche Topbildung.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="principles-title">
+        <div class="section-heading">
+          <p class="eyebrow">System language</p>
+          <h2 id="principles-title">Drei Dinge, die das Konzept lesbar machen</h2>
+        </div>
+        <div class="principle-grid">
+          <article class="principle-card">
+            <h3>Klare Regeln</h3>
+            <p>Ein Muster soll beschreibbar sein — statt nur intuitiv oder emotional zu wirken.</p>
+          </article>
+          <article class="principle-card">
+            <h3>Mehrere Zeithorizonte</h3>
+            <p>Die Originalidee ist für unterschiedliche Chart-Zeiträume gedacht und muss je Zeitraum neu geprüft werden.</p>
+          </article>
+          <article class="principle-card">
+            <h3>Risiko zuerst</h3>
+            <p>Stop-Loss-Ideen und Szenarien gehören zur Methodik; sie ersetzen weder Prüfung noch individuelles Risikomanagement.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="scope-title">
+        <div class="scope-card">
+          <h3 id="scope-title">Einordnung der Public Edition</h3>
+          <p>
+            Diese lokale Ausgabe ist Info- und Marketingmaterial zur Originalidee.
+            Sie ist keine Anlageberatung, kein validierter Prognosebeweis und kein Versprechen
+            bestimmter Renditen. Marktpreise können sich gegen jede Analyse bewegen;
+            ein vollständiger Verlust des eingesetzten Kapitals ist möglich.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="peak-footer">
+      PeakValleyAI · Original concept presentation · Inhalte und Grafiken orientieren sich an der
+      Original-App <a href="https://domusaurea.tech/BOOK2.html" target="_blank" rel="noopener noreferrer">BOOK2.html</a>.
+    </footer>
+  </div>
+<script>
+(function () {
+  "use strict";
+
+  if (window.__kindleReadingPagination) return;
+  window.__kindleReadingPagination = true;
+
+  const STYLE_ID = "kindle-reading-pagination-style";
+  const ROOT_ID = "kindle-reading-pagination";
+  const WORKSHELL_STYLE_ID = "kindle-workshell-style";
+  const WORKSHELL_ID = "kindle-workshell";
+  const STEP_RATIO = 0.72;
+  const SWIPE_DISTANCE = 56;
+  const SWIPE_RATIO = 1.25;
+  let touchStart = null;
+  let rafId = 0;
+  let queuedScrollTarget = null;
+  let settleTimer = 0;
+
+  function hasNativeWorkshell() {
+    return Boolean(document.querySelector(".mr-topbar, #rdBurger, #rdSidebar"));
+  }
+
+  function safeStorageGet(key) {
+    try {
+      return window.localStorage.getItem(key);
+    } catch (_error) {
+      return null;
+    }
+  }
+
+  function safeStorageSet(key, value) {
+    try {
+      window.localStorage.setItem(key, value);
+    } catch (_error) {
+      // Private browsing and hardened browsers can disable storage.
+    }
+  }
+
+  function cleanLabel(text, fallback) {
+    const label = String(text || "").replace(/\s+/g, " ").trim();
+    return label || fallback;
+  }
+
+  function makeId(text, index) {
+    const slug = cleanLabel(text, `Kapitel ${index + 1}`)
+      .toLowerCase()
+      .normalize("NFKD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "")
+      .slice(0, 56);
+    return `kindle-chapter-${slug || index + 1}-${index + 1}`;
+  }
+
+  function getWorkshellHeadings() {
+    const candidates = Array.from(document.querySelectorAll("h1, h2"))
+      .filter((heading) => !heading.closest(`#${WORKSHELL_ID}, #${ROOT_ID}, .mr-topbar, .mr-sidebar`));
+
+    const headings = candidates.length > 1
+      ? candidates
+      : Array.from(document.querySelectorAll("h1, h2, h3"))
+        .filter((heading) => !heading.closest(`#${WORKSHELL_ID}, #${ROOT_ID}, .mr-topbar, .mr-sidebar`));
+
+    return headings.slice(0, 180).map((heading, index) => {
+      if (!heading.id) heading.id = makeId(heading.textContent, index);
+      return {
+        element: heading,
+        id: heading.id,
+        level: heading.tagName.toLowerCase(),
+        label: cleanLabel(heading.textContent, `Kapitel ${index + 1}`)
+      };
+    });
+  }
+
+  function installWorkshell() {
+    if (hasNativeWorkshell() || document.getElementById(WORKSHELL_ID)) return;
+
+    const headings = getWorkshellHeadings();
+    const title = cleanLabel(document.title, "Orbitron Books");
+      const firstTarget = headings[0]?.id || "";
+    const navMarkup = headings.length
+      ? headings.map((item, index) => `
+          <li class="kw-item kw-${item.level}">
+            <a href="#${item.id}" data-kw-target="${item.id}">
+              <span class="kw-index">${String(index + 1).padStart(2, "0")}</span>
+              <span>${item.label}</span>
+            </a>
+          </li>
+        `).join("")
+      : `<li class="kw-empty">Keine Kapitelüberschriften gefunden.</li>`;
+
+    const style = document.createElement("style");
+    style.id = WORKSHELL_STYLE_ID;
+    style.textContent = `
+      :root {
+        --kw-navy: #0d1118;
+        --kw-navy-2: #171d27;
+        --kw-gold: #e8b34a;
+        --kw-gold-2: #c9861a;
+        --kw-shell-text: #f8f4e9;
+        --kw-shell-muted: #b9c0c9;
+        --kw-shell-line: rgba(255,255,255,.16);
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 4.6rem;
+      }
+
+      body.kindle-workshell-ready {
+        --kw-type-scale: 1;
+      }
+
+      body.kindle-workshell-ready > .navbar.navbar-expand-lg,
+      body.kindle-workshell-ready > nav.navbar.navbar-expand-lg {
+        display: none !important;
+      }
+
+      /* The old books often carry a second horizontal chapter bar. Once the
+         shared drawer is present, keep one source of truth for navigation. */
+      body.kindle-workshell-ready .navbar {
+        display: none !important;
+      }
+
+      #${WORKSHELL_ID} {
+        position: relative;
+        z-index: 2147482000;
+        color: var(--kw-shell-text);
+        font: 400 16px/1.35 Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+      }
+
+      #${WORKSHELL_ID} .kw-topbar {
+        position: sticky;
+        top: 0;
+        z-index: 3;
+        display: flex;
+        align-items: center;
+        gap: .65rem;
+        min-height: 3.7rem;
+        padding: .5rem .8rem;
+        background: linear-gradient(120deg, var(--kw-navy), var(--kw-navy-2));
+        border-bottom: 2px solid var(--kw-gold-2);
+        box-shadow: 0 5px 18px rgba(0,0,0,.24);
+      }
+
+      #${WORKSHELL_ID} .kw-skip {
+        position: absolute;
+        top: -5rem;
+        left: .75rem;
+        z-index: 5;
+        padding: .65rem .8rem;
+        color: #17100a;
+        background: var(--kw-gold);
+        border-radius: 4px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: top .16s ease;
+      }
+
+      #${WORKSHELL_ID} .kw-skip:focus {
+        top: .55rem;
+        outline: 3px solid #fff;
+        outline-offset: 2px;
+      }
+
+      #${WORKSHELL_ID} .kw-brand {
+        display: flex;
+        align-items: center;
+        gap: .5rem;
+        min-width: 0;
+        color: var(--kw-shell-text);
+        text-decoration: none;
+      }
+
+      #${WORKSHELL_ID} .kw-orbit {
+        position: relative;
+        flex: 0 0 auto;
+        width: 1.8rem;
+        height: 1.8rem;
+      }
+
+      #${WORKSHELL_ID} .kw-orbit::before {
+        content: "";
+        position: absolute;
+        inset: .1rem;
+        border: 1.5px solid var(--kw-gold-2);
+        border-radius: 50%;
+        transform: rotate(-25deg) scaleY(.45);
+      }
+
+      #${WORKSHELL_ID} .kw-orbit::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: .5rem;
+        height: .5rem;
+        margin: -.25rem 0 0 -.25rem;
+        border-radius: 50%;
+        background: var(--kw-gold);
+        box-shadow: 0 0 8px var(--kw-gold);
+      }
+
+      #${WORKSHELL_ID} .kw-wordmark {
+        max-width: min(34vw, 17rem);
+        overflow: hidden;
+        color: #fff;
+        font: 700 .95rem/1.1 "Trebuchet MS", Inter, sans-serif;
+        letter-spacing: .08em;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      #${WORKSHELL_ID} .kw-tag {
+        flex: 0 0 auto;
+        padding: .16rem .45rem;
+        color: #f3d18c;
+        border: 1px solid var(--kw-gold-2);
+        border-radius: 4px;
+        font-size: .62rem;
+        letter-spacing: .05em;
+        white-space: nowrap;
+      }
+
+      #${WORKSHELL_ID} .kw-actions {
+        display: flex;
+        align-items: center;
+        gap: .3rem;
+        margin-left: auto;
+      }
+
+      #${WORKSHELL_ID} button {
+        min-width: 44px;
+        min-height: 44px;
+        padding: .4rem .6rem;
+        color: #fff;
+        background: rgba(255,255,255,.07);
+        border: 1px solid rgba(255,255,255,.28);
+        border-radius: 6px;
+        font: 600 .8rem/1 Inter, ui-sans-serif, system-ui, sans-serif;
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+
+      #${WORKSHELL_ID} button:hover {
+        background: rgba(255,255,255,.16);
+      }
+
+      #${WORKSHELL_ID} button:focus-visible,
+      #${WORKSHELL_ID} a:focus-visible,
+      #${WORKSHELL_ID} input:focus-visible {
+        outline: 3px solid var(--kw-gold);
+        outline-offset: 3px;
+      }
+
+      #${WORKSHELL_ID} .kw-burger {
+        order: -1;
+        font-size: 1.15rem;
+        line-height: 1;
+      }
+
+      #${WORKSHELL_ID} .kw-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        background: rgba(0,0,0,.56);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .22s ease;
+      }
+
+      #${WORKSHELL_ID} .kw-sidebar {
+        position: fixed;
+        inset: 0 auto 0 0;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        width: min(22rem, 88vw);
+        padding: 5.2rem .7rem 1.2rem;
+        overflow-y: auto;
+        color: var(--kw-shell-text);
+        background: linear-gradient(160deg, #101721, #1c2632);
+        border-right: 1px solid var(--kw-shell-line);
+        box-shadow: 12px 0 36px rgba(0,0,0,.3);
+        transform: translateX(-105%);
+        transition: transform .24s ease;
+      }
+
+      body.kindle-menu-open #${WORKSHELL_ID} .kw-sidebar {
+        transform: translateX(0);
+      }
+
+      body.kindle-menu-open #${WORKSHELL_ID} .kw-overlay {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      #${WORKSHELL_ID} .kw-sidebar-title {
+        margin: 0 .25rem .7rem;
+        color: var(--kw-gold);
+        font: 700 1.05rem/1.25 "Trebuchet MS", Inter, sans-serif;
+        letter-spacing: .04em;
+      }
+
+      #${WORKSHELL_ID} .kw-search {
+        width: 100%;
+        min-height: 44px;
+        margin-bottom: .65rem;
+        padding: .65rem .7rem;
+        color: #fff;
+        background: rgba(0,0,0,.22);
+        border: 1px solid var(--kw-shell-line);
+        border-radius: 6px;
+      }
+
+      #${WORKSHELL_ID} .kw-search::placeholder {
+        color: var(--kw-shell-muted);
+      }
+
+      #${WORKSHELL_ID} .kw-list {
+        display: grid;
+        gap: .14rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      #${WORKSHELL_ID} .kw-list a {
+        display: flex;
+        align-items: baseline;
+        gap: .5rem;
+        min-height: 44px;
+        padding: .58rem .55rem;
+        color: #f4f6f8;
+        border-radius: 5px;
+        text-decoration: none;
+        font-size: .88rem;
+        line-height: 1.3;
+      }
+
+      #${WORKSHELL_ID} .kw-list a:hover,
+      #${WORKSHELL_ID} .kw-list a.kw-active {
+        color: #17100a;
+        background: var(--kw-gold);
+      }
+
+      #${WORKSHELL_ID} .kw-index {
+        flex: 0 0 1.7rem;
+        color: var(--kw-gold);
+        font: 700 .7rem/1 Inter, ui-sans-serif, system-ui, sans-serif;
+      }
+
+      #${WORKSHELL_ID} .kw-list a:hover .kw-index,
+      #${WORKSHELL_ID} .kw-list a.kw-active .kw-index {
+        color: #17100a;
+      }
+
+      #${WORKSHELL_ID} .kw-h2 a {
+        font-weight: 650;
+      }
+
+      #${WORKSHELL_ID} .kw-h3 {
+        margin-left: .9rem;
+      }
+
+      #${WORKSHELL_ID} .kw-h3 a {
+        padding-top: .4rem;
+        padding-bottom: .4rem;
+        font-size: .8rem;
+        opacity: .88;
+      }
+
+      #${WORKSHELL_ID} .kw-empty {
+        padding: 1rem .5rem;
+        color: var(--kw-shell-muted);
+        font-size: .85rem;
+      }
+
+      body[data-kw-theme="dark"]:not([data-reader-surface="curated"]) {
+        background: #10151b !important;
+        color: #e9edf2 !important;
+      }
+
+      body[data-kw-theme="dark"]:not([data-reader-surface="curated"]) :is(main, article, section, .container, .content-section, .tab-content) {
+        color: #e9edf2 !important;
+        background-color: #171e27 !important;
+        border-color: #3a4652 !important;
+      }
+
+      body[data-kw-theme="dark"]:not([data-reader-surface="curated"]) :is(h1, h2, h3, h4, h5, h6) {
+        color: #f4f6f8 !important;
+      }
+
+      body[data-kw-theme="dark"]:not([data-reader-surface="curated"]) a {
+        color: #8ec9ff !important;
+      }
+
+      @media (max-width: 600px) {
+        #${WORKSHELL_ID} .kw-topbar {
+          gap: .35rem;
+          padding-inline: .5rem;
+        }
+
+        #${WORKSHELL_ID} .kw-tag,
+        #${WORKSHELL_ID} [data-kw-font] {
+          display: none;
+        }
+
+        #${WORKSHELL_ID} .kw-wordmark {
+          max-width: 42vw;
+          font-size: .82rem;
+        }
+
+        #${WORKSHELL_ID} .kw-sidebar {
+          width: min(21rem, 91vw);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        #${WORKSHELL_ID} .kw-skip {
+          transition: none;
+        }
+
+        #${WORKSHELL_ID} .kw-sidebar,
+        #${WORKSHELL_ID} .kw-overlay {
+          transition: none;
+        }
+      }
+
+      @media print {
+        #${WORKSHELL_ID} {
+          display: none !important;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+
+    const shell = document.createElement("div");
+    shell.id = WORKSHELL_ID;
+    shell.innerHTML = `
+      <a class="kw-skip" href="#${firstTarget}">Zum Buchinhalt springen</a>
+      <header class="kw-topbar">
+        <button class="kw-burger" type="button" data-kw-menu aria-expanded="false" aria-controls="kindleWorkshellSidebar" aria-label="Menü öffnen" title="Kapitelmenü öffnen">☰</button>
+        <a class="kw-brand" href="#${firstTarget}" data-kw-home aria-label="Zum Buchanfang">
+          <span class="kw-orbit" aria-hidden="true"></span>
+          <span class="kw-wordmark">${title}</span>
+        </a>
+        <span class="kw-tag">ORBITRON BOOKS</span>
+        <div class="kw-actions">
+          <button type="button" data-kw-font="down" aria-label="Schrift kleiner" title="Schrift kleiner">A−</button>
+          <button type="button" data-kw-font="up" aria-label="Schrift größer" title="Schrift größer">A+</button>
+          <button type="button" data-kw-theme aria-label="Dunklen Lesemodus umschalten" title="Dunklen Lesemodus umschalten">☾</button>
+        </div>
+      </header>
+      <div class="kw-overlay" data-kw-close aria-hidden="true"></div>
+      <aside class="kw-sidebar" id="kindleWorkshellSidebar" aria-label="Kapitelmenü" aria-hidden="true">
+        <div class="kw-sidebar-title">Kapitel &amp; Orientierung</div>
+        <input class="kw-search" type="search" data-kw-search placeholder="Kapitel durchsuchen…" aria-label="Kapitel durchsuchen">
+        <ol class="kw-list">${navMarkup}</ol>
+      </aside>
+    `;
+    document.body.insertBefore(shell, document.body.firstChild);
+    document.body.classList.add("kindle-workshell-ready");
+    if (window.location.hash) {
+      const hashId = decodeURIComponent(window.location.hash.slice(1));
+      const hashTarget = document.getElementById(hashId);
+      if (hashTarget) {
+        window.setTimeout(() => {
+          hashTarget.scrollIntoView({ behavior: "auto", block: "start" });
+        }, 0);
+      }
+    }
+
+    const menuButton = shell.querySelector("[data-kw-menu]");
+    const sidebar = shell.querySelector(".kw-sidebar");
+    const search = shell.querySelector("[data-kw-search]");
+    const links = Array.from(shell.querySelectorAll("[data-kw-target]"));
+    const storageKey = `kindle-workshell-theme:${window.location.pathname}`;
+    const fontKey = `kindle-workshell-font:${window.location.pathname}`;
+    let lastFocusedElement = null;
+    const setSidebarInert = (inert) => {
+      if ("inert" in sidebar) sidebar.inert = inert;
+      sidebar.toggleAttribute("inert", inert);
+    };
+    const setMenu = (open, restoreFocus = true) => {
+      if (open) lastFocusedElement = document.activeElement;
+      document.body.classList.toggle("kindle-menu-open", open);
+      menuButton.setAttribute("aria-expanded", String(open));
+      menuButton.setAttribute("aria-label", open ? "Menü schließen" : "Menü öffnen");
+      sidebar.setAttribute("aria-hidden", String(!open));
+      setSidebarInert(!open);
+      if (open) {
+        window.setTimeout(() => search?.focus(), 80);
+      } else if (restoreFocus) {
+        const focusTarget = lastFocusedElement instanceof HTMLElement
+          ? lastFocusedElement
+          : menuButton;
+        window.setTimeout(() => focusTarget.focus(), 0);
+      }
+    };
+    setSidebarInert(true);
+
+    menuButton.addEventListener("click", () => setMenu(!document.body.classList.contains("kindle-menu-open")));
+    shell.querySelector("[data-kw-close]").addEventListener("click", () => setMenu(false));
+    links.forEach((link) => link.addEventListener("click", () => setMenu(false, false)));
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && document.body.classList.contains("kindle-menu-open")) {
+        setMenu(false);
+        menuButton.focus();
+        return;
+      }
+      if (event.key !== "Tab" || !document.body.classList.contains("kindle-menu-open")) return;
+      const focusable = Array.from(sidebar.querySelectorAll(
+        "a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex='-1'])"
+      )).filter((element) => !element.hasAttribute("hidden"));
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+
+    search?.addEventListener("input", () => {
+      const query = search.value.trim().toLowerCase();
+      shell.querySelectorAll(".kw-item").forEach((item) => {
+        item.hidden = query && !item.textContent.toLowerCase().includes(query);
+      });
+    });
+
+    const setTheme = (theme) => {
+      document.body.toggleAttribute("data-kw-theme", theme === "dark");
+      if (theme === "dark") document.body.setAttribute("data-kw-theme", "dark");
+      safeStorageSet(storageKey, theme);
+    };
+    const savedTheme = safeStorageGet(storageKey);
+    shell.querySelector("[data-kw-theme]").addEventListener("click", () => {
+      setTheme(document.body.getAttribute("data-kw-theme") === "dark" ? "light" : "dark");
+    });
+    if (savedTheme === "dark") setTheme("dark");
+
+    let fontScale = Number(safeStorageGet(fontKey) || "1");
+    const applyFontScale = () => {
+      fontScale = Math.min(1.2, Math.max(.9, fontScale));
+      document.body.style.setProperty("--kindle-font-scale", fontScale);
+      document.body.style.fontSize = `${fontScale}em`;
+      safeStorageSet(fontKey, String(fontScale));
+    };
+    shell.querySelector("[data-kw-font='down']").addEventListener("click", () => {
+      fontScale -= .05;
+      applyFontScale();
+    });
+    shell.querySelector("[data-kw-font='up']").addEventListener("click", () => {
+      fontScale += .05;
+      applyFontScale();
+    });
+    if (fontScale !== 1) applyFontScale();
+
+    if ("IntersectionObserver" in window && headings.length) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          links.forEach((link) => link.classList.toggle("kw-active", link.dataset.kwTarget === entry.target.id));
+        });
+      }, { rootMargin: "-18% 0px -70% 0px", threshold: 0 });
+      headings.forEach((item) => observer.observe(item.element));
+    }
+  }
+
+  function installNativeTabsFallback() {
+    document.addEventListener("click", (event) => {
+      const trigger = event.target.closest("[data-toggle='tab'], [data-bs-toggle='tab']");
+      if (!trigger || !trigger.getAttribute("href")?.startsWith("#")) return;
+      const target = document.querySelector(trigger.getAttribute("href"));
+      if (!target) return;
+      event.preventDefault();
+      const group = trigger.closest("[role='tablist'], .nav-tabs");
+      (group ? group.querySelectorAll("[data-toggle='tab'], [data-bs-toggle='tab']") : [trigger])
+        .forEach((item) => {
+          item.classList.toggle("active", item === trigger);
+          item.setAttribute("aria-selected", String(item === trigger));
+        });
+      const container = target.parentElement;
+      container?.querySelectorAll(".tab-pane").forEach((pane) => {
+        pane.classList.toggle("active", pane === target);
+        pane.classList.toggle("show", pane === target);
+      });
+      target.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  }
+
+  function installLegacySurface() {
+    if (!document.body.classList.contains("kindle-workshell-ready")) return;
+    const style = document.createElement("style");
+    style.id = "kindle-legacy-surface-style";
+    style.textContent = `
+      body.kindle-legacy-surface-ready { text-align: start !important; line-height: 1.72; }
+      body.kindle-legacy-surface-ready > :not(#kindle-workshell):not(#kindle-reading-pagination):not(script):not(style):not(nav):not(header) { box-sizing: border-box; width: min(calc(100% - 2rem), 74rem) !important; max-width: 74rem !important; margin-inline: auto !important; }
+      body.kindle-legacy-surface-ready :is(p, li, blockquote, figcaption) { max-width: 72ch; text-wrap: pretty; }
+      body.kindle-legacy-surface-ready :is(p, li, blockquote) { line-height: 1.75; }
+      body.kindle-legacy-surface-ready :is(img, video, svg, canvas) { max-width: 100%; height: auto; }
+      body.kindle-legacy-surface-ready :is(pre, .table-wrap, .table-responsive) { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      body.kindle-legacy-surface-ready :is(h1, h2, h3, h4, h5, h6) { scroll-margin-top: 5rem; text-wrap: balance; }
+      @media (max-width: 700px) { body.kindle-legacy-surface-ready > :not(#kindle-workshell):not(#kindle-reading-pagination):not(script):not(style):not(nav):not(header) { width: min(calc(100% - 1rem), 74rem) !important; } }
+    `;
+    document.head.appendChild(style);
+    document.body.classList.add("kindle-legacy-surface-ready");
+    const parse = (value) => { const match = value.match(/rgba?\(([^)]+)\)/i); if (!match) return null; const p = match[1].split(",").map(Number); return p.length >= 3 ? { r: p[0], g: p[1], b: p[2], a: p[3] ?? 1 } : null; };
+    const lum = (c) => [c.r, c.g, c.b].map((v) => v / 255).map((v) => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+    const bgFor = (el) => { let node = el; while (node) { const c = parse(getComputedStyle(node).backgroundColor); if (c && c.a > 0) return c; node = node.parentElement; } return { r: 255, g: 255, b: 255, a: 1 }; };
+    requestAnimationFrame(() => document.querySelectorAll("h1,h2,h3,h4,h5,h6,p,li,dt,dd,blockquote,figcaption,td,th,label,small,strong,em,a,span").forEach((el) => { if (el.closest("#kindle-workshell, #kindle-reading-pagination")) return; const fg = parse(getComputedStyle(el).color); const bg = bgFor(el); if (!fg || !bg) return; const ratio = (Math.max(lum(fg), lum(bg)) + .05) / (Math.min(lum(fg), lum(bg)) + .05); if (ratio < 4.5) el.style.setProperty("color", lum(bg) > .5 ? "#1f2933" : "#fffdf7", "important"); }));
+  }
+
+  installWorkshell();
+  installNativeTabsFallback();
+  installLegacySurface();
+
+  const style = document.createElement("style");
+  style.id = STYLE_ID;
+  style.textContent = `
+    :root {
+       --kp-accent: #e8b34a;
+       --kp-accent-contrast: #17100a;
+       --kp-surface: rgba(13, 17, 24, .95);
+       --kp-text: #f8f4e9;
+       --kp-line: rgba(232, 179, 74, .38);
+       --kp-shadow: 0 14px 36px rgba(9, 12, 18, .3), 0 0 24px rgba(232, 179, 74, .08);
+    }
+
+    #${ROOT_ID} {
+      position: fixed;
+      z-index: 2147483000;
+      right: max(1rem, env(safe-area-inset-right));
+      bottom: max(1rem, env(safe-area-inset-bottom));
+      display: flex;
+      align-items: center;
+      gap: .35rem;
+      max-width: calc(100vw - 2rem);
+      padding: .35rem;
+      color: var(--kp-text);
+      background: var(--kp-surface);
+      border: 1px solid var(--kp-line);
+      border-radius: 999px;
+      box-shadow: var(--kp-shadow);
+       backdrop-filter: blur(16px);
+       -webkit-backdrop-filter: blur(16px);
+      font: 600 .82rem/1.2 system-ui, sans-serif;
+    }
+
+     body.kindle-pagination-ready {
+       padding-bottom: max(5.8rem, calc(5.25rem + env(safe-area-inset-bottom)));
+       touch-action: pan-y;
+       overscroll-behavior-x: none;
+     }
+
+     body.kindle-pagination-ready :is(a, button, input, textarea, select, summary, pre, code, table, .table-wrap, .table-responsive, [data-no-page-swipe]) {
+       touch-action: auto;
+     }
+
+    #${ROOT_ID} button {
+      display: inline-grid;
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+      place-items: center;
+      padding: .35rem .6rem;
+      color: var(--kp-accent-contrast);
+       background: linear-gradient(135deg, #f1c15c, var(--kp-accent));
+       border: 1px solid rgba(255, 239, 184, .68);
+      border-radius: 999px;
+      font: inherit;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    #${ROOT_ID} button:hover {
+       filter: brightness(1.08);
+       box-shadow: 0 0 16px rgba(232, 179, 74, .3);
+    }
+
+    #${ROOT_ID} button:focus-visible {
+      outline: 3px solid currentColor;
+      outline-offset: 3px;
+    }
+
+    #${ROOT_ID} button[disabled] {
+      opacity: .42;
+      cursor: not-allowed;
+      filter: none;
+    }
+
+    #${ROOT_ID} .kp-status {
+      min-width: 4.8rem;
+      padding: 0 .35rem;
+      text-align: center;
+      white-space: nowrap;
+       color: var(--kp-text);
+       font-size: .76rem;
+       letter-spacing: .04em;
+       font-variant-numeric: tabular-nums;
+    }
+
+    #${ROOT_ID} .kp-progress {
+      position: fixed;
+      z-index: 2147482999;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 3px;
+      overflow: hidden;
+      pointer-events: none;
+      background: transparent;
+    }
+
+    #${ROOT_ID} .kp-progress > span {
+      display: block;
+      width: 0;
+      height: 100%;
+       background: linear-gradient(90deg, var(--kp-accent), #fff0ae);
+      transition: width .16s ease-out;
+    }
+
+    @media (max-width: 600px) {
+      #${ROOT_ID} {
+        right: 50%;
+        bottom: max(.65rem, env(safe-area-inset-bottom));
+        transform: translateX(50%);
+      }
+
+      #${ROOT_ID} .kp-status {
+        min-width: 4.3rem;
+        font-size: .76rem;
+      }
+
+      #${ROOT_ID} button {
+        min-width: 2.9rem;
+        min-height: 2.9rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #${ROOT_ID} .kp-progress > span {
+        transition: none;
+      }
+
+     @media (forced-colors: active) {
+       #${ROOT_ID} {
+         color: CanvasText;
+         background: Canvas;
+         border-color: ButtonText;
+       }
+
+       #${ROOT_ID} button {
+         color: ButtonText;
+         background: ButtonFace;
+         border-color: ButtonText;
+       }
+     }
+    }
+
+    @media print {
+       body.kindle-pagination-ready {
+         padding-bottom: 0 !important;
+       }
+
+      #${ROOT_ID} {
+        display: none;
+      }
+    }
+  `;
+  document.head.appendChild(style);
+
+  // Use a neutral element instead of <nav>: legacy books often style every
+  // nav element as a full-width menu or a fixed sidebar.
+  const root = document.createElement("div");
+  root.id = ROOT_ID;
+  root.setAttribute("role", "group");
+  root.setAttribute("aria-label", "Lesenavigation");
+  root.innerHTML = `
+    <button type="button" data-kp-direction="-1" aria-label="Eine Leseseite zurück" title="Zurück (Pfeil links)">←</button>
+    <span class="kp-status" role="status" aria-live="polite" aria-atomic="true">Lesefortschritt</span>
+    <button type="button" data-kp-direction="1" aria-label="Eine Leseseite weiter" title="Weiter (Pfeil rechts)">→</button>
+    <span class="kp-progress" aria-hidden="true"><span></span></span>
+  `;
+  document.body.appendChild(root);
+
+  const status = root.querySelector(".kp-status");
+  const progressBar = root.querySelector(".kp-progress > span");
+  const previousButton = root.querySelector('[data-kp-direction="-1"]');
+  const nextButton = root.querySelector('[data-kp-direction="1"]');
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  document.body.classList.add("kindle-pagination-ready");
+
+  function viewportStep() {
+    return Math.max(240, Math.round(window.innerHeight * STEP_RATIO));
+  }
+
+  function maxScroll() {
+    return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  }
+
+  function pageCount() {
+    return Math.max(1, Math.ceil(maxScroll() / viewportStep()) + 1);
+  }
+
+  function updateStatus() {
+    const maximum = maxScroll();
+    const current = Math.min(maximum, Math.max(0, queuedScrollTarget ?? window.scrollY));
+    const pages = pageCount();
+    const page = maximum === 0
+      ? 1
+      : Math.min(pages, Math.round(current / viewportStep()) + 1);
+    const percent = maximum === 0 ? 100 : Math.round((current / maximum) * 100);
+
+    status.textContent = `${page} / ${pages}`;
+    status.setAttribute("aria-label", `Leseseite ${page} von ${pages}, ${percent} Prozent`);
+    progressBar.style.width = `${percent}%`;
+    previousButton.disabled = current <= 1;
+    nextButton.disabled = current >= maximum - 1;
+  }
+
+  function isEditableTarget(target) {
+    return target instanceof Element && Boolean(
+      target.closest("a, button, input, textarea, select, summary, [contenteditable='true'], [role='textbox'], pre, code, table, .table-wrap, .table-responsive, [data-no-page-swipe], #kindle-workshell")
+    );
+  }
+
+  function move(direction) {
+    const maximum = maxScroll();
+    const start = queuedScrollTarget ?? window.scrollY;
+    const destination = Math.min(
+      maximum,
+      Math.max(0, start + (direction * viewportStep()))
+    );
+
+    if (destination === start) {
+      updateStatus();
+      return false;
+    }
+
+    queuedScrollTarget = destination;
+    window.scrollTo({
+      top: destination,
+      behavior: reduceMotion.matches ? "auto" : "smooth"
+    });
+    window.clearTimeout(settleTimer);
+    settleTimer = window.setTimeout(() => {
+      queuedScrollTarget = null;
+      updateStatus();
+    }, reduceMotion.matches ? 0 : 480);
+    updateStatus();
+    return true;
+  }
+
+  root.addEventListener("click", function (event) {
+    const button = event.target.closest("button[data-kp-direction]");
+    if (button) move(Number(button.dataset.kpDirection));
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    if (isEditableTarget(event.target)) return;
+
+    const moved = move(event.key === "ArrowRight" ? 1 : -1);
+    if (moved) event.preventDefault();
+  });
+
+  document.addEventListener("touchstart", function (event) {
+    if (event.touches.length !== 1 || isEditableTarget(event.target)) {
+      touchStart = null;
+      return;
+    }
+    touchStart = {
+      x: event.touches[0].clientX,
+      y: event.touches[0].clientY,
+      target: event.target,
+      cancelled: false,
+      horizontalIntent: false
+    };
+  }, { passive: true });
+
+  document.addEventListener("touchmove", function (event) {
+    if (!touchStart || event.touches.length !== 1) return;
+    const point = event.touches[0];
+    const deltaX = point.clientX - touchStart.x;
+    const deltaY = point.clientY - touchStart.y;
+    if (Math.max(Math.abs(deltaX), Math.abs(deltaY)) < 12) return;
+
+    if (Math.abs(deltaY) >= Math.abs(deltaX) * .9) {
+      touchStart.cancelled = true;
+      return;
+    }
+
+    if (Math.abs(deltaX) > Math.abs(deltaY) * SWIPE_RATIO) {
+      touchStart.horizontalIntent = true;
+    }
+  }, { passive: true });
+
+  document.addEventListener("touchend", function (event) {
+    if (!touchStart || event.changedTouches.length !== 1) return;
+
+    const end = event.changedTouches[0];
+    const deltaX = end.clientX - touchStart.x;
+    const deltaY = end.clientY - touchStart.y;
+    const horizontalSwipe = !touchStart.cancelled
+      && (touchStart.horizontalIntent
+        || Math.abs(deltaX) > Math.abs(deltaY) * SWIPE_RATIO)
+      && Math.abs(deltaX) >= SWIPE_DISTANCE
+      && Math.abs(deltaX) > Math.abs(deltaY) * SWIPE_RATIO;
+
+    if (horizontalSwipe && !isEditableTarget(touchStart.target)) {
+      // Swipe left means next page; swipe right means previous page.
+      move(deltaX < 0 ? 1 : -1);
+    }
+    touchStart = null;
+  }, { passive: true });
+
+  document.addEventListener("touchcancel", function () {
+    touchStart = null;
+  }, { passive: true });
+
+  window.addEventListener("scroll", function () {
+    if (!rafId) {
+      rafId = window.requestAnimationFrame(function () {
+        rafId = 0;
+        updateStatus();
+      });
+    }
+  }, { passive: true });
+
+  window.addEventListener("resize", updateStatus, { passive: true });
+  if (window.ResizeObserver) new ResizeObserver(updateStatus).observe(document.body);
+  updateStatus();
+})();
+</script>
+<script>
+(() => {
+  "use strict";
+  const POSITION_KEY = `kindle-reader-position:${window.location.pathname}`;
+  let restored = false;
+  let userInteracted = false;
+  try { window.history.scrollRestoration = "manual"; } catch (_) {}
+  const safeGet = (key) => { try { return window.localStorage.getItem(key); } catch (_) { return null; } };
+  const safeSet = (key, value) => { try { window.localStorage.setItem(key, value); } catch (_) {} };
+  const markInteraction = () => { userInteracted = true; };
+  ["pointerdown", "wheel", "touchstart"].forEach((type) => {
+    window.addEventListener(type, markInteraction, { passive: true, once: true });
+  });
+  window.addEventListener("keydown", markInteraction, { once: true });
+  const save = () => {
+    if (!restored) return;
+    const position = Math.round(Math.max(0, window.scrollY));
+    if (position > 24) safeSet(POSITION_KEY, String(position));
+  };
+  const restore = () => {
+    if (restored) return;
+    restored = true;
+    if (userInteracted || window.location.hash) return;
+    const saved = Number(safeGet(POSITION_KEY) || "0");
+    const maximum = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    if (saved > 24 && maximum > 24) {
+      window.scrollTo({ top: Math.min(saved, maximum), behavior: "auto" });
+    }
+  };
+  window.addEventListener("scroll", save, { passive: true });
+  window.addEventListener("pagehide", save);
+  const scheduleRestore = () => window.requestAnimationFrame(() =>
+    window.requestAnimationFrame(restore)
+  );
+  if (document.readyState === "complete") scheduleRestore();
+  else window.addEventListener("load", () => window.setTimeout(scheduleRestore, 80), { once: true });
+  window.setTimeout(restore, 1000);
+})();
+</script>
+</body>
+</html>

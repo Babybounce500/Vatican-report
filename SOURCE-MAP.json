@@ -1,0 +1,6 @@
+{
+  "pecunia_et_fides": ["pecunia-et-fides/pecunia-et-fides-FINAL-COMPLETE.html", "pecunia-et-fides/pecunia-et-fides-FINAL.md", "pecunia-et-fides/DISCLAIMER.txt"],
+  "catechesis": ["02-KATECHESE/KATECHESE-MERGE.html", "02-KATECHESE/KATECHESE-QUELLENPRUEFUNG.md"],
+  "big_book_series": "03-BIG-BOOK-SERIEN/curated-files",
+  "docs": ["docs/HANDOFF.md", "docs/AUDIT.md"]
+}
